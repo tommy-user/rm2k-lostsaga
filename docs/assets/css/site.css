@@ -219,3 +219,102 @@ p { margin: 0 0 1em; max-width: 38em; }
 .update a { font-weight: 700; }
 .update button { background: none; border: 0; color: var(--ink-dim); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 2px 6px; }
 .update button:hover, .update button:focus-visible { color: var(--gold); }
+
+/* ── 움직임 (운영 지시 #307) ────────────────────
+   기준: RM2K 창은 가운데 줄에서 위아래로 펼쳐지며 열린다. 드롭다운·메뉴·자세히 창이 같은 방식으로 열리고,
+   쪽을 옮길 때는 머리 메뉴를 그대로 두고 본문만 바꾼다. 커서 ▶ 는 옆에서 미끄러져 들어온다.
+   바뀌는 것은 다 이어서 보이고(색·테두리·빛), 닫힘은 열림보다 빠르다. 움직임 줄이기 설정이면 옅어지기만 남긴다. */
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in: cubic-bezier(.55, 0, .75, .2);
+  --t-fast: 140ms;
+  --t-mid: 220ms;
+  --t-win: 300ms;
+}
+
+/* 쪽 넘기기: 같은 사이트 안 이동이면 머리 메뉴·탭은 그 자리에, 본문만 옅어졌다 떠오른다 */
+@view-transition { navigation: auto; }
+.gnb { view-transition-name: gnb; }
+.subtabs { view-transition-name: subtabs; }
+::view-transition-old(root) { animation: vt-out 150ms var(--ease-in) both; }
+::view-transition-new(root) { animation: vt-in 340ms var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* 상태가 바뀌는 것은 이어서 */
+a, button, select, input, .btn, .loc, .sk-name {
+  transition: color var(--t-fast) ease, background-color var(--t-fast) ease, border-color var(--t-fast) ease,
+    box-shadow var(--t-mid) ease, opacity var(--t-fast) ease;
+}
+.subtabs a { transition: color var(--t-fast) ease, border-color var(--t-mid) var(--ease-out); }
+
+/* 커서 ▶: 비켜 있다가 가리키면 미끄러져 들어온다 */
+.gnb__menu a::before { transform: translate(-5px, -50%); transition: opacity var(--t-fast) ease, transform var(--t-mid) var(--ease-out); }
+.gnb__menu a:hover::before, .gnb__menu a:focus-visible::before, .gnb__menu a[aria-current="page"]::before { transform: translate(0, -50%); }
+.btn::before { transform: translateX(-5px); transition: opacity var(--t-fast) ease, transform var(--t-mid) var(--ease-out); }
+.btn:hover::before, .btn:focus-visible::before { transform: none; }
+
+/* 창 열기: 가운데 줄에서 위아래로(자세히 창), 위에서 아래로(드롭다운·메뉴) */
+@keyframes win-open { from { clip-path: inset(50% 0 50% 0); opacity: .4; } to { clip-path: inset(0); opacity: 1; } }
+@keyframes win-drop { from { clip-path: inset(0 0 100% 0); opacity: .4; } to { clip-path: inset(0); opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (min-width: 921px) {
+  .gnb__sub {
+    display: block; visibility: hidden; opacity: 0; clip-path: inset(-20px 0 100% 0);   /* -20px: 위 틈 메움(::before)이 잘리지 않게 */
+    transition: opacity 110ms ease, clip-path 110ms var(--ease-in), visibility 0s linear 110ms;
+  }
+  .gnb__menu li:hover > .gnb__sub, .gnb__menu li:focus-within > .gnb__sub {
+    visibility: visible; opacity: 1; clip-path: inset(-20px 0 0 0);
+    transition: opacity var(--t-mid) var(--ease-out), clip-path var(--t-win) var(--ease-out), visibility 0s;
+  }
+}
+@media (max-width: 920px) {
+  .gnb__menu.is-open { animation: win-drop var(--t-win) var(--ease-out); }
+  .gnb__menu.is-open > li { animation: rise-in 360ms var(--ease-out) both; }
+  .gnb__menu.is-open > li:nth-child(2) { animation-delay: 25ms; }
+  .gnb__menu.is-open > li:nth-child(3) { animation-delay: 50ms; }
+  .gnb__menu.is-open > li:nth-child(4) { animation-delay: 75ms; }
+  .gnb__menu.is-open > li:nth-child(n+5) { animation-delay: 100ms; }
+}
+
+/* 자세히 창(아이템·몬스터 위치·기술): 열 때 펼치고, 닫을 때 빠르게 접는다 (닫힘은 지원하는 브라우저만, 나머지는 바로 닫힘) */
+.map-dlg, .sk-dlg {
+  opacity: 0; clip-path: inset(50% 0 50% 0);
+  transition: opacity 140ms ease, clip-path 140ms var(--ease-in), overlay 140ms allow-discrete, display 140ms allow-discrete;
+}
+.map-dlg[open], .sk-dlg[open] {
+  opacity: 1; clip-path: inset(0);
+  transition: opacity var(--t-mid) ease, clip-path var(--t-win) var(--ease-out), overlay var(--t-win) allow-discrete, display var(--t-win) allow-discrete;
+}
+@starting-style { .map-dlg[open], .sk-dlg[open] { opacity: 0; clip-path: inset(50% 0 50% 0); } }
+.map-dlg::backdrop, .sk-dlg::backdrop { opacity: 0; transition: opacity 140ms ease, overlay 140ms allow-discrete, display 140ms allow-discrete; }
+.map-dlg[open]::backdrop, .sk-dlg[open]::backdrop { opacity: 1; transition: opacity var(--t-win) ease, overlay var(--t-win) allow-discrete, display var(--t-win) allow-discrete; }
+@starting-style { .map-dlg[open]::backdrop, .sk-dlg[open]::backdrop { opacity: 0; } }
+
+/* 탭으로 바뀌는 묶음(가디언·투구·맹약, 리스트·카드, 안내 판)은 나타날 때 옅게 떠오른다 */
+.guards:not([hidden]), #bertz:not([hidden]), #taming:not([hidden]), #hire:not([hidden]), .tame:not([hidden]),
+#mob-table:not([hidden]), #regions:not([hidden]), .guide__panel:not([hidden]), .evo:not([hidden]) {
+  animation: rise-in 320ms var(--ease-out);
+}
+/* 분류·보기를 바꿔 목록을 다시 그렸을 때 (site.js 의 LS.fresh) */
+.is-fresh { animation: rise-in 300ms var(--ease-out); }
+
+/* 새 버전 알림 */
+.update { animation: win-drop var(--t-win) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: fade-in 120ms ease reverse both; }
+  ::view-transition-new(root) { animation-direction: normal; }
+  .gnb__menu a::before, .btn::before { transform: translate(0, -50%); }
+  .btn::before { transform: none; }
+  .gnb__sub, .gnb__menu li:hover > .gnb__sub, .gnb__menu li:focus-within > .gnb__sub { clip-path: none !important; }
+  .map-dlg, .sk-dlg, .map-dlg[open], .sk-dlg[open] { clip-path: none; }
+  @starting-style { .map-dlg[open], .sk-dlg[open] { clip-path: none; } }
+  .gnb__menu.is-open, .gnb__menu.is-open > li, .update,
+  .guards:not([hidden]), #bertz:not([hidden]), #taming:not([hidden]), #hire:not([hidden]), .tame:not([hidden]),
+  #mob-table:not([hidden]), #regions:not([hidden]), .guide__panel:not([hidden]), .evo:not([hidden]), .is-fresh {
+    animation: fade-in 160ms ease;
+  }
+}

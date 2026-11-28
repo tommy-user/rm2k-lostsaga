@@ -161,3 +161,33 @@
 .sk-dlg__rows div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(201, 211, 242, .12); }
 .sk-dlg__rows dt { font-size: .74rem; color: var(--gold); align-self: center; }
 .sk-dlg__rows dd { margin: 0; font-size: .92rem; }
+
+/* ── 움직임 (운영 지시 #307, 기준은 site.css 끝) ── */
+.pick { transition: border-color var(--t-fast) ease, box-shadow var(--t-mid) ease; }
+.pick img, .evo__node img { transition: filter var(--t-mid) ease; }
+.pick span { transition: color var(--t-fast) ease; }
+.evo__node { transition: color var(--t-fast) ease, border-color var(--t-fast) ease, box-shadow var(--t-mid) ease; }
+/* 고른 칸 위 ▼ 는 게임 커서처럼 두 칸으로 까딱인다 */
+.pick.is-on::after { animation: cursor-bob 1s steps(2) infinite; }
+@keyframes cursor-bob { 50% { transform: translate(-50%, 2px); } }
+/* 캐릭터를 바꾸면 그림은 새 그림이 오면 떠오르고, 글은 위에서부터 차례로 */
+.card__art img { transition: opacity 380ms var(--ease-out), transform 520ms var(--ease-out); }
+.card__art img.is-loading { opacity: 0; transform: translateY(12px); transition: none; }
+.card.is-swap .card__body > * { animation: rise-in 340ms var(--ease-out) both; }
+.card.is-swap .card__body > :nth-child(2) { animation-delay: 30ms; }
+.card.is-swap .card__body > :nth-child(3) { animation-delay: 60ms; }
+.card.is-swap .card__body > :nth-child(4) { animation-delay: 90ms; }
+.card.is-swap .card__body > :nth-child(n+5) { animation-delay: 120ms; }
+/* 능력치 막대는 왼쪽부터 찬다 */
+.bar::after { transform-origin: left center; animation: bar-fill 620ms var(--ease-out) both; }
+.stats div:nth-child(2) .bar::after { animation-delay: 40ms; }
+.stats div:nth-child(3) .bar::after { animation-delay: 80ms; }
+.stats div:nth-child(4) .bar::after { animation-delay: 120ms; }
+.stats div:nth-child(5) .bar::after { animation-delay: 160ms; }
+.stats div:nth-child(6) .bar::after { animation-delay: 200ms; }
+@keyframes bar-fill { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .pick.is-on::after, .bar::after { animation: none; }
+  .card__art img.is-loading { transform: none; }
+  .card.is-swap .card__body > * { animation: fade-in 160ms ease both; animation-delay: 0s !important; }
+}
