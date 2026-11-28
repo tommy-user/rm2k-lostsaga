@@ -126,7 +126,14 @@
     var card = $("card");
     card.dataset.faction = c.faction;
     var ill = $("c-illust");
-    ill.src = "assets/img/illust/" + p.id + ".webp";
+    var src = "assets/img/illust/" + p.id + ".webp";
+    if (ill.getAttribute("src") !== src) {
+      // 새 그림이 다 오면 떠오른다 (옛 그림이 남았다가 툭 바뀌지 않게, 운영 지시 #307)
+      ill.classList.add("is-loading");
+      ill.onload = ill.onerror = function () { requestAnimationFrame(function () { ill.classList.remove("is-loading"); }); };
+      ill.src = src;
+    }
+    if (current !== null) { card.classList.remove("is-swap"); void card.offsetWidth; card.classList.add("is-swap"); }
     ill.alt = p.name + ", " + p.titles[3] + " 일러스트";
     $("c-faction").className = "faction faction--" + c.faction;
     $("c-faction").textContent = c.faction === "light" ? "빛" : "어둠";

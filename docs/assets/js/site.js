@@ -107,6 +107,20 @@
     });
   }
 
+  // 움직임 도우미 (운영 지시 #307): fresh = 다시 그린 목록을 옅게 떠오르게, debounce = 글자 칠 때마다 긴 목록을 다시 그리지 않게
+  window.LS = {
+    fresh: function (el) {
+      if (!el) return;
+      el.classList.remove("is-fresh");
+      void el.offsetWidth;   // 같은 클래스를 다시 붙여도 처음부터 돌게
+      el.classList.add("is-fresh");
+    },
+    debounce: function (fn, ms) {
+      var t;
+      return function () { clearTimeout(t); t = setTimeout(fn, ms || 120); };
+    }
+  };
+
   // 메시지창: data-type 속성이 있는 요소의 글자를 게임처럼 한 글자씩 찍는다
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-type]").forEach(function (el) {

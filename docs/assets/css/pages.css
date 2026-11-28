@@ -479,3 +479,12 @@ button.fx:hover, button.fx:focus-visible { filter: brightness(1.25); outline: 1p
   .item-dlg { padding: 12px 14px 16px; }
   .idlg__drops td:nth-child(4) { white-space: nowrap; }
 }
+
+/* ── 움직임 (운영 지시 #307, 기준은 site.css 끝) ── */
+.faction-card { transition: box-shadow var(--t-mid) ease, border-color var(--t-fast) ease; }
+.faction-card img { transition: transform 600ms var(--ease-out), filter var(--t-mid) ease; }
+.faction-card:hover, .faction-card:focus-visible { box-shadow: inset 0 0 0 2px var(--win-shade), 0 0 22px rgba(226, 192, 107, .28); }
+.faction-card--dark:hover, .faction-card--dark:focus-visible { box-shadow: inset 0 0 0 2px var(--win-shade), 0 0 22px rgba(196, 71, 90, .32); }
+.faction-card:hover img, .faction-card:focus-visible img { transform: translateY(-6px); filter: brightness(1.08); }
+.faction-card h3, .intro-grid h2 { transition: color var(--t-fast) ease; }
+@media (prefers-reduced-motion: reduce) { .faction-card:hover img, .faction-card:focus-visible img { transform: none; } }

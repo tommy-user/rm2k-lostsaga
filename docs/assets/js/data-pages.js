@@ -389,7 +389,7 @@
           sec("특수 효과", fx ? '<ul class="idlg__fxs">' + fx + "</ul>" + (it.maxPlus && it.effects.some(function (f) { return f.kind === "전용"; }) ? '<p class="dim small">전용 효과는 강화 한 단계마다 확률과 수치가 10%씩 커진다.</p>' : "") : "") +
           sec("착용", jobs ? '<p class="item__jobs">' + jobs + "</p>" : "") +
           sec("착용 가디언", guardChips(it) ? '<p class="item__jobs">' + guardChips(it) + "</p>" : "") +
-          sec("얻는 곳", where || '<p class="dim">아직 정리되지 않았다.</p>');
+          sec("얻는 곳", where || (it.srcHidden ? '<p class="dim pixel">???</p>' : '<p class="dim">아직 정리되지 않았다.</p>'));
       }
       function openItem(id, focus) {
         var it = byId[id];
@@ -516,14 +516,16 @@
             (rows.length > 400 ? '<p class="dim">처음 400개만 보인다. 이름으로 찾거나 분류를 골라 보자.</p>' : "");
         }
       }
-      tabs.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { cur = b.dataset.k; render(); } });
-      catSel.addEventListener("change", function () { cur = catSel.value; render(); });
-      q.addEventListener("input", render);
+      // 분류·필터·보기를 바꾸면 목록이 옅게 떠오르고, 글자는 치는 동안 몰아서 한 번만 다시 그린다 (운영 지시 #307)
+      function refresh() { render(); LS.fresh(iEl); }
+      tabs.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { cur = b.dataset.k; refresh(); } });
+      catSel.addEventListener("change", function () { cur = catSel.value; refresh(); });
+      q.addEventListener("input", LS.debounce(render, 110));
       enterSearch(q);
-      gradeSel.addEventListener("change", render);
-      jobSel.addEventListener("change", render);
-      handSel.addEventListener("change", render);
-      viewToggle(render);
+      gradeSel.addEventListener("change", refresh);
+      jobSel.addEventListener("change", refresh);
+      handSel.addEventListener("change", refresh);
+      viewToggle(refresh);
       render();
       // items.html#item-<번호> 로 오면 그 아이템 창을 연다 (공유용)
       var hm = /^#item-(\d+)$/.exec(location.hash);
@@ -696,11 +698,12 @@
         if (list) tEl.innerHTML = dataTable(cols, sortRows(rows, cols, sort), sort, "data-table--mob", function (r) { return r.id; });
         else mEl.innerHTML = cards(word, regionKey, kind) || '<p class="dim">찾는 몬스터가 없다.</p>';
       }
-      q.addEventListener("input", render);
+      function refreshMob() { render(); LS.fresh(getView() === "list" ? tEl : mEl); }
+      q.addEventListener("input", LS.debounce(render, 110));
       enterSearch(q);
-      sel.addEventListener("change", render);
-      kindSel.addEventListener("change", render);
-      viewToggle(render);
+      sel.addEventListener("change", refreshMob);
+      kindSel.addEventListener("change", refreshMob);
+      viewToggle(refreshMob);
       render();
       // 아이템 쪽 드롭 링크(#m-지역-번호, #boss-번호)로 오면 그 몬스터로 가서 잠깐 빛나게 한다
       function goHash() {
