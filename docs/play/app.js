@@ -9,11 +9,14 @@ import { createKeys, keyName } from "./keys.js";
 import { initInstall } from "./install.js";
 
 // 레이드는 탭 하나(「레이드」) 안에서 고른다. 서버 랭킹 종류 이름 → 프로필 칸의 짧은 이름
-// 우르드의 샘은 난이도마다 따로 줄을 세운다 (칩 「우르드의 샘」 아래 난이도 칩)
+// 우르드의 샘·크라켄은 난이도마다 따로 줄을 세운다 (그 레이드 칩 아래 난이도 칩). 크라켄 노멀은 원래 종류 이름 "kraken" 그대로
 const URDS = ["urd_normal", "urd_hard", "urd_veryhard"];
-const URD_DIFF = { urd_normal: "노멀", urd_hard: "하드", urd_veryhard: "베리하드" };
-const RAIDS = [...URDS, "dudael", "madness", "kraken"];
-const RAID_SHORT = { dudael: "두다엘", madness: "심연", kraken: "크라켄" };
+const KRAKENS = ["kraken", "kraken_hard", "kraken_veryhard"];
+const DIFF_KINDS = { urd: URDS, kraken: KRAKENS };
+const DIFF_NAME = Object.fromEntries(Object.values(DIFF_KINDS).flatMap((ks) => ks.map((k, i) => [k, ["노멀", "하드", "베리하드"][i]])));
+const raidOf = (kind) => Object.keys(DIFF_KINDS).find((r) => DIFF_KINDS[r].includes(kind)) ?? kind;
+const RAIDS = [...URDS, "dudael", "madness", ...KRAKENS];
+const RAID_SHORT = { dudael: "두다엘", madness: "심연" };
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -462,15 +465,18 @@ async function renderProfile() {
   if (autoNick(profile)) notes.push("임시 닉네임 · 계정 상자에서 정할 수 있습니다");
   $("#pf-note").textContent = notes.join(" · ");
   if (!profile) return;
-  const urd = $("#pf-rank-urd");
-  urd.textContent = "샘 …";
-  Promise.all([...URDS].reverse().map((k) => sync.ranking(k, null, 1).then((rows) => rows.find((r) => r.me)).catch(() => null)))
-    .then((mine) => {
-      const i = mine.findIndex(Boolean), me = mine[i];
-      urd.textContent = !me ? "샘 —" : `샘 ${URD_DIFF[[...URDS].reverse()[i]]} ${me.rank}위 · ${minSec(me.frames)}`;
-      urd.title = urd.textContent;   // 휴대폰 칸이 좁으면 말줄임
-    });
-  for (const kind of ["growth", "adventure", "wave", "dudael", "madness", "kraken"]) {
+  // 난이도가 있는 레이드는 기록이 있는 가장 높은 난이도 한 줄
+  for (const [raid, short] of [["urd", "샘"], ["kraken", "크라켄"]]) {
+    const dd = $(`#pf-rank-${raid}`), kinds = [...DIFF_KINDS[raid]].reverse();
+    dd.textContent = `${short} …`;
+    Promise.all(kinds.map((k) => sync.ranking(k, null, 1).then((rows) => rows.find((r) => r.me)).catch(() => null)))
+      .then((mine) => {
+        const i = mine.findIndex(Boolean), me = mine[i];
+        dd.textContent = !me ? `${short} —` : `${short} ${DIFF_NAME[kinds[i]]} ${me.rank}위 · ${minSec(me.frames)}`;
+        dd.title = dd.textContent;   // 휴대폰 칸이 좁으면 말줄임
+      });
+  }
+  for (const kind of ["growth", "adventure", "wave", "dudael", "madness"]) {
     const dd = $(`#pf-rank-${kind}`);
     const pre = RAID_SHORT[kind] ? `${RAID_SHORT[kind]} ` : "";
     dd.textContent = `${pre}…`;
@@ -661,12 +667,13 @@ const RANKS = {
   growth: "대표 캐릭터(최대 3명, 한 칸마다 한 줄)의 승급, 돌파, 레벨이 높은 순입니다. 같으면 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
   adventure: "메인 시나리오를 많이 진행한 순입니다. 같으면 그 단계를 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
   wave: "무한대전에서 막아 낸 웨이브가 많은 순입니다. 같으면 걸린 시간이 짧은 순입니다.",
-  kraken: "크라켄을 가장 빨리 잡은 순입니다. 같으면 먼저 기록을 세운 순입니다.",
+  ...Object.fromEntries(KRAKENS.map((k) => [k, `크라켄 ${DIFF_NAME[k]} 난이도를 가장 빨리 잡은 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   dudael: "두다엘을 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.",
-  ...Object.fromEntries(URDS.map((k) => [k, `우르드의 샘 ${URD_DIFF[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
+  ...Object.fromEntries(URDS.map((k) => [k, `우르드의 샘 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   madness: "꿈의 심연을 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다. 칭호: 꿈에서 깬 자(첫 처치) · 꿈으로 돌아가는 자(10번) · 각인을 새긴 자(각인 16개) · 심연에 잠긴 자(모두 3단계) · 맨정신으로 깬 자(유혹 없이 처치)",
 };
-let rankRaid = "urd_normal", rankUrd = "urd_normal";
+let rankRaid = "urd_normal";
+const rankDiff = { urd: "urd_normal", kraken: "kraken" };   // 레이드마다 마지막에 고른 난이도
 const RANK_LIMIT = 100;
 let rankKind = "growth", rankJob = null, rankSeq = 0;
 
@@ -674,10 +681,10 @@ for (const b of document.querySelectorAll("#ranking [data-kind]")) {
   b.onclick = () => { rankKind = b.dataset.kind === "raid" ? rankRaid : b.dataset.kind; showRanking(); };
 }
 for (const b of document.querySelectorAll("#rank-raids [data-raid]")) {
-  b.onclick = () => { rankKind = rankRaid = b.dataset.raid === "urd" ? rankUrd : b.dataset.raid; showRanking(); };
+  b.onclick = () => { rankKind = rankRaid = rankDiff[b.dataset.raid] ?? b.dataset.raid; showRanking(); };
 }
-for (const b of document.querySelectorAll("#rank-urd [data-urd]")) {
-  b.onclick = () => { rankKind = rankRaid = rankUrd = b.dataset.urd; showRanking(); };
+for (const b of document.querySelectorAll(".rank-diff [data-diff]")) {
+  b.onclick = () => { rankKind = rankRaid = rankDiff[raidOf(b.dataset.diff)] = b.dataset.diff; showRanking(); };
 }
 $("#rank-jobs").replaceChildren(...[[null, "전체"], ...Object.entries(JOBS)].map(([key, label]) => {
   const b = document.createElement("button");
@@ -746,9 +753,11 @@ async function showRanking() {
   for (const b of document.querySelectorAll("#ranking [data-kind]")) b.setAttribute("aria-selected", String(b.dataset.kind === tab));
   $("#rank-raids").hidden = tab !== "raid";
   $("#ranking").classList.toggle("raid", tab === "raid");
-  for (const b of $("#rank-raids").children) b.setAttribute("aria-pressed", String(b.dataset.raid === (URDS.includes(rankKind) ? "urd" : rankKind)));
-  $("#rank-urd").hidden = !URDS.includes(rankKind);
-  for (const b of $("#rank-urd").children) b.setAttribute("aria-pressed", String(b.dataset.urd === rankKind));
+  for (const b of $("#rank-raids").children) b.setAttribute("aria-pressed", String(b.dataset.raid === raidOf(rankKind)));
+  for (const g of document.querySelectorAll(".rank-diff")) {
+    g.hidden = g.dataset.raid !== raidOf(rankKind);
+    for (const b of g.children) b.setAttribute("aria-pressed", String(b.dataset.diff === rankKind));
+  }
   for (const b of $("#rank-jobs").children) b.setAttribute("aria-pressed", String(b.dataset.job === (rankJob ?? "")));
   $("#rank-note").textContent = RANKS[rankKind];
   const podium = $("#rank-podium"), list = $("#rank-list"), empty = $("#rank-empty"), bar = $("#rank-me");
@@ -774,10 +783,10 @@ async function showRanking() {
   if (seq !== rankSeq) return;
   if (!rows.length) {
     empty.textContent = rankKind === "wave" ? "아직 기록이 없습니다. 몬스터대기실의 무한 웨이브에서 기록을 세울 수 있습니다."
-      : rankKind === "kraken" ? "아직 기록이 없습니다. 외항선을 타고 크라켄 해역에서 기록을 세울 수 있습니다."
+      : KRAKENS.includes(rankKind) ? `아직 기록이 없습니다. 외항선을 타고 크라켄 해역(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.`
       : rankKind === "madness" ? "아직 기록이 없습니다. 마스터 승급 뒤 광기의 던전에서 기록을 세울 수 있습니다."
       : rankKind === "dudael" ? "아직 기록이 없습니다. 테바가 쉼터에 내려앉는 날, 에녹에서 기록을 세울 수 있습니다."
-      : URDS.includes(rankKind) ? `아직 기록이 없습니다. 되크 마을의 뿌리 문 너머 우르드의 샘(${URD_DIFF[rankKind]})에서 기록을 세울 수 있습니다.` : "아직 기록이 없습니다.";
+      : URDS.includes(rankKind) ? `아직 기록이 없습니다. 되크 마을의 뿌리 문 너머 우르드의 샘(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.` : "아직 기록이 없습니다.";
     return;
   }
   empty.hidden = true;
