@@ -664,8 +664,8 @@ const STAGE_NAMES = [
   "에피소드3 대천사 처치", "에피소드3 문지기 처치", "에피소드3 카오스 처치", "에피소드3 엔딩",
 ];
 const RANKS = {
-  growth: "대표 캐릭터(최대 3명, 한 칸마다 한 줄)의 승급, 돌파, 레벨이 높은 순입니다. 같으면 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
-  adventure: "메인 시나리오를 많이 진행한 순입니다. 같으면 그 단계를 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
+  growth: "모든 캐릭터의 승급, 돌파, 레벨이 높은 순입니다. 같으면 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
+  adventure: "모든 캐릭터 중 메인 시나리오를 많이 진행한 순입니다. 같으면 그 단계를 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
   wave: "무한대전에서 막아 낸 웨이브가 많은 순입니다. 같으면 걸린 시간이 짧은 순입니다.",
   ...Object.fromEntries(KRAKENS.map((k) => [k, `크라켄 ${DIFF_NAME[k]} 난이도를 가장 빨리 잡은 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   dudael: "두다엘을 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.",
@@ -798,13 +798,14 @@ async function showRanking() {
     else if (r.rank <= RANK_LIMIT) list.append(rankRow("#rank-tpl", r, l));
     if (r.me) mine.push([r, l]);
   });
-  // 아래 고정 줄은 한 줄만. 대표가 여러 칸이면 가장 높은 순위 한 줄과 나머지 순위만 작게 보인다 (고정 줄이 화면을 가리지 않게).
+  // 아래 고정 줄은 한 줄만. 내 줄이 여럿이면 가장 높은 순위 한 줄과 나머지 순위만 작게 보인다 (고정 줄이 화면을 가리지 않게).
   if (mine.length) {
     bar.append(rankRow("#rank-tpl", ...mine[0]));
     if (mine.length > 1) {
       const more = document.createElement("li");
       more.className = "me-more";
-      more.textContent = `다른 대표 ${mine.slice(1).map(([r]) => `${r.rank}위`).join(" · ")}`;
+      const rest = mine.slice(1).map(([r]) => `${r.rank}위`);
+      more.textContent = `내 다른 캐릭터 ${rest.slice(0, 4).join(" · ")}${rest.length > 4 ? ` 외 ${rest.length - 4}` : ""}`;
       bar.append(more);
     }
     bar.hidden = false;
