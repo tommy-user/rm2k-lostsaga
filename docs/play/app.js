@@ -315,12 +315,45 @@ function renderAccount(saveCount) {
     set(sync.accountName, "Google 계정입니다. 다른 기기에서도 이 계정으로 로그인하면 이어 할 수 있습니다.", "로그아웃", logout);
     renderNickname();
   } else if (saveCount) {
-    set("게스트", "이 브라우저에만 연결된 계정입니다. Google 계정을 연결하면 다른 기기에서 이어 할 수 있습니다.", "Google 계정 연결", link);
+    set("게스트", "게스트 세이브는 랭킹에 오르지 않고, 브라우저 기록을 지우면 사라집니다. Google 계정을 연결하면 다른 기기에서도 이어 합니다.", "Google 계정 연결", link);
   } else {
     set("게스트", "Google 계정으로 로그인하면 다른 기기에서 저장한 세이브를 받습니다.", "Google로 로그인", login);
   }
 }
 let authErrorShown = false;
+
+// 게스트 세이브 안내 (홈). 세이브가 어느 정도 쌓인 게스트에게만, 닫으면 7일 동안 안 띄운다.
+const GUEST_NOTE = "lostsaga-guest-note";
+const GUEST_NOTE_DAYS = 7;
+function guestNoteClosedRecently() {
+  try {
+    const t = Date.parse(localStorage.getItem(GUEST_NOTE) ?? "");
+    return Number.isFinite(t) && Date.now() - t < GUEST_NOTE_DAYS * 86400000;
+  } catch { return false; }
+}
+function renderGuestNote() {
+  const box = $("#guest-note");
+  if (!box) return;
+  const install = $("#install");
+  const installLink = !install.hidden && !install.querySelector(".link").hidden;  // 설치 안내가 Google 연결을 이미 권하는 중
+  const level = saves.reduce((m, v) => Math.max(m, v.sum?.level ?? 0), 0);
+  box.hidden = !(sync.user && sync.anonymous && !offline && !testId && (level >= 10 || saves.length >= 2) && !installLink && !guestNoteClosedRecently());
+}
+document.addEventListener("install-render", renderGuestNote);
+$("#guest-link").onclick = async (e) => {
+  const b = e.currentTarget;
+  b.disabled = true;
+  try {
+    await sync.linkGoogle(returnTo);
+  } catch (err) {
+    console.warn("[launcher] auth", err);
+    b.disabled = false;
+  }
+};
+$("#guest-close").onclick = () => {
+  try { localStorage.setItem(GUEST_NOTE, new Date().toISOString()); } catch { /* 저장 못 해도 이번에만 */ }
+  $("#guest-note").hidden = true;
+};
 
 // 정식(Google) 계정만 닉네임을 정한다. 랭킹 등 남에게 보이는 곳에는 닉네임과 고유 아이디(#XXXXXX)가 나간다.
 // 서버(set_nickname)와 같은 규칙. 저장하기 전에 무엇이 틀렸는지 바로 알려 주려고 여기서도 본다.
@@ -898,35 +931,73 @@ function pcDownloadFromEngine(player) {
   };
 }
 
+// 켜는 단계 이름 (켜기 실패 기록의 detail). 시간 기록의 머리글자는 w g c e.
+const LAUNCH_SECS = { worker: "w", graphics: "g", clock: "c", engine: "e" };
+const LAUNCH_TIMEOUT = 60000;
+
 async function launch(args, title, save = null, clicked = performance.now()) {
   if (started) return;
   started = true;
-  if (save) lastSave = { slot: save.slot, time: new Date(save.time).getTime() };
-  $("#play-title").textContent = title;
-  $("#home").hidden = true;
-  $("#play").hidden = false;
-  scrollTo(0, 0);  // 홈에서 내려 둔 스크롤이 남으면 모바일에서 터치 위치가 어긋난다
-  pad.apply();
-  // 플레이어는 주소의 쿼리를 명령줄 인자로 읽는다. 엔진은 exe 크기로 판별하지 못해 직접 정한다.
-  await worker;  // 처음 연 페이지는 Service Worker 가 붙어야 받아 둔 파일을 플레이어에 준다
-  installPreload(await graphics);
-  if (testId) installTestRoute(await testFiles);
-  if (!offline) await sync.syncClock();
-  history.replaceState(null, "", `?game=${GAME}&engine=rpg2kv150&config-path=${CONFIG_DIR}${args}${dev}`);
-  const player = await createEasyRpgPlayer({
-    game: GAME,
-    // 엔진의 main 이 돌기 직전에 불린다 (this = 플레이어 모듈).
-    onRuntimeInitialized() {
-      this.FS.mkdirTree(CONFIG_DIR);
-      this.FS.writeFile(`${CONFIG_DIR}/config.ini`, PLAYER_CONFIG + sound.config());
-      cleanParallelOnLoad(this.FS);
-    },
-  });
-  history.replaceState(null, "", location.pathname + search);
-  player.initApi();
-  pcDownloadFromEngine(player);
-  window.easyrpgPlayer = player;
-  sync.logEvent("play", { detail: args.includes("load-game-id") ? "continue" : args.includes("new-game") ? "new" : "title", ms: performance.now() - clicked });
+  const kind = args.includes("load-game-id") ? "continue" : args.includes("new-game") ? "new" : "title";
+  sync.logEvent("click", { detail: kind });
+  let stage = "prepare", played = false, player;
+  const times = [];
+  let mark = performance.now();
+  const step = (next) => {  // 지금 단계가 끝났다. 걸린 시간을 적고 다음 단계로
+    const now = performance.now();
+    if (LAUNCH_SECS[stage]) times.push(LAUNCH_SECS[stage] + Math.round(now - mark));
+    mark = now;
+    stage = next;
+  };
+  const slow = setTimeout(() => {
+    if (played) return;
+    sync.logEvent("play_fail", { detail: `timeout:${stage}` });
+  }, LAUNCH_TIMEOUT);
+  try {
+    if (save) lastSave = { slot: save.slot, time: new Date(save.time).getTime() };
+    $("#play-title").textContent = title;
+    $("#home").hidden = true;
+    $("#play").hidden = false;
+    scrollTo(0, 0);  // 홈에서 내려 둔 스크롤이 남으면 모바일에서 터치 위치가 어긋난다
+    pad.apply();
+    // 플레이어는 주소의 쿼리를 명령줄 인자로 읽는다. 엔진은 exe 크기로 판별하지 못해 직접 정한다.
+    stage = "worker";
+    await worker;  // 처음 연 페이지는 Service Worker 가 붙어야 받아 둔 파일을 플레이어에 준다
+    step("graphics");
+    installPreload(await graphics);
+    if (testId) {
+      stage = "testfiles";
+      installTestRoute(await testFiles);
+    }
+    step("clock");
+    if (!offline) await sync.syncClock();
+    step("engine");
+    history.replaceState(null, "", `?game=${GAME}&engine=rpg2kv150&config-path=${CONFIG_DIR}${args}${dev}`);
+    player = await createEasyRpgPlayer({
+      game: GAME,
+      // 엔진의 main 이 돌기 직전에 불린다 (this = 플레이어 모듈).
+      onRuntimeInitialized() {
+        this.FS.mkdirTree(CONFIG_DIR);
+        this.FS.writeFile(`${CONFIG_DIR}/config.ini`, PLAYER_CONFIG + sound.config());
+        cleanParallelOnLoad(this.FS);
+      },
+    });
+    step("initApi");
+    history.replaceState(null, "", location.pathname + search);
+    player.initApi();
+    pcDownloadFromEngine(player);
+    window.easyrpgPlayer = player;
+    played = true;
+    sync.logEvent("play", { detail: kind, ms: performance.now() - clicked, info: times.join(" ") });
+  } catch (e) {
+    clearTimeout(slow);
+    console.error("[launcher] 켜기 실패", stage, e);
+    const info = errorText({ error: e });
+    sync.logEvent("play_fail", { detail: stage, info: [info.msg, info.at].filter(Boolean).join(" · ").slice(0, 200) });
+    showCrashDialog(info, "게임을 켜지 못했습니다");
+    return;
+  }
+  clearTimeout(slow);
   if (!offline) sync.watch(player.FS);
   holdFast();
   canvas.focus();
@@ -1025,7 +1096,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) hold
 // 오류 문장은 창 아래에 작게 적어 둔다 (제보 캡처로 원인을 보려고). 이 기기에도 최근 5건을 남긴다.
 const CRASH_LOG = "lostsaga-crash";
 const crashDlg = $("#crash-dlg");
-let lastFrame = 0, crashInfo = null, crashTimer = 0;
+let lastFrame = 0, crashInfo = null, crashTimer = 0, crashLogged = false;
 const raf = window.requestAnimationFrame.bind(window);
 window.requestAnimationFrame = (cb) => { lastFrame = performance.now(); return raf(cb); };
 
@@ -1055,13 +1126,23 @@ function checkCrash() {
     return;
   }
   logCrash(crashInfo);
+  if (!crashLogged) {  // 한 페이지에서 한 번만
+    crashLogged = true;
+    sync.logEvent("crash", { info: [crashInfo.msg, crashInfo.at].filter(Boolean).join(" · ").slice(0, 200) });
+  }
+  showCrashDialog(crashInfo, "게임이 멈췄습니다");
+}
+
+function showCrashDialog(info, heading) {
+  if (crashDlg.open) return;
   if (titleDlg.open) titleDlg.close();
   releasePad();
   $("#status").hidden = true;
+  $("#crash-dlg-h").textContent = heading;
   const last = $("#crash-last");
   last.hidden = !lastSave;
   if (lastSave) last.lastElementChild.textContent = `마지막 저장 · 슬롯 ${lastSave.slot} · ${ago(lastSave.time)}`;
-  $("#crash-code").textContent = [crashInfo.msg, crashInfo.at].filter(Boolean).join(" · ");
+  $("#crash-code").textContent = [info.msg, info.at].filter(Boolean).join(" · ");
   crashDlg.showModal();
   $("#crash-ok").focus();
 }
@@ -1435,5 +1516,6 @@ if (testId) {
 } else {
   await renderHome();
   initInstall({ anonymous: sync.anonymous, saveCount: (await readLocalSaves()).size });
+  renderGuestNote();
   route();
 }
