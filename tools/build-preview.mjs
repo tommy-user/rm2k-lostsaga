@@ -16,7 +16,7 @@ if (!outArg || !/^[a-z0-9-]+$/.test(id ?? "")) {
 const out = path.resolve(outArg);
 const game = path.resolve(process.env.GAME_DIR);
 const base = path.resolve(process.env.BASE_DIR);
-const SKIP = /\.(exe|lsd|dll)$|^easyrpg_log\.txt$|^\.DS_Store$/i;
+const SKIP = /\.(exe|lsd|dll)$|^easyrpg_log\.txt$|^easyrpg\.ini$|^\.DS_Store$/i; // EasyRPG.ini 는 EasyRPG 앱 전용 (웹은 런처가 날짜를 넣는다)
 
 // build-play.mjs 의 index.json(gencache v2) 규칙과 같다.
 const norm = (s) => s.normalize("NFC").toLowerCase().normalize("NFKC");

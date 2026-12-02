@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const out = path.resolve(process.argv[2] ?? path.join(root, "_site"));
 const gameSrc = path.resolve(process.env.GAME_DIR ?? path.join(root, "rm2k-lostsaga"));
 const game = path.join(out, "play/games/lostsaga");
-const SKIP = /\.(exe|lsd|dll)$|^easyrpg_log\.txt$|^\.DS_Store$/i;
+const SKIP = /\.(exe|lsd|dll)$|^easyrpg_log\.txt$|^easyrpg\.ini$|^\.DS_Store$/i; // EasyRPG.ini 는 EasyRPG 앱 전용 (웹은 런처가 날짜를 넣는다)
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, "docs"), out, { recursive: true });
