@@ -67,6 +67,7 @@ export function initInstall({ anonymous, saveCount }) {
       }
     }
     box.hidden = !show;
+    document.dispatchEvent(new Event("install-render"));  // 같은 자리의 다른 안내가 겹치지 않게 다시 본다
   };
   render();
 }

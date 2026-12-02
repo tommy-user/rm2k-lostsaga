@@ -115,6 +115,17 @@ const getClientVersion = () => getVersionInfo().then((v) => (typeof v?.game === 
 
 // ---- 동기화 ----
 
+// 기기 종류 한 낱말 (user agent 자체는 보내지 않는다): kakao | naver | inapp | ios | android | pc
+export function deviceKind(ua = navigator.userAgent) {
+  if (/KAKAOTALK/i.test(ua)) return "kakao";
+  if (/NAVER\(inapp/i.test(ua)) return "naver";
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (/FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua))) return "inapp";
+  if (ios) return "ios";
+  if (/Android/.test(ua)) return "android";
+  return "pc";
+}
+
 export class SaveSync {
   constructor(onStatus, onSave) {
     this.onStatus = onStatus;
@@ -130,8 +141,8 @@ export class SaveSync {
   }
 
   // 런처 시작 단계를 서버에 한 줄 남긴다 (홈 열림, 게임 파일 받기, 게임 켬). 실패해도 넘어간다.
-  logEvent(kind, { detail = null, ms = null, bytes = null } = {}) {
-    const e = { p_kind: kind, p_detail: detail, p_ms: ms === null ? null : Math.round(ms), p_bytes: bytes };
+  logEvent(kind, { detail = null, ms = null, bytes = null, info = null } = {}) {
+    const e = { p_kind: kind, p_detail: detail, p_ms: ms === null ? null : Math.round(ms), p_bytes: bytes, p_info: info, p_device: deviceKind() };
     if (!this.online) {
       if (this.events.length < 20) this.events.push(e);
       return;
@@ -199,7 +210,7 @@ export class SaveSync {
       const { error } = await this.sb.rpc("begin_session");
       if (error) throw error;
       this.online = true;
-      for (const e of this.events.splice(0)) this.logEvent(e.p_kind, { detail: e.p_detail, ms: e.p_ms, bytes: e.p_bytes });
+      for (const e of this.events.splice(0)) this.logEvent(e.p_kind, { detail: e.p_detail, ms: e.p_ms, bytes: e.p_bytes, info: e.p_info });
       await this.pull();
       await this.flush();
       this.status("ok", "온라인");
