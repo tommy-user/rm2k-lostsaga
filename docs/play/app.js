@@ -674,7 +674,7 @@ async function loadInvites() {
     const pending = await sync.pendingInvites();
     if (!pending.length) return;
     for (const s of saves) {
-      const run = await sync.runOf(s.bytes);
+      const run = await sync.runOf(s.bytes, s.slot);
       if (!run) continue;
       const list = await prepareAll(pending.filter((x) => x.run_id === run));
       if (list.length) invitesBySlot.set(s.slot, list);
@@ -775,7 +775,7 @@ async function openInvite(publicId, nickname) {
       }
     }
     const waitingTest = testId ? testPending(localStorage, testId) : new Map();
-    const runs = testId ? saves.map(() => null) : await Promise.all(saves.map((s) => sync.runOf(s.bytes)));
+    const runs = testId ? saves.map(() => null) : await Promise.all(saves.map((s) => sync.runOf(s.bytes, s.slot)));
     const sl = await Promise.all(saves.map((s) => resolveLook(s.sum.leader)));
     let slot = null;
     const rows = saves.map((s, i) => {

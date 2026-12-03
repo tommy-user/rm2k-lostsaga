@@ -136,7 +136,7 @@ export class SaveSync {
       ...(readOnly ? { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } } : {}),
     });
     this.clock = null;       // 서버 응답의 Date {ms, at: performance.now()}
-    this.known = new Map();  // 해시 → {run, parent, save_count, frame_count}
+    this.known = new Map();  // 해시 → {run, parent, save_count, frame_count, slot, actor, job}
     this.synced = {};        // 슬롯 → 마지막으로 클라우드와 맞춘 해시
     this.slotRuns = new Map();  // 슬롯 → 클라우드의 지금 세이브가 속한 플레이(run)
     this.busy = Promise.resolve();
@@ -314,11 +314,11 @@ export class SaveSync {
   }
 
   // 이 기기 세이브가 속한 플레이(run). 서버가 아는 세이브면 그 플레이, 아니면 업로드와 같은 규칙으로 직전 세이브를 찾는다. 모르면 null.
-  async runOf(bytes) {
+  async runOf(bytes, slot = null) {
     const seen = this.known.get(await sha256(bytes));
     if (seen) return seen.run;
     try {
-      return this.parentOf(parseLsd(bytes))?.run ?? null;
+      return this.parentOf(parseLsd(bytes), slot)?.run ?? null;
     } catch {
       return null;
     }
@@ -365,6 +365,7 @@ export class SaveSync {
     for (const r of rows) {
       this.known.set(r.hash.slice(2), {
         run: r.run_id, save_count: r.summary.save_count, frame_count: r.summary.frame_count,
+        slot: r.slot, actor: r.summary.leader_actor, job: r.summary.job,
       });
     }
     const local = await readLocalSaves();
@@ -469,11 +470,27 @@ export class SaveSync {
     }
   }
 
-  parentOf(sum) {
-    let best = null;
+  // 직전 세이브 찾기. 저장 횟수가 하나 적고 플레이 시간이 같거나 짧은 세이브 중에서
+  // 같은 캐릭터(주인공 액터·직업) > 같은 슬롯 > 플레이 시간이 가장 긴 것 순으로 고른다.
+  // 저장 횟수는 플레이마다 1부터 세므로 다른 캐릭터의 세이브와 겹친다. 플레이 시간만 보면
+  // 다른 캐릭터 세이브를 직전으로 골라 두 플레이가 한 기록으로 섞였다 (운영 지시 #425).
+  parentOf(sum, slot = null) {
+    const score = (v) => {
+      const sameHero = (!v.actor || !sum.leader_actor || v.actor === sum.leader_actor)
+        && (!v.job || !sum.job || v.job === sum.job);
+      return [sameHero ? 1 : 0, slot != null && v.slot === slot ? 1 : 0, v.frame_count];
+    };
+    const better = (a, b) => {
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i];
+      return false;
+    };
+    let best = null, bestScore = null;
     for (const [hash, v] of this.known) {
-      if (v.save_count === sum.save_count - 1 && v.frame_count <= sum.frame_count && (!best || v.frame_count > best.frame_count)) {
+      if (v.save_count !== sum.save_count - 1 || v.frame_count > sum.frame_count) continue;
+      const sc = score(v);
+      if (!best || better(sc, bestScore)) {
         best = { hash, ...v };
+        bestScore = sc;
       }
     }
     return best;
@@ -513,7 +530,7 @@ export class SaveSync {
         await kvSet("nextRun", run);
       }
     } else {
-      const p = this.parentOf(sum);
+      const p = this.parentOf(sum, slot);
       if (!p) return "unknown_parent";
       run = p.run;
       parent = p.hash;
@@ -531,7 +548,9 @@ export class SaveSync {
     const { result, error } = await res.json();
     if (sum.save_count === 1 && !seen) await kvSet("nextRun", null);
     if (result === "ok" || result === "unchanged") {
-      this.known.set(hash, { run, parent, save_count: sum.save_count, frame_count: sum.frame_count });
+      this.known.set(hash, {
+        run, parent, save_count: sum.save_count, frame_count: sum.frame_count, slot, actor: sum.leader_actor, job: sum.job,
+      });
       this.synced[slot] = hash;
       await kvSet("synced", this.synced);
     }
