@@ -1,8 +1,9 @@
 // 런처 화면: 홈(세이브 고르기) → 플레이(플레이어 + 화면 버튼).
 import { SaveSync, readLocalSaves, getVersionInfo } from "./sync.js";
-import { parseLsd, renameLeader, clearParallelCE, setVariable, forPc, VAR_TODAY, nameNormal, NAME_CHARS, NAME_MAX } from "./lsd.js";
+import { parseLsd, renameLeader, clearParallelCE, setVariable, forPc, VAR_TODAY, nameNormal, NAME_CHARS, NAME_MAX, inviteCells, writeInvites, INVITE } from "./lsd.js";
+import { prepareInvite } from "./invite.js";
 import { registerWorker, prepareFiles, preloadGraphics, installPreload } from "./files.js";
-import { JOBS, resolveLook, drawSprite, drawFace, clearArt, lookLine, growthText, playTime } from "./look.js";
+import { JOBS, PROMOTIONS, resolveLook, actorEntry, drawSprite, drawFace, clearArt, lookLine, growthText, playTime } from "./look.js";
 import { createPad } from "./pad.js";
 import { createSound } from "./sound.js";
 import { createKeys, keyName } from "./keys.js";
@@ -498,6 +499,7 @@ async function renderProfile() {
   if (autoNick(profile)) notes.push("임시 닉네임 · 계정 상자에서 정할 수 있습니다");
   $("#pf-note").textContent = notes.join(" · ");
   if (!profile) return;
+  sync.inviteFights().then((n) => { $("#pf-invite").textContent = `${n}번`; }).catch(() => { $("#pf-invite").textContent = "—"; });
   // 난이도가 있는 레이드는 기록이 있는 가장 높은 난이도 한 줄
   for (const [raid, short] of [["urd", "샘"], ["kraken", "크라켄"]]) {
     const dd = $(`#pf-rank-${raid}`), kinds = [...DIFF_KINDS[raid]].reverse();
@@ -608,6 +610,183 @@ async function openPicker(slot = null) {
     ok.disabled = false;
   };
   dlg.showModal();
+}
+
+// ---- 유저 동료 초대 ----
+// 랭킹 줄을 누르면 그 사람의 대표 카드 → «파티 초대» → 내 세이브(슬롯) 고르기. 초대는 서버에 만들어 두고,
+// 이어하기 때 플레이어에 넘기는 세이브 사본의 초대 칸에 써 넣는다 (기기·클라우드 원본은 그대로).
+
+const INVITE_ERRORS = {
+  anonymous: "Google 계정으로 로그인하면 초대할 수 있습니다.",
+  no_save: "이 슬롯은 아직 백업되지 않았습니다.",
+  same_run: "같은 플레이에는 넣을 수 없습니다.",
+  too_many: "오늘은 더 초대할 수 없습니다.",
+  no_card: "초대할 수 없는 캐릭터입니다.",
+  no_owner: "초대할 수 없는 캐릭터입니다.",
+};
+
+const invitesBySlot = new Map();  // 슬롯 → 세이브 사본에 써 넣을 초대 (초대 번호 순, writeInvites 가 받는 모양)
+
+// 이어하기 전에 부른다. 아직 세이브로 전해지지 않은 내 초대를, 그 플레이의 이 기기 세이브마다 모아 둔다.
+// 실패해도 게임을 켜는 것을 막지 않는다 (다음 이어하기 때 다시).
+async function loadInvites() {
+  invitesBySlot.clear();
+  if (!sync.online || sync.anonymous) return;
+  try {
+    const pending = await sync.pendingInvites();
+    if (!pending.length) return;
+    for (const s of saves) {
+      const run = await sync.runOf(s.bytes);
+      if (!run) continue;
+      const list = [];
+      for (const p of pending.filter((x) => x.run_id === run)) {
+        const entry = await actorEntry(p.card.actor);
+        const look = await resolveLook({ ...p.card, promotion: p.card.promotion });
+        const one = prepareInvite(p, entry, look);
+        if (one) list.push(one);
+      }
+      if (list.length) invitesBySlot.set(s.slot, list.sort((a, b) => a.id - b.id));
+    }
+  } catch (e) {
+    console.warn("[launcher] 초대 불러오기 실패", e);
+    invitesBySlot.clear();
+  }
+}
+
+// 그 세이브의 초대 칸이 몇 개 찼는지 (세이브에 쓰인 칸 + 아직 안 쓴 대기 초대, 최대 3)
+const inviteFill = (bytes, pending) => {
+  const cells = inviteCells(bytes);
+  const waiting = pending.filter((p) => !cells.some((c) => c.id === p.id)).length;
+  return Math.min(INVITE.CELLS, cells.filter((c) => c.body !== 0).length + waiting);
+};
+
+async function openInvite(publicId, nickname) {
+  const dlg = $("#invite-dlg"), list = $("#inv-list"), ok = $("#inv-ok"), msg = $("#inv-msg"), back = $("#inv-back");
+  const head = $("#inv-h"), sub = $("#inv-sub");
+  const idTag = ` #${publicId}`;
+  head.textContent = `${nickname}${idTag}`;
+  sub.textContent = "불러오는 중";
+  list.replaceChildren();
+  ok.hidden = true;
+  back.hidden = true;
+  msg.textContent = "";
+  msg.className = "sheet-msg";
+  $("#inv-fights").hidden = true;
+  dlg.showModal();
+
+  let cards, fights = 0;
+  try {
+    [cards, fights] = await Promise.all([sync.inviteCards(publicId), sync.inviteFights(publicId).catch(() => 0)]);
+  } catch (e) {
+    console.warn("[launcher] invite cards", e);
+    sub.textContent = "불러오지 못했습니다.";
+    return;
+  }
+  const looks = await Promise.all(cards.map((c) => resolveLook({ ...c.card })));
+  $("#inv-fights").hidden = false;
+  $("#inv-fights").textContent = `다른 사람 파티에서 싸운 횟수 ${fights}`;
+  if (!cards.length) {
+    sub.textContent = "초대할 수 있는 대표 캐릭터가 없습니다.";
+    return;
+  }
+  const canInvite = canChooseRep();
+  let chosen = cards[0].rep_slot;
+  const cardLine = (c) => `${JOBS[c.card.job] ?? ""} ${PROMOTIONS[c.card.promotion] ?? ""} Lv${c.card.level}`.trim();
+
+  const showCards = () => {
+    $("#inv-fights").hidden = false;
+    head.textContent = `${nickname}${idTag}`;
+    sub.textContent = cards.length > 1 ? "대표 캐릭터" : "대표 캐릭터 1명";
+    back.hidden = true;
+    ok.hidden = false;
+    ok.textContent = "파티 초대";
+    ok.disabled = !canInvite;
+    ok.onclick = () => showSaves();
+    msg.className = "sheet-msg";
+    msg.textContent = canInvite ? "" : offline || !sync.online ? "인터넷에 연결하면 초대할 수 있습니다." : INVITE_ERRORS.anonymous;
+    list.setAttribute("aria-label", "대표 캐릭터");
+    list.replaceChildren(...cards.map((c, i) => {
+      const li = $("#inv-tpl").content.firstElementChild.cloneNode(true);
+      li.dataset.rep = c.rep_slot;
+      li.setAttribute("aria-checked", String(c.rep_slot === chosen));
+      li.querySelector(".pick-name").textContent = `${looks[i].name || "이름 없음"}`;
+      li.querySelector(".pick-sub").textContent = `대표 ${c.rep_slot} · ${cardLine(c)}`;
+      li.querySelector(".tag").hidden = true;
+      drawSprite(li.querySelector("img.px"), looks[i]);
+      li.tabIndex = 0;
+      li.onclick = () => { chosen = c.rep_slot; for (const x of list.children) x.setAttribute("aria-checked", String(Number(x.dataset.rep) === chosen)); };
+      li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.onclick(); } };
+      return li;
+    }));
+  };
+
+  const showSaves = async () => {
+    const card = cards.find((c) => c.rep_slot === chosen);
+    const look = looks[cards.indexOf(card)];
+    const name = look.name || "이름 없음";
+    head.textContent = `${name} 초대`;
+    sub.textContent = "초대할 세이브";
+    $("#inv-fights").hidden = true;
+    back.hidden = false;
+    back.onclick = showCards;
+    ok.hidden = false;
+    ok.textContent = "초대하기";
+    msg.className = "sheet-msg";
+    msg.textContent = "";
+    list.setAttribute("aria-label", "세이브");
+    let pending = [];
+    try {
+      pending = await sync.pendingInvites();
+    } catch (e) {
+      console.warn("[launcher] pending invites", e);
+    }
+    const runs = await Promise.all(saves.map((s) => sync.runOf(s.bytes)));
+    const sl = await Promise.all(saves.map((s) => resolveLook(s.sum.leader)));
+    let slot = null;
+    const rows = saves.map((s, i) => {
+      const li = $("#inv-tpl").content.firstElementChild.cloneNode(true);
+      const backed = sync.slotRuns.has(s.slot);
+      const same = (card.same_slots ?? []).includes(s.slot);
+      const fill = inviteFill(s.bytes, pending.filter((p) => p.run_id === runs[i]));
+      li.dataset.slot = s.slot;
+      li.querySelector(".pick-name").textContent = `슬롯 ${s.slot} · ${sl[i].name || who(s.sum)} Lv${s.sum.level}`;
+      li.querySelector(".pick-sub").textContent = !backed ? "백업 전" : same ? "같은 플레이" : fill >= INVITE.CELLS ? "초대 칸 3/3 · 가장 오래된 칸에 넣음" : `초대 칸 ${fill}/${INVITE.CELLS}`;
+      li.querySelector(".tag").hidden = true;
+      drawSprite(li.querySelector("img.px"), sl[i]);
+      if (backed && !same) {
+        li.tabIndex = 0;
+        li.onclick = () => { slot = s.slot; for (const x of list.children) x.setAttribute("aria-checked", String(Number(x.dataset.slot) === slot)); ok.disabled = false; };
+        li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.onclick(); } };
+      } else {
+        li.setAttribute("aria-disabled", "true");
+      }
+      li.setAttribute("aria-checked", "false");
+      return li;
+    });
+    list.replaceChildren(...rows);
+    if (!saves.length) msg.textContent = "세이브가 없습니다.";
+    ok.disabled = true;
+    ok.onclick = async () => {
+      ok.disabled = true;
+      try {
+        const r = await sync.createInvite(publicId, chosen, slot);
+        if (r?.result === "ok") {
+          dlg.close();
+          toast(`슬롯 ${slot} · ${name} 초대됨`);
+          return;
+        }
+        msg.className = "sheet-msg err";
+        msg.textContent = INVITE_ERRORS[r?.result] ?? "초대하지 못했습니다.";
+      } catch (e) {
+        console.warn("[launcher] create invite", e);
+        msg.className = "sheet-msg err";
+        msg.textContent = "초대하지 못했습니다. 잠시 뒤 다시 해 주세요.";
+      }
+      ok.disabled = false;
+    };
+  };
+
+  showCards();
 }
 
 // ---- 캐릭터 이름 바꾸기 ----
@@ -777,6 +956,15 @@ function rankRow(tpl, r, l) {
   const face = li.querySelector(".face");
   if (face) drawFace(face, l);
   drawSprite(li.querySelector(".sprite"), l);
+  // 누르면 그 사람의 대표 카드 (유저 동료 초대)
+  if (sync.online && !r.me && r.public_id) {
+    li.dataset.invite = "";
+    li.tabIndex = 0;
+    li.setAttribute("role", "button");
+    li.setAttribute("aria-label", `${r.nickname} 대표 캐릭터`);
+    li.onclick = () => openInvite(r.public_id, r.nickname);
+    li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.onclick(); } };
+  }
   return li;
 }
 
@@ -902,6 +1090,14 @@ function cleanParallelOnLoad(FS) {
         } catch (e) {
           console.warn("[save] 날짜 넣기 실패", e);
         }
+        // 대기 중인 유저 동료 초대 (같은 초대 번호가 이미 있으면 쓰지 않는다)
+        try {
+          const slot = Number(path.match(/Save(\d+)\.lsd$/i)[1]);
+          const list = invitesBySlot.get(slot);
+          if (list) out = writeInvites(out, list);
+        } catch (e) {
+          console.warn("[save] 초대 넣기 실패", e);
+        }
         // 바꾼 결과가 이상하면(읽히지 않거나 요약이 달라지면) 원본 그대로 쓴다.
         if (out !== cur && JSON.stringify(parseLsd(out)) === JSON.stringify(parseLsd(cur))) {
           node.contents = out;
@@ -971,6 +1167,7 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     }
     step("clock");
     if (!offline) await sync.syncClock();
+    if (!offline) await loadInvites();
     step("engine");
     history.replaceState(null, "", `?game=${GAME}&engine=rpg2kv150&config-path=${CONFIG_DIR}${args}${dev}`);
     player = await createEasyRpgPlayer({

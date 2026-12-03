@@ -280,6 +280,46 @@ export class SaveSync {
     return data ?? [];
   }
 
+  // 유저 동료 초대 (스튜디오 docs/party-invite.md). 그 사람의 초대 카드 [{rep_slot, card, same_slots}] (대표 1·2·3 칸 중 카드가 있는 칸).
+  // same_slots = 내 세이브 칸 중 그 카드와 같은 플레이인 칸.
+  async inviteCards(publicId) {
+    const { data, error } = await this.sb.rpc("invite_cards", { p_public_id: publicId });
+    if (error) throw error;
+    return data ?? [];
+  }
+
+  // «다른 사람 파티에서 싸운 횟수». publicId 가 없으면 나.
+  async inviteFights(publicId = null) {
+    const { data, error } = await this.sb.rpc("invite_fights", publicId ? { p_public_id: publicId } : {});
+    if (error) throw error;
+    return Number(data) || 0;
+  }
+
+  // 내 세이브 칸 slot 에 그 사람의 대표 칸 repSlot 을 초대한다. 결과 {result: ok | anonymous | no_save | no_owner | no_card | same_run | too_many, id, level}
+  async createInvite(publicId, repSlot, slot) {
+    const { data, error } = await this.sb.rpc("create_invite", { p_owner_public_id: publicId, p_rep_slot: repSlot, p_slot: slot });
+    if (error) throw error;
+    return data;
+  }
+
+  // 아직 세이브로 전해지지 않은 내 초대 [{id, run_id, slot, owner_public_id, owner_nickname, card, level, host_level, created_at}]
+  async pendingInvites() {
+    const { data, error } = await this.sb.rpc("my_pending_invites");
+    if (error) throw error;
+    return data ?? [];
+  }
+
+  // 이 기기 세이브가 속한 플레이(run). 서버가 아는 세이브면 그 플레이, 아니면 업로드와 같은 규칙으로 직전 세이브를 찾는다. 모르면 null.
+  async runOf(bytes) {
+    const seen = this.known.get(await sha256(bytes));
+    if (seen) return seen.run;
+    try {
+      return this.parentOf(parseLsd(bytes))?.run ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   // 이름에 금칙어가 있는지 (서버의 금칙어 표로 본다).
   async nameBanned(name) {
     const { data, error } = await this.sb.rpc("name_banned", { p_name: name });
