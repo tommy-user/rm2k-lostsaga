@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { parseLsd, inviteOf, inviteCells, writeInvites, INVITE } from "../docs/play/lsd.js";
+import { parseLsd, inviteOf, inviteCells, writeInvites, canWriteInvites, INVITE } from "../docs/play/lsd.js";
 import { curveAt, prepareInvite } from "../docs/play/invite.js";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -41,10 +41,57 @@ function lcfActor(bytes, id) {
   }
 }
 
+// 시험용: 액터 배열을 267개로 늘린 세이브 (엔진이 DB 액터를 모두 쓴 뒤의 세이브 모양). 마지막 원소를 복제해 채운다.
+function berAt(b, i) { let v = 0; for (;;) { const c = b[i++]; v = v * 128 + (c & 0x7f); if (!(c & 0x80)) return [v, i]; } }
+function berOut(v) { const o = [v & 0x7f]; for (v = Math.floor(v / 128); v > 0; v = Math.floor(v / 128)) o.unshift((v & 0x7f) | 0x80); return o; }
+function expand(b, n = 267) {
+  let [len, i] = berAt(b, 0);
+  const head = b.subarray(0, i + len);
+  i += len;
+  const parts = [head];
+  while (i < b.length) {
+    let id, sz, j;
+    [id, j] = berAt(b, i);
+    [sz, j] = berAt(b, j);
+    let data = b.subarray(j, j + sz);
+    if (id === 0x6c) {
+      let [count, k] = berAt(data, 0);
+      const els = [];
+      for (let e = 0; e < count; e++) {
+        const st = k;
+        [, k] = berAt(data, k);   // 번호
+        const bodyStart = k;
+        for (;;) { let cid, csz; [cid, k] = berAt(data, k); if (cid === 0) break; [csz, k] = berAt(data, k); k += csz; }
+        els.push(data.subarray(bodyStart, k));
+      }
+      const out = [berOut(n)];
+      for (let e = 1; e <= n; e++) out.push(Uint8Array.from(berOut(e)), els[Math.min(e, els.length) - 1]);
+      data = Buffer.concat(out.map((x) => Buffer.from(x)));
+    }
+    parts.push(Buffer.from(berOut(id)), Buffer.from(berOut(data.length)), data);
+    i = j + sz;
+  }
+  return new Uint8Array(Buffer.concat(parts.map((x) => Buffer.from(x))));
+}
+
 for (const file of files) {
   console.log(`== ${path.basename(file)}`);
-  const b = new Uint8Array(fs.readFileSync(file));
+  const raw = new Uint8Array(fs.readFileSync(file));
+  // 액터가 267개보다 적은 세이브(게임 데이터 업데이트 전)에는 쓰지 않고 대기로 남긴다
+  if (!canWriteInvites(raw)) {
+    check("액터 267개 미만 세이브는 쓰지 않는다 (같은 배열)", writeInvites(raw, [inv(11)]) === raw, true);
+    check("그 세이브의 초대 칸은 비어 있다", inviteCells(raw).every((c) => c.id === 0 && c.body === 0), true);
+  }
+  const b = expand(raw);
+  check("267개로 늘린 세이브는 쓸 수 있다", canWriteInvites(b), true);
+  const holes = expand(raw, 266);
+  check("266개 세이브는 쓰지 않는다", [canWriteInvites(holes), writeInvites(holes, [inv(11)]) === holes], [false, true]);
   const before = JSON.stringify(parseLsd(b));
+
+  // 원소 수·위치는 그대로, 262–267 자리만 바뀐다
+  const w = writeInvites(b, [inv(11)]);
+  check("쓴 뒤에도 원소 267개·위치 = 번호", canWriteInvites(w), true);
+  check("앞 액터(1–261)의 구조는 그대로", expand(raw).length > 0 && JSON.stringify(parseLsd(w)) === JSON.stringify(parseLsd(b)), true);
 
   // 한손 하나, 쌍수 하나
   const a = writeInvites(b, [inv(11), inv(12, { dual: true, name: "비비", mods: [-5, 0, 0, 0, 0, 0] })]);

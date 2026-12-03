@@ -1,6 +1,6 @@
 // 런처 화면: 홈(세이브 고르기) → 플레이(플레이어 + 화면 버튼).
 import { SaveSync, readLocalSaves, getVersionInfo } from "./sync.js";
-import { parseLsd, renameLeader, clearParallelCE, setVariable, forPc, VAR_TODAY, nameNormal, NAME_CHARS, NAME_MAX, inviteCells, writeInvites, INVITE } from "./lsd.js";
+import { parseLsd, renameLeader, clearParallelCE, setVariable, forPc, VAR_TODAY, nameNormal, NAME_CHARS, NAME_MAX, inviteCells, writeInvites, canWriteInvites, INVITE } from "./lsd.js";
 import { prepareInvite } from "./invite.js";
 import { registerWorker, prepareFiles, preloadGraphics, installPreload } from "./files.js";
 import { JOBS, PROMOTIONS, resolveLook, actorEntry, drawSprite, drawFace, clearArt, lookLine, growthText, playTime } from "./look.js";
@@ -750,7 +750,7 @@ async function openInvite(publicId, nickname) {
       const fill = inviteFill(s.bytes, pending.filter((p) => p.run_id === runs[i]));
       li.dataset.slot = s.slot;
       li.querySelector(".pick-name").textContent = `슬롯 ${s.slot} · ${sl[i].name || who(s.sum)} Lv${s.sum.level}`;
-      li.querySelector(".pick-sub").textContent = !backed ? "백업 전" : same ? "같은 플레이" : fill >= INVITE.CELLS ? "초대 칸 3/3 · 가장 오래된 칸에 넣음" : `초대 칸 ${fill}/${INVITE.CELLS}`;
+      li.querySelector(".pick-sub").textContent = !backed ? "백업 전" : same ? "같은 플레이" : !canWriteInvites(s.bytes) ? "한 번 저장한 뒤 들어옴" : fill >= INVITE.CELLS ? "초대 칸 3/3 · 가장 오래된 칸에 넣음" : `초대 칸 ${fill}/${INVITE.CELLS}`;
       li.querySelector(".tag").hidden = true;
       drawSprite(li.querySelector("img.px"), sl[i]);
       if (backed && !same) {

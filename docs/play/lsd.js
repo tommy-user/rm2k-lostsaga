@@ -492,12 +492,22 @@ function bodyStruct(inv, statusLen) {
   return { list, end: true };
 }
 
+// 엔진(EasyRPG)은 세이브 액터 배열을 «위치»로 읽는다 (원소의 번호는 무시하고 i 번째 원소 = 액터 i+1).
+// 그래서 몸체 액터(262–267)까지 1..267 이 연속으로 이미 들어 있는 세이브에만 쓸 수 있다.
+// 그 전 세이브(액터가 더 적음)에 붙이면 엉뚱한 액터가 되므로 쓰지 않고, 한 번 저장해 엔진이 DB 액터를 모두 쓴 뒤로 미룬다.
+export function canWriteInvites(b) {
+  const keys = [...array(topOf(b).get(0x6c) ?? new Uint8Array([0])).keys()];
+  const last = INVITE.BODY_ACTOR + 2 * INVITE.CELLS - 1;
+  return keys.length >= last && keys.every((k, i) => k === i + 1);
+}
+
 // 대기 초대를 세이브 사본의 초대 칸에 써 넣는다. 플레이어에 넘기는 사본에만 쓴다 (기기·클라우드 바이트는 건드리지 않는다).
 // invites: [{id, level, actor, promo, name, title, sprite, spriteIndex, face, faceIndex, mods[6], skills[], equips[5], dual}] 초대 번호 순.
 //   mods 는 «그 캐릭터 곡선 값(레벨) + 그 캐릭터 보정 − 1» 로 미리 계산한 값이다 (invite.js).
 // 세이브에 같은 초대 번호가 이미 있으면 쓰지 않는다. 빈 칸(변수 4071+k = 0)이 있으면 거기에, 없으면 초대 번호가 가장 작은(가장 오래된) 칸에 쓴다.
-// 바뀔 것이 없으면 같은 배열을 돌려준다.
+// 바뀔 것이 없거나 쓸 수 없는 세이브(canWriteInvites)면 같은 배열을 돌려준다. 새 원소는 만들지 않고 기존 원소의 필드만 바꾼다.
 export function writeInvites(b, invites) {
+  if (!canWriteInvites(b)) return b;
   const cells = inviteCells(b);
   const fresh = invites.filter((x) => !cells.some((c) => c.id === x.id)).sort((x, y) => x.id - y.id);
   if (!fresh.length) return b;
@@ -532,15 +542,13 @@ export function writeInvites(b, invites) {
     }
     elems.push([idx, readStruct(acts[1].subarray(st, j))]);
   }
-  // 상태 칸 수: 다른 액터가 가진 것과 같게 (모르면 비움)
-  const statusLen = (() => {
-    const f = elems.map(([, s]) => s.list.find(([k]) => k === 0x51)).find(Boolean);
-    return f ? ber(f[1], 0)[0] : 0;
-  })();
+  // 기존 원소의 필드만 바꾼다 (엔진이 쓴 다른 필드는 그대로, 상태는 비운다)
   const put = (idx, st) => {
     const e = elems.find(([x]) => x === idx);
-    if (e) e[1] = st;
-    else elems.push([idx, st]);
+    for (const [id, data] of st.list) setField(e[1], id, data);
+    const sl = e[1].list.find(([k]) => k === 0x51);
+    const sv = e[1].list.find(([k]) => k === 0x52);
+    if (sv && sl) sv[1] = new Uint8Array(sv[1].length);
   };
 
   const st = readStruct(sys[1]);
@@ -558,10 +566,8 @@ export function writeInvites(b, invites) {
     const body = INVITE.BODY_ACTOR + (x.dual ? INVITE.CELLS : 0) + k;
     // 이름은 한손·쌍수 몸체 둘 다에 쓴다 (게임이 \N[262+k] 로 이름을 보인다). 안 쓰는 쪽은 이름만 있는 구조체.
     const other = INVITE.BODY_ACTOR + k + (x.dual ? 0 : INVITE.CELLS);
-    const oe = elems.find(([idx]) => idx === other);
-    if (oe) setField(oe[1], 0x01, cp949Lenient(x.name));
-    else put(other, bodyStruct({ ...x, title: "", sprite: "", face: "", level: 1, mods: [0, 0, 0, 0, 0, 0], skills: [], equips: [] }, statusLen));
-    put(body, bodyStruct(x, statusLen));
+    setField(elems.find(([idx]) => idx === other)[1], 0x01, cp949Lenient(x.name));
+    put(body, bodyStruct(x, 0));
     cells[k] = { body, id: x.id, level: x.level, actor: x.actor, promo: x.promo, fights: 0, turn: cells[k].turn + 1 };
     set(INVITE.BODY + k, body);
     set(INVITE.ID + k, x.id);
@@ -572,7 +578,6 @@ export function writeInvites(b, invites) {
     set(INVITE.TURN + k, get(INVITE.TURN + k) + 1);
   }
 
-  elems.sort((x, y) => x[0] - y[0]);
   acts[1] = concat([berBytes(elems.length), ...elems.flatMap(([idx, s]) => [berBytes(idx), writeStruct(s)])]);
   for (const [id, data] of [[0x21, new Uint8Array(berBytes(total))], [0x22, vars]]) {
     const f = st.list.find(([k]) => k === id);
