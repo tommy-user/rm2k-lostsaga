@@ -31,7 +31,7 @@ function tx(db, store, mode, fn) {
 }
 
 // 플레이어(Emscripten IDBFS)와 같은 형식: 키는 전체 경로, 값은 {timestamp, mode, contents}.
-const saveDb = () => openDb(SAVE_DIR, 21, (db) => {
+const saveDb = (dir = SAVE_DIR) => openDb(dir, 21, (db) => {
   db.createObjectStore("FILE_DATA").createIndex("timestamp", "timestamp", { unique: false });
 });
 const metaDb = () => openDb("lostsaga-launcher", 1, (db) => {
@@ -40,8 +40,8 @@ const metaDb = () => openDb("lostsaga-launcher", 1, (db) => {
 });
 
 // 슬롯 → {bytes, time}. time 은 마지막으로 쓴 시각.
-export async function readLocalSaves() {
-  const db = await saveDb();
+export async function readLocalSaves(dir = SAVE_DIR) {
+  const db = await saveDb(dir);
   const out = new Map();
   await new Promise((resolve, reject) => {
     const req = db.transaction("FILE_DATA").objectStore("FILE_DATA").openCursor();
@@ -127,10 +127,14 @@ export function deviceKind(ua = navigator.userAgent) {
 }
 
 export class SaveSync {
-  constructor(onStatus, onSave) {
+  // readOnly: 로그인·세이브 저장 없이 공개 조회(랭킹·초대 카드)만 한다 (테스트 링크).
+  constructor(onStatus, onSave, { readOnly = false } = {}) {
     this.onStatus = onStatus;
     this.onSave = onSave;    // 게임 안에서 새로 저장했을 때 (슬롯, 바이트)
-    this.sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { fetch: (...a) => this.timedFetch(...a) } });
+    this.sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      global: { fetch: (...a) => this.timedFetch(...a) },
+      ...(readOnly ? { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } } : {}),
+    });
     this.clock = null;       // 서버 응답의 Date {ms, at: performance.now()}
     this.known = new Map();  // 해시 → {run, parent, save_count, frame_count}
     this.synced = {};        // 슬롯 → 마지막으로 클라우드와 맞춘 해시

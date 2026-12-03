@@ -5,6 +5,7 @@
 // 이 페이지는 시작 방법·세이브만 고른다. 게임은 웹판 런처(play/?test=<id>)가 같은 화면·버튼으로 켠다 (운영 지시 #254).
 // 런처가 웹판 게임 파일(받아 둔 저장소)을 쓰고 바뀐 파일만 test/<id>/ 의 묶음으로 받는다. 세이브는 /easyrpg/t-<id>/Save.
 import { parseLsd } from "../play/lsd.js";
+import { clearTestInvites } from "../play/test-invite.js";
 
 const $ = (s) => document.querySelector(s);
 const q = new URLSearchParams(location.search);
@@ -221,10 +222,16 @@ async function main() {
     if (t) launch(`&battle-test=${t}`, `전투 ${t}`);
     else $("#troop").focus();
   };
+  $("#btn-rank").onclick = () => {
+    const back = new URLSearchParams(location.search);
+    back.delete("go");
+    location.assign(`../play/?${new URLSearchParams({ test: id, rank: "1", back: back.toString() })}`);
+  };
   $("#btn-copy").onclick = copyRealSaves;
   $("#file").onchange = (e) => uploadSaves(e.target.files);
   $("#btn-clear").onclick = async () => {
     await clearSaves();
+    clearTestInvites(localStorage, id);
     renderSaves();
   };
   await renderSaves();
