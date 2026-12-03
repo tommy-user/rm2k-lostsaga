@@ -16,7 +16,7 @@ export function curveAt(rows, level) {
 export function prepareInvite(inv, entry, look) {
   const card = inv.card;
   if (!entry?.[7]) return null;
-  // 레벨: 초대할 때 서버가 정한 값 (그 캐릭터가 내 주인공보다 높으면 내 주인공 레벨). 그 레벨의 곡선 값을 쓴다.
+  // 레벨: 초대할 때 서버가 정한 값 (그 캐릭터가 내 주인공 + 5 보다 높으면 내 주인공 레벨 + 5). 그 레벨의 곡선 값을 쓴다.
   const level = Math.max(1, Number(inv.level) || Number(card.level) || 1);
   const base = curveAt(entry[7], level);
   return {

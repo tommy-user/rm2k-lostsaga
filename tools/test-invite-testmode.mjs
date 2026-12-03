@@ -16,7 +16,9 @@ const check = (name, got, want) => {
 };
 const memory = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), size: () => m.size }; };
 
-check("카드 레벨이 높으면 주인공 레벨", inviteLevel(50, 30), 30);
+check("카드 레벨이 주인공 + 5 보다 높으면 주인공 + 5", inviteLevel(50, 30), 35);
+check("주인공 + 5 까지는 그대로", [inviteLevel(35, 30), inviteLevel(33, 30)], [35, 33]);
+check("Lv1 주인공은 Lv6 까지", inviteLevel(99, 1), 6);
 check("카드 레벨이 낮으면 카드 레벨", inviteLevel(12, 30), 12);
 check("같으면 그대로", inviteLevel(30, 30), 30);
 check("레벨을 모르면 1", inviteLevel(undefined, undefined), 1);
@@ -26,9 +28,9 @@ const card = { actor: 17, level: 50, name: null, promotion: 3, mods: [7, 8, 9, 1
 const a = addTestInvite(st, "pr1", 2, { card, owner_nickname: "곰" }, 30);
 const b = addTestInvite(st, "pr1", 2, { card: { ...card, level: 12 }, owner_nickname: "곰" }, 30);
 const c = addTestInvite(st, "pr1", 5, { card, owner_nickname: "곰" }, 44);
-check("번호는 1부터 이어서, 레벨은 세이브마다", [a, b, c], [{ id: 1, level: 30 }, { id: 2, level: 12 }, { id: 3, level: 44 }]);
+check("번호는 1부터 이어서, 레벨은 세이브마다", [a, b, c], [{ id: 1, level: 35 }, { id: 2, level: 12 }, { id: 3, level: 49 }]);
 const p = testPending(st, "pr1");
-check("슬롯별 대기 초대 (서버 모양)", [[...p.keys()], p.get(2).map((x) => [x.id, x.level, x.owner_nickname])], [[2, 5], [[1, 30, "곰"], [2, 12, "곰"]]]);
+check("슬롯별 대기 초대 (서버 모양)", [[...p.keys()], p.get(2).map((x) => [x.id, x.level, x.owner_nickname])], [[2, 5], [[1, 35, "곰"], [2, 12, "곰"]]]);
 check("다른 테스트 칸에는 없다", testPending(st, "pr2").size, 0);
 clearTestInvites(st, "pr1");
 check("지운 뒤 비고 번호는 이어진다", [testPending(st, "pr1").size, addTestInvite(st, "pr1", 1, { card, owner_nickname: "" }, 9).id], [0, 4]);
@@ -45,7 +47,7 @@ check("테스트 초대 분기는 서버 호출을 하지 않는다", /sync\.|cr
 const entry = ["켈", "닌자", "주인공3", 2, "특별3", 0, 1, [[100, 10, 10], [20, 1, 1], [5, 1, 1], [3, 0, 0], [4, 0, 0], [6, 1, 1]]];
 const look = { sprite: "G1_닌자", spriteIndex: 7, face: "G1_닌자", faceIndex: 7 };
 const one = prepareInvite(testPending(st, "pr1").get(1)[0], entry, look);
-check("레벨 9 로 맞춰 준비된다 (곡선은 끝 값까지 + 보정 − 1)", [one.level, one.mods[0]], [9, 120 + 7 - 1]);
+check("레벨 14(주인공 9 + 5) 로 맞춰 준비된다 (곡선은 끝 값까지 + 보정 − 1)", [one.level, one.mods[0]], [14, 120 + 7 - 1]);
 const raw = new Uint8Array(fs.readFileSync(file));
 check("옛 세이브(액터 267 미만)는 쓰지 않는다", canWriteInvites(raw) ? "쓸 수 있음" : writeInvites(raw, [one]) === raw, canWriteInvites(raw) ? "쓸 수 있음" : true);
 if (canWriteInvites(raw)) check("쓸 수 있는 세이브에는 칸에 들어간다", inviteCells(writeInvites(raw, [one]))[0].id, one.id);

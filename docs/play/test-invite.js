@@ -13,8 +13,9 @@ const read = (storage, testId) => {
   return { next: 1, slots: {} };
 };
 
-// 들어갈 레벨: 카드 레벨, 단 그 세이브 주인공 레벨보다 높으면 주인공 레벨.
-export const inviteLevel = (cardLevel, hostLevel) => Math.max(1, Math.min(Number(cardLevel) || 1, Number(hostLevel) || 1));
+// 들어갈 레벨: 카드 레벨, 단 그 세이브 주인공 레벨 + 5 보다 높으면 주인공 레벨 + 5 (세린 파티와 같은 규칙, 서버 create_invite 와 같음).
+export const INVITE_LEVEL_GAP = 5;
+export const inviteLevel = (cardLevel, hostLevel) => Math.max(1, Math.min(Number(cardLevel) || 1, (Number(hostLevel) || 1) + INVITE_LEVEL_GAP));
 
 // 슬롯 → 대기 초대 목록
 export function testPending(storage, testId) {
