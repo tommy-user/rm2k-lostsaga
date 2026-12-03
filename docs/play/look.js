@@ -35,6 +35,9 @@ const MONSTER_FACES = ["뱀파이어", "쉐도우", "나이트마스터", "드�
   "엘더리치", "카오스마스터", "데스나이트", "다크나이트", "슬레이어", "하프드래곤"];
 const MONSTER_WALKS = ["엘더리치", "카오스마스터", "데스나이트", "다크나이트", "슬레이어", "하프드래곤"];
 
+// actors.json 의 액터 한 줄 [이름, 직함, 걷기 그림, 번호, 얼굴, 번호, (주인공) 쌍수 0·1, 곡선]. 없으면 undefined.
+export const actorEntry = async (actor) => (await actorTable())[actor];
+
 // 서버가 돌려준 캐릭터(look_of)를 그릴 수 있게 채운다.
 // 직업 캐릭터는 승급 외형, 그 밖(몬스터 등)은 세이브의 그림, 세이브에 없으면 DB 기본값.
 export async function resolveLook(l) {

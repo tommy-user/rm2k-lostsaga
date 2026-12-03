@@ -203,6 +203,7 @@ img.px { image-rendering: pixelated; }
 .pf-ranks dd { margin: 0; font-size: 17px; font-weight: 700; color: var(--gold-hi); white-space: nowrap; }
 .pf-ranks dd.raid { display: flex; flex-direction: column; font-size: 13px; }
 .pf-ranks dd.raid span { overflow: hidden; text-overflow: ellipsis; }
+.pf-ranks .wide { grid-column: 1 / -1; }
 #pf-note { font-size: 12px; color: var(--faint); }
 .pf-actions { display: flex; gap: 8px; margin-top: 10px; }
 .pf-actions > * { flex: 1 1 0; min-height: 44px; font-size: 14px; text-decoration: none; color: var(--text); }
@@ -223,16 +224,16 @@ dialog.sheet::backdrop { background: rgba(5, 6, 9, 0.72); }
 .sheet-in p, .sheet-sub { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
 .sheet-msg { align-self: center; font-size: 12px; color: var(--faint); text-align: center; }
 .sheet-msg.err, #name-msg.err { color: var(--warn); }
-#pick-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
-#pick-list li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line);
+#pick-list, #inv-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+#pick-list li, #inv-list li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line);
   background: rgba(13, 15, 20, 0.6); cursor: pointer; }
-#pick-list li[aria-checked="true"] { border: 2px solid var(--gold); background: rgba(217, 168, 78, 0.12); }
-#pick-list li[aria-disabled="true"] { border-style: dashed; color: var(--faint); cursor: default; }
-#pick-list .px { flex: none; width: 48px; height: 64px; }
-#pick-list .txt { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#pick-list li[aria-checked="true"], #inv-list li[aria-checked="true"] { border: 2px solid var(--gold); background: rgba(217, 168, 78, 0.12); }
+#pick-list li[aria-disabled="true"], #inv-list li[aria-disabled="true"] { border-style: dashed; color: var(--faint); cursor: default; }
+#pick-list .px, #inv-list .px { flex: none; width: 48px; height: 64px; }
+#pick-list .txt, #inv-list .txt { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pick-name { font-size: 16px; font-weight: 700; }
 .pick-sub { font-size: 12px; color: var(--muted); }
-#pick-list .tag { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-gold); font-size: 11px; color: var(--gold-hi); }
+#pick-list .tag, #inv-list .tag { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-gold); font-size: 11px; color: var(--gold-hi); }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 13px; color: var(--muted); }
 .field .box { position: relative; }
@@ -304,6 +305,9 @@ dialog.sheet::backdrop { background: rgba(5, 6, 9, 0.72); }
 .rank-list:empty { display: none; }
 .rank-list li, #rank-me li { display: flex; align-items: center; gap: 14px; padding: 2px 18px; border-bottom: 1px solid rgba(239, 230, 210, 0.07); }
 .rank-list li:last-child { border-bottom: 0; }
+.rank-list li[data-invite], .podium li[data-invite] { cursor: pointer; }
+.rank-list li[data-invite]:hover, .rank-list li[data-invite]:focus-visible { background: rgba(217, 168, 78, 0.08); }
+.podium li[data-invite]:focus-visible { outline: 2px solid var(--gold); }
 .rank-list li.me { background: rgba(217, 168, 78, 0.12); box-shadow: inset 3px 0 0 var(--gold); }
 li .no { flex: none; width: 32px; font-size: 16px; font-weight: 700; color: var(--soft); text-align: center; }
 .rank-list .sprite, #rank-me .sprite { flex: none; width: 48px; height: 64px; }
@@ -663,6 +667,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
               <div><dt>성장</dt><dd id="pf-rank-growth"></dd></div>
               <div><dt>모험</dt><dd id="pf-rank-adventure"></dd></div>
               <div><dt>무한대전</dt><dd id="pf-rank-wave"></dd></div>
+              <div class="wide" id="pf-invite-row"><dt>다른 사람 파티에서 싸운 횟수</dt><dd id="pf-invite">…</dd></div>
               <div><dt>레이드</dt><dd class="raid"><span id="pf-rank-urd"></span><span id="pf-rank-dudael"></span><span id="pf-rank-madness"></span><span id="pf-rank-kraken"></span></dd></div>
             </dl>
             <span id="pf-note"></span>
@@ -776,6 +781,29 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
     <img class="px" width="24" height="32" aria-hidden="true" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
     <span class="txt"><span class="pick-name"></span><span class="pick-sub"></span></span>
     <span class="tag" hidden>지금 대표</span>
+  </li>
+</template>
+
+<dialog class="sheet" id="invite-dlg" aria-labelledby="inv-h">
+  <div class="sheet-in">
+    <i class="grip" aria-hidden="true"></i>
+    <div class="sheet-head">
+      <h2 id="inv-h">파티 초대</h2>
+      <button type="button" class="icon-btn" data-close aria-label="닫기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+    </div>
+    <span class="sheet-sub" id="inv-sub"></span>
+    <ul id="inv-list" role="radiogroup" aria-label="대표 캐릭터"></ul>
+    <span class="sheet-sub" id="inv-fights" hidden></span>
+    <button type="button" class="btn btn-primary" id="inv-ok" hidden>파티 초대</button>
+    <button type="button" class="btn" id="inv-back" hidden>뒤로</button>
+    <span class="sheet-msg" id="inv-msg" role="status"></span>
+  </div>
+</dialog>
+<template id="inv-tpl">
+  <li role="radio" aria-checked="false">
+    <img class="px" width="24" height="32" aria-hidden="true" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <span class="txt"><span class="pick-name"></span><span class="pick-sub"></span></span>
+    <span class="tag" hidden></span>
   </li>
 </template>
 

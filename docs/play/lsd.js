@@ -385,3 +385,210 @@ export function setVariable(b, n, value) {
 
 // PC판용으로 내보낼 세이브: 오늘 날짜 변수를 0 으로 둔다.
 export const forPc = (b) => setVariable(b, VAR_TODAY, 0);
+
+// ---- 유저 동료 초대 (스튜디오 docs/party-invite.md «세이브 약속») ----
+// 읽기(inviteOf)는 서버 lsd.ts 와 같은 내용이다. 한쪽을 고치면 다른 쪽도 고친다.
+export const INVITE = {
+  BODY: 4071,       // 칸 k(0~2) 의 쓰인 몸체 액터 번호 (262–267, 0 = 빈 칸)
+  ID: 4074,         // 서버 초대 번호
+  LEVEL: 4077,      // 고정 레벨
+  ACTOR: 4080,      // 원래 주인공 액터 번호
+  PROMO: 4083,      // 승급 단계
+  FIGHTS: 4086,     // 함께 싸운 합 (게임이 씀)
+  TURN: 4089,       // 쓰기 차례 (런처가 칸을 쓸 때마다 +1)
+  CELLS: 3,
+  ID_MAX: 9999999,
+  BODY_ACTOR: 262,  // 한손 262+k, 쌍수 265+k
+  HERO_MAX: 75,     // 직업 주인공 액터 1–75 (95 몬스터 주인공은 초대 대상이 아니다)
+};
+
+const sint = (d, k) => {
+  const x = int(d, k);
+  return x >= 2 ** 31 ? x - 2 ** 32 : x;  // 음수도 BER 부호 없는 32비트로 저장된다
+};
+const u16s = (b) => (b ? Array.from({ length: Math.floor(b.length / 2) }, (_, k) => b[2 * k] | (b[2 * k + 1] << 8)) : []);
+
+function topOf(b) {
+  let [n, i] = ber(b, 0);
+  i += n;
+  const top = new Map();
+  while (i < b.length) {
+    let id, sz;
+    [id, i] = ber(b, i);
+    [sz, i] = ber(b, i);
+    top.set(id, b.subarray(i, i + sz));
+    i += sz;
+  }
+  return top;
+}
+
+const varsOf = (sys) => {
+  const vars = sys.get(0x22) ?? new Uint8Array();
+  return (k) => (k * 4 <= vars.length ? new DataView(vars.buffer, vars.byteOffset + (k - 1) * 4, 4).getInt32(0, true) : 0);
+};
+
+// 세이브의 초대 칸 3개 [{body, id, level, actor, promo, fights, turn}]
+export function inviteCells(b) {
+  const v = varsOf(chunks(topOf(b).get(0x65) ?? new Uint8Array()));
+  return Array.from({ length: INVITE.CELLS }, (_, k) => ({
+    body: v(INVITE.BODY + k), id: v(INVITE.ID + k), level: v(INVITE.LEVEL + k), actor: v(INVITE.ACTOR + k),
+    promo: v(INVITE.PROMO + k), fights: v(INVITE.FIGHTS + k), turn: v(INVITE.TURN + k),
+  }));
+}
+
+// 저장 때 서버로 보낼 값: 이 세이브 주인공의 초대 카드(없으면 null)와 초대 칸의 함께 싸운 횟수.
+export function inviteOf(b) {
+  const s = parseLsd(b);
+  const top = topOf(b);
+  const used = inviteCells(b).filter((c) => c.id >= 1 && c.id <= INVITE.ID_MAX)
+    .map((c) => ({ id: c.id, fights: Math.min(1_000_000, Math.max(0, c.fights)) }));
+  let card = null;
+  const a = array(top.get(0x6c) ?? new Uint8Array([0])).get(s.leader_actor);
+  if (s.leader_actor >= 1 && s.leader_actor <= INVITE.HERO_MAX && s.job && s.job !== "monster" && a) {
+    const eq = u16s(a.get(0x3d));
+    card = {
+      v: 1, actor: s.leader_actor, level: s.level, name: s.leader.name, title: s.leader.title,
+      job: s.job, promotion: s.promotion,
+      sprite: s.leader.sprite, sprite_index: s.leader.sprite_index, face: s.leader.face, face_index: s.leader.face_index,
+      mods: [0x21, 0x22, 0x29, 0x2a, 0x2b, 0x2c].map((k) => sint(a, k)),
+      skills: u16s(a.get(0x34)),
+      equips: Array.from({ length: 5 }, (_, k) => eq[k] ?? 0),
+    };
+  }
+  return { card, used };
+}
+
+// 게임 글자표(CP949)에 없는 글자는 뺀다 (닉네임에는 이모지 같은 것이 들어갈 수 있다).
+function cp949Lenient(s) {
+  let out = "";
+  for (const c of s) {
+    try { cp949Encode(c); out += c; } catch { /* 뺀다 */ }
+  }
+  return cp949Encode(out);
+}
+
+const berInt = (v) => Uint8Array.from(berBytes(v < 0 ? v + 2 ** 32 : v));
+const le16 = (list) => Uint8Array.from(list.flatMap((x) => [x & 0xff, (x >> 8) & 0xff]));
+
+// 초대 한 칸의 몸체 액터 구조체. 엔진이 쓰는 모양(SaveActor)과 같다: 이름 0x01 칭호 0x02 걷기 0x0B·0x0C 얼굴 0x15·0x16 레벨 0x1F 경험치 0x20
+// 보정 0x21 0x22 0x29–0x2C 기술 0x33·0x34 장비 0x3D 현재 HP·MP 0x47·0x48 상태 0x51·0x52 (비움).
+function bodyStruct(inv, statusLen) {
+  const [hp, sp, atk, def, spi, agi] = inv.mods;
+  const list = [
+    [0x01, cp949Lenient(inv.name)],
+    ...(inv.title ? [[0x02, cp949Lenient(inv.title)]] : []),
+    ...(inv.sprite ? [[0x0b, cp949Lenient(inv.sprite)], [0x0c, berInt(inv.spriteIndex)]] : []),
+    ...(inv.face ? [[0x15, cp949Lenient(inv.face)], [0x16, berInt(inv.faceIndex)]] : []),
+    [0x1f, berInt(inv.level)],
+    [0x20, berInt(0)],
+    [0x21, berInt(hp)], [0x22, berInt(sp)],
+    [0x29, berInt(atk)], [0x2a, berInt(def)], [0x2b, berInt(spi)], [0x2c, berInt(agi)],
+    [0x33, berInt(inv.skills.length)], [0x34, le16(inv.skills)],
+    [0x3d, le16(Array.from({ length: 5 }, (_, k) => inv.equips[k] ?? 0))],
+    // 몸체 곡선은 모두 1 이고 장비는 최대 HP·MP 를 바꾸지 않으므로 최대 = 1 + 보정
+    [0x47, berInt(Math.max(1, 1 + hp))], [0x48, berInt(Math.max(0, 1 + sp))],
+  ];
+  if (statusLen > 0) list.push([0x51, berInt(statusLen)], [0x52, new Uint8Array(statusLen * 2)]);
+  return { list, end: true };
+}
+
+// 엔진(EasyRPG)은 세이브 액터 배열을 «위치»로 읽는다 (원소의 번호는 무시하고 i 번째 원소 = 액터 i+1).
+// 그래서 몸체 액터(262–267)까지 1..267 이 연속으로 이미 들어 있는 세이브에만 쓸 수 있다.
+// 그 전 세이브(액터가 더 적음)에 붙이면 엉뚱한 액터가 되므로 쓰지 않고, 한 번 저장해 엔진이 DB 액터를 모두 쓴 뒤로 미룬다.
+export function canWriteInvites(b) {
+  const keys = [...array(topOf(b).get(0x6c) ?? new Uint8Array([0])).keys()];
+  const last = INVITE.BODY_ACTOR + 2 * INVITE.CELLS - 1;
+  return keys.length >= last && keys.every((k, i) => k === i + 1);
+}
+
+// 대기 초대를 세이브 사본의 초대 칸에 써 넣는다. 플레이어에 넘기는 사본에만 쓴다 (기기·클라우드 바이트는 건드리지 않는다).
+// invites: [{id, level, actor, promo, name, title, sprite, spriteIndex, face, faceIndex, mods[6], skills[], equips[5], dual}] 초대 번호 순.
+//   mods 는 «그 캐릭터 곡선 값(레벨) + 그 캐릭터 보정 − 1» 로 미리 계산한 값이다 (invite.js).
+// 세이브에 같은 초대 번호가 이미 있으면 쓰지 않는다. 빈 칸(변수 4071+k = 0)이 있으면 거기에, 없으면 초대 번호가 가장 작은(가장 오래된) 칸에 쓴다.
+// 바뀔 것이 없거나 쓸 수 없는 세이브(canWriteInvites)면 같은 배열을 돌려준다. 새 원소는 만들지 않고 기존 원소의 필드만 바꾼다.
+export function writeInvites(b, invites) {
+  if (!canWriteInvites(b)) return b;
+  const cells = inviteCells(b);
+  const fresh = invites.filter((x) => !cells.some((c) => c.id === x.id)).sort((x, y) => x.id - y.id);
+  if (!fresh.length) return b;
+
+  let [len, i] = ber(b, 0);
+  const head = b.subarray(0, i + len);
+  i += len;
+  const top = [];
+  while (i < b.length) {
+    let id, sz;
+    [id, i] = ber(b, i);
+    [sz, i] = ber(b, i);
+    top.push([id, b.subarray(i, i + sz)]);
+    i += sz;
+  }
+  const sys = top.find(([id]) => id === 0x65), acts = top.find(([id]) => id === 0x6c);
+  if (!sys || !acts) throw new Error("no system");
+
+  // 액터 목록
+  let [count, j] = ber(acts[1], 0);
+  const elems = [];
+  for (let k = 0; k < count; k++) {
+    let idx;
+    [idx, j] = ber(acts[1], j);
+    const st = j;
+    for (;;) {
+      let id, sz;
+      [id, j] = ber(acts[1], j);
+      if (id === 0) break;
+      [sz, j] = ber(acts[1], j);
+      j += sz;
+    }
+    elems.push([idx, readStruct(acts[1].subarray(st, j))]);
+  }
+  // 기존 원소의 필드만 바꾼다 (엔진이 쓴 다른 필드는 그대로, 상태는 비운다)
+  const put = (idx, st) => {
+    const e = elems.find(([x]) => x === idx);
+    for (const [id, data] of st.list) setField(e[1], id, data);
+    const sl = e[1].list.find(([k]) => k === 0x51);
+    const sv = e[1].list.find(([k]) => k === 0x52);
+    if (sv && sl) sv[1] = new Uint8Array(sv[1].length);
+  };
+
+  const st = readStruct(sys[1]);
+  const old = st.list.find(([id]) => id === 0x22)?.[1] ?? new Uint8Array();
+  const total = Math.max(Math.floor(old.length / 4), INVITE.TURN + INVITE.CELLS - 1);
+  const vars = new Uint8Array(total * 4);
+  vars.set(old.subarray(0, Math.floor(old.length / 4) * 4));
+  const dv = new DataView(vars.buffer);
+  const set = (n, v) => dv.setInt32((n - 1) * 4, v, true);
+  const get = (n) => dv.getInt32((n - 1) * 4, true);
+
+  for (const x of fresh) {
+    let k = cells.findIndex((c) => c.body === 0);
+    if (k < 0) k = cells.reduce((m, c, n) => (c.id < cells[m].id ? n : m), 0);
+    const body = INVITE.BODY_ACTOR + (x.dual ? INVITE.CELLS : 0) + k;
+    // 이름은 한손·쌍수 몸체 둘 다에 쓴다 (게임이 \N[262+k] 로 이름을 보인다). 안 쓰는 쪽은 이름만 있는 구조체.
+    const other = INVITE.BODY_ACTOR + k + (x.dual ? 0 : INVITE.CELLS);
+    setField(elems.find(([idx]) => idx === other)[1], 0x01, cp949Lenient(x.name));
+    put(body, bodyStruct(x, 0));
+    cells[k] = { body, id: x.id, level: x.level, actor: x.actor, promo: x.promo, fights: 0, turn: cells[k].turn + 1 };
+    set(INVITE.BODY + k, body);
+    set(INVITE.ID + k, x.id);
+    set(INVITE.LEVEL + k, x.level);
+    set(INVITE.ACTOR + k, x.actor);
+    set(INVITE.PROMO + k, x.promo);
+    set(INVITE.FIGHTS + k, 0);
+    set(INVITE.TURN + k, get(INVITE.TURN + k) + 1);
+  }
+
+  acts[1] = concat([berBytes(elems.length), ...elems.flatMap(([idx, s]) => [berBytes(idx), writeStruct(s)])]);
+  for (const [id, data] of [[0x21, new Uint8Array(berBytes(total))], [0x22, vars]]) {
+    const f = st.list.find(([k]) => k === id);
+    if (f) f[1] = data;
+    else {
+      const at = st.list.findIndex(([k]) => k > id);
+      st.list.splice(at < 0 ? st.list.length : at, 0, [id, data]);
+    }
+  }
+  const parts = st.list.flatMap(([id, data]) => [berBytes(id), berBytes(data.length), data]);
+  if (st.end) parts.push([0]);
+  sys[1] = concat(parts);
+  return concat([head, ...top.flatMap(([id, data]) => [berBytes(id), berBytes(data.length), data])]);
+}
