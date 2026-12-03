@@ -689,7 +689,7 @@ async function loadInvites() {
 const inviteFill = (bytes, pending) => {
   const cells = inviteCells(bytes);
   const waiting = pending.filter((p) => !cells.some((c) => c.id === p.id)).length;
-  return Math.min(INVITE.CELLS, cells.filter((c) => c.body !== 0).length + waiting);
+  return Math.min(INVITE.OPEN, cells.filter((c) => c.body !== 0).length + waiting);
 };
 
 async function openInvite(publicId, nickname) {
@@ -788,7 +788,7 @@ async function openInvite(publicId, nickname) {
       const gap = !canInviteLevel(card.card.level, s.sum.level);
       li.dataset.slot = s.slot;
       li.querySelector(".pick-name").textContent = `슬롯 ${s.slot} · ${sl[i].name || who(s.sum)} Lv${s.sum.level}`;
-      li.querySelector(".pick-sub").textContent = !backed ? "백업 전" : same ? "같은 플레이" : gap ? `Lv${card.card.level - INVITE_LEVEL_GAP} 부터 초대` : !writable ? "한 번 저장한 뒤 들어옴" : fill >= INVITE.CELLS ? "초대 칸 3/3 · 가장 오래된 칸에 넣음" : `초대 칸 ${fill}/${INVITE.CELLS}`;
+      li.querySelector(".pick-sub").textContent = !backed ? "백업 전" : same ? "같은 플레이" : gap ? `Lv${card.card.level - INVITE_LEVEL_GAP} 부터 초대` : !writable ? "한 번 저장한 뒤 들어옴" : fill >= INVITE.OPEN ? `초대 칸 ${INVITE.OPEN}/${INVITE.OPEN} · 지금 동료와 바꿈` : `초대 칸 ${fill}/${INVITE.OPEN}`;
       li.querySelector(".tag").hidden = true;
       drawSprite(li.querySelector("img.px"), sl[i]);
       if (backed && !same && !gap && (!testId || writable)) {
@@ -1144,8 +1144,7 @@ function cleanParallelOnLoad(FS) {
         // 대기 중인 유저 동료 초대 (같은 초대 번호가 이미 있으면 쓰지 않는다)
         try {
           const slot = Number(path.match(/Save(\d+)\.lsd$/i)[1]);
-          const list = invitesBySlot.get(slot);
-          if (list) out = writeInvites(out, list);
+          out = writeInvites(out, invitesBySlot.get(slot) ?? []);  // 대기 초대가 없어도 서버 유저 한 칸만 남긴다 (#427)
         } catch (e) {
           console.warn("[save] 초대 넣기 실패", e);
         }

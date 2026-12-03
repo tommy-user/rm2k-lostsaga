@@ -384,7 +384,15 @@ export function setVariable(b, n, value) {
 }
 
 // PC판용으로 내보낼 세이브: 오늘 날짜 변수를 0 으로 둔다.
-export const forPc = (b) => setVariable(b, VAR_TODAY, 0);
+export const forPc = (b) => {
+  b = setVariable(b, VAR_TODAY, 0);
+  try {
+    b = writeInvites(b);  // 서버 유저 한 칸만 (운영 지시 #427)
+  } catch (e) {
+    console.warn("[pc] 초대 칸 정리 실패", e);
+  }
+  return b;
+};
 
 // ---- 유저 동료 초대 (스튜디오 docs/party-invite.md «세이브 약속») ----
 // 읽기(inviteOf)는 서버 lsd.ts 와 같은 내용이다. 한쪽을 고치면 다른 쪽도 고친다.
@@ -396,7 +404,8 @@ export const INVITE = {
   PROMO: 4083,      // 승급 단계
   FIGHTS: 4086,     // 함께 싸운 합 (게임이 씀)
   TURN: 4089,       // 쓰기 차례 (런처가 칸을 쓸 때마다 +1)
-  CELLS: 3,
+  CELLS: 3,         // 세이브에 있는 칸 수 (게임 데이터 약속)
+  OPEN: 1,          // 쓰는 칸 수. 운영 지시 #427 로 서버 유저는 한 명만 — 나머지 칸은 런처가 비운다
   ID_MAX: 9999999,
   BODY_ACTOR: 262,  // 한손 262+k, 쌍수 265+k
   HERO_MAX: 75,     // 직업 주인공 액터 1–75 (95 몬스터 주인공은 초대 대상이 아니다)
@@ -504,13 +513,25 @@ export function canWriteInvites(b) {
 // 대기 초대를 세이브 사본의 초대 칸에 써 넣는다. 플레이어에 넘기는 사본에만 쓴다 (기기·클라우드 바이트는 건드리지 않는다).
 // invites: [{id, level, actor, promo, name, title, sprite, spriteIndex, face, faceIndex, mods[6], skills[], equips[5], dual}] 초대 번호 순.
 //   mods 는 «그 캐릭터 곡선 값(레벨) + 그 캐릭터 보정 − 1» 로 미리 계산한 값이다 (invite.js).
-// 세이브에 같은 초대 번호가 이미 있으면 쓰지 않는다. 빈 칸(변수 4071+k = 0)이 있으면 거기에, 없으면 초대 번호가 가장 작은(가장 오래된) 칸에 쓴다.
+// 운영 지시 #427: 서버 유저는 INVITE.OPEN(1) 칸만 쓴다.
+//   찬 칸 중 OPEN 개만 남긴다 (파티에 있는 칸 먼저, 그다음 초대 번호가 큰 칸). 남기지 않는 찬 칸은 몸체 변수를 0 으로,
+//   쓰기 차례를 +1 해서 게임이 파티에서 조용히 풀고 빈 칸으로 보이게 한다 (초대 번호·함께 싸운 합은 서버 집계용으로 둔다).
+//   새 초대는 세이브에 있는 가장 큰 초대 번호보다 큰 것 중 가장 새 OPEN 개만 쓴다 (아직 전달 안 된 옛 초대가 새 초대를 덮지 않게).
+//   남긴 칸이 OPEN 개보다 적으면 빈 칸에, 아니면 남긴 칸 중 초대 번호가 가장 작은 칸에 쓴다.
 // 바뀔 것이 없거나 쓸 수 없는 세이브(canWriteInvites)면 같은 배열을 돌려준다. 새 원소는 만들지 않고 기존 원소의 필드만 바꾼다.
-export function writeInvites(b, invites) {
+export function writeInvites(b, invites = []) {
   if (!canWriteInvites(b)) return b;
   const cells = inviteCells(b);
-  const fresh = invites.filter((x) => !cells.some((c) => c.id === x.id)).sort((x, y) => x.id - y.id);
-  if (!fresh.length) return b;
+  const party = parseLsd(b).party;
+  const inParty = (k) => party.includes(cells[k].body);
+  const filled = cells.map((c, k) => k).filter((k) => cells[k].body !== 0)
+    .sort((x, y) => (inParty(y) - inParty(x)) || (cells[y].id - cells[x].id));
+  const keep = filled.slice(0, INVITE.OPEN);
+  const clear = filled.slice(INVITE.OPEN);
+  const newest = Math.max(0, ...cells.map((c) => c.id));
+  const fresh = invites.filter((x) => x.id > newest).sort((x, y) => x.id - y.id).slice(-INVITE.OPEN);
+  if (!fresh.length && !clear.length) return b;
+  for (const k of clear) cells[k] = { ...cells[k], body: 0 };
 
   let [len, i] = ber(b, 0);
   const head = b.subarray(0, i + len);
@@ -560,9 +581,18 @@ export function writeInvites(b, invites) {
   const set = (n, v) => dv.setInt32((n - 1) * 4, v, true);
   const get = (n) => dv.getInt32((n - 1) * 4, true);
 
+  for (const k of clear) {
+    set(INVITE.BODY + k, 0);
+    set(INVITE.TURN + k, get(INVITE.TURN + k) + 1);
+  }
   for (const x of fresh) {
-    let k = cells.findIndex((c) => c.body === 0);
-    if (k < 0) k = cells.reduce((m, c, n) => (c.id < cells[m].id ? n : m), 0);
+    let k;
+    if (keep.length < INVITE.OPEN) {
+      k = cells.findIndex((c, n) => c.body === 0 && !keep.includes(n));
+      keep.push(k);
+    } else {
+      k = keep.reduce((m, n) => (cells[n].id < cells[m].id ? n : m));
+    }
     const body = INVITE.BODY_ACTOR + (x.dual ? INVITE.CELLS : 0) + k;
     // 이름은 한손·쌍수 몸체 둘 다에 쓴다 (게임이 \N[262+k] 로 이름을 보인다). 안 쓰는 쪽은 이름만 있는 구조체.
     const other = INVITE.BODY_ACTOR + k + (x.dual ? 0 : INVITE.CELLS);
