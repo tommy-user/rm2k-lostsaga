@@ -440,6 +440,9 @@ async function renderNickname() {
 let reps = [];
 const MAX_REPS = 3;
 const canChooseRep = () => !offline && sync.online && !sync.anonymous;
+// 유저 동료 초대는 게임 릴리즈 전까지 테스트 링크에서만 (true 로 바꾸면 웹판에도 열린다)
+const INVITE_OPEN = false;
+const inviteOn = () => INVITE_OPEN || !!testId;
 const canInviteNow = () => (testId ? true : canChooseRep());
 // 세이브 슬롯이 가리키는 플레이가 대표인 칸 (아니면 null)
 const repOfSlot = (slot) => reps.find((r) => r.run_id === sync.slotRuns.get(slot))?.rep_slot ?? null;
@@ -506,7 +509,8 @@ async function renderProfile() {
   if (autoNick(profile)) notes.push("임시 닉네임 · 계정 상자에서 정할 수 있습니다");
   $("#pf-note").textContent = notes.join(" · ");
   if (!profile) return;
-  sync.inviteFights().then((n) => { $("#pf-invite").textContent = `${n}번`; }).catch(() => { $("#pf-invite").textContent = "—"; });
+  $("#pf-invite-row").hidden = !inviteOn();
+  if (inviteOn()) sync.inviteFights().then((n) => { $("#pf-invite").textContent = `${n}번`; }).catch(() => { $("#pf-invite").textContent = "—"; });
   // 난이도가 있는 레이드는 기록이 있는 가장 높은 난이도 한 줄
   for (const [raid, short] of [["urd", "샘"], ["kraken", "크라켄"]]) {
     const dd = $(`#pf-rank-${raid}`), kinds = [...DIFF_KINDS[raid]].reverse();
@@ -997,7 +1001,7 @@ function rankRow(tpl, r, l) {
   if (face) drawFace(face, l);
   drawSprite(li.querySelector(".sprite"), l);
   // 누르면 그 사람의 대표 카드 (유저 동료 초대)
-  if (canRead() && !r.me && r.public_id) {
+  if (inviteOn() && canRead() && !r.me && r.public_id) {
     li.dataset.invite = "";
     li.tabIndex = 0;
     li.setAttribute("role", "button");
@@ -1207,7 +1211,7 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     }
     step("clock");
     if (!offline) await sync.syncClock();
-    if (!offline) await loadInvites();
+    if (!offline && INVITE_OPEN) await loadInvites();
     if (testId) await loadTestInvites();
     step("engine");
     history.replaceState(null, "", `?game=${GAME}&engine=rpg2kv150&config-path=${CONFIG_DIR}${args}${dev}`);
