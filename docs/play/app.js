@@ -1007,8 +1007,8 @@ function rankRow(tpl, r, l) {
   const face = li.querySelector(".face");
   if (face) drawFace(face, l);
   drawSprite(li.querySelector(".sprite"), l);
-  // 누르면 그 사람의 대표 카드 (유저 동료 초대)
-  if (inviteOn() && canRead() && !r.me && r.public_id) {
+  // 누르면 그 사람의 대표 카드 (유저 동료 초대). 내 줄도 누를 수 있다 — 내 다른 플레이의 대표를 초대 (같은 플레이만 막힘)
+  if (inviteOn() && canRead() && r.public_id) {
     li.dataset.invite = "";
     li.tabIndex = 0;
     li.setAttribute("role", "button");
