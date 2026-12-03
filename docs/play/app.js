@@ -440,8 +440,8 @@ async function renderNickname() {
 let reps = [];
 const MAX_REPS = 3;
 const canChooseRep = () => !offline && sync.online && !sync.anonymous;
-// 유저 동료 초대는 게임 릴리즈 전까지 테스트 링크에서만 (true 로 바꾸면 웹판에도 열린다)
-const INVITE_OPEN = false;
+// 유저 동료 초대: 웹판에 열림 (v3.15, 운영 지시 #423). false 로 바꾸면 테스트 링크에서만.
+const INVITE_OPEN = true;
 const inviteOn = () => INVITE_OPEN || !!testId;
 const canInviteNow = () => (testId ? true : canChooseRep());
 // 세이브 슬롯이 가리키는 플레이가 대표인 칸 (아니면 null)
