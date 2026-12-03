@@ -13,8 +13,10 @@ const read = (storage, testId) => {
   return { next: 1, slots: {} };
 };
 
-// 들어갈 레벨: 카드 레벨, 단 그 세이브 주인공 레벨 + 5 보다 높으면 주인공 레벨 + 5 (세린 파티와 같은 규칙, 서버 create_invite 와 같음).
+// 초대할 수 있는 레벨: 그 세이브 주인공 레벨 + 5 까지 (세린 파티와 같은 규칙, 서버 create_invite 의 level_gap 과 같음, 운영 지시 #410).
+// Lv1 주인공은 Lv6 까지. 들어갈 레벨은 카드 레벨 그대로다 (inviteLevel 은 혹시 넘은 값이 와도 상한으로 자른다).
 export const INVITE_LEVEL_GAP = 5;
+export const canInviteLevel = (cardLevel, hostLevel) => (Number(cardLevel) || 1) <= (Number(hostLevel) || 1) + INVITE_LEVEL_GAP;
 export const inviteLevel = (cardLevel, hostLevel) => Math.max(1, Math.min(Number(cardLevel) || 1, (Number(hostLevel) || 1) + INVITE_LEVEL_GAP));
 
 // 슬롯 → 대기 초대 목록
@@ -22,8 +24,9 @@ export function testPending(storage, testId) {
   return new Map(Object.entries(read(storage, testId).slots).map(([s, list]) => [Number(s), list]));
 }
 
-// slot 의 세이브(주인공 레벨 hostLevel)에 카드를 초대한다. 돌려주는 값 {id, level}
+// slot 의 세이브(주인공 레벨 hostLevel)에 카드를 초대한다. 돌려주는 값 {id, level}, 레벨이 5 넘게 높으면 null
 export function addTestInvite(storage, testId, slot, { card, owner_nickname }, hostLevel) {
+  if (!canInviteLevel(card.level, hostLevel)) return null;
   const st = read(storage, testId);
   const id = st.next > ID_MAX ? 1 : st.next;
   const level = inviteLevel(card.level, hostLevel);
