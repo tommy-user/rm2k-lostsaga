@@ -1,3 +1,4 @@
+import { JOBS } from "./look.js";
 // 유저 동료 초대: 서버가 준 초대(카드)를 세이브 사본에 써 넣을 값으로 바꾼다 (쓰는 쪽은 lsd.js 의 writeInvites).
 // 몸체 액터의 DB 능력치 곡선은 모든 레벨 1 이라, 보정 칸에 «그 캐릭터의 곡선 값(레벨) + 그 캐릭터의 보정 − 1» 을 쓴다.
 // 장비 수치는 엔진이 더하므로 넣지 않는다.
@@ -25,7 +26,8 @@ export function prepareInvite(inv, entry, look) {
     actor: card.actor,
     promo: card.promotion,
     name: card.name ?? entry[0],
-    title: inv.owner_nickname ?? "",
+    // 칭호 칸 = 직업 (세린·가디언처럼 상태 창 이름 옆에 직업이 보이게, 운영 지시 #415). 세이브 칭호는 승급 때 바뀐 이름(브레이커 …), 없으면 기본 직업 이름
+    title: card.title || JOBS[card.job] || "",
     sprite: look.sprite,
     spriteIndex: look.spriteIndex,
     face: look.face,
