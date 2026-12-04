@@ -3,12 +3,11 @@ name: Pages
 # 소개 사이트(docs/)와 웹판(docs/play/)을 GitHub Pages 에 올린다.
 # 웹판 게임은 main 이 아니라 최신 정식 릴리즈 태그(v*, rc 제외)의 게임 폴더를 쓴다.
 # 테스트 링크(test/): main 과 열린 PR 의 게임을 웹판 게임과 비교해 바뀐 파일만 test/<id>/ 에 넣는다.
-# PR 이 열리거나 바뀌거나 닫힐 때마다 다시 만든다. PR 의 코드는 돌리지 않고 게임 폴더만 꺼낸다.
+# PR 이 열리거나 바뀌거나 닫힐 때마다 다시 만든다 (pr-pages.yaml 이 이 워크플로를 main 에서 workflow_dispatch 로 부른다 —
+# GitHub 가 2026-12-02 부터 공개 저장소의 pull_request_target 을 기본으로 막아서 옮김). PR 의 코드는 돌리지 않고 게임 폴더만 꺼낸다.
 on:
   push:
     branches: [main]
-  pull_request_target:
-    types: [opened, synchronize, reopened, closed]
   release:
     types: [published]
   workflow_dispatch:
