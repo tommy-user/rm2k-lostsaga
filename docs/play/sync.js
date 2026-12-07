@@ -8,6 +8,7 @@ import { parseLsd } from "./lsd.js";
 
 export const SAVE_DIR = "/easyrpg/lostsaga/Save";
 const SAVE_RE = /\/Save(\d+)\.lsd$/i;
+const BACKUP_RETRY_MS = 15000;
 const savePath = (slot) => `${SAVE_DIR}/Save${String(slot).padStart(2, "0")}.lsd`;
 
 // ---- IndexedDB ----
@@ -140,6 +141,7 @@ export class SaveSync {
     this.synced = {};        // 슬롯 → 마지막으로 클라우드와 맞춘 해시
     this.slotRuns = new Map();  // 슬롯 → 클라우드의 지금 세이브가 속한 플레이(run)
     this.busy = Promise.resolve();
+    this.retryTimer = null;
     this.online = false;
     this.events = [];  // 접속 전에 생긴 시작 기록. 접속하면 보낸다
   }
@@ -216,8 +218,8 @@ export class SaveSync {
       this.online = true;
       for (const e of this.events.splice(0)) this.logEvent(e.p_kind, { detail: e.p_detail, ms: e.p_ms, bytes: e.p_bytes, info: e.p_info });
       await this.pull();
-      await this.flush();
       this.status("ok", "온라인");
+      await this.flush();
     } catch (e) {
       console.warn("[sync]", e);
       this.status("offline", "오프라인");
@@ -435,9 +437,11 @@ export class SaveSync {
     this.busy = this.busy.then(() => this.flush()).catch((e) => console.warn("[sync]", e));
   }
 
-  // 대기열을 순서대로 올린다. 네트워크 오류면 멈추고 다음 기회에 다시 한다.
+  // 대기열을 순서대로 올린다. 업로드 예외가 나면 현재 항목부터 다시 시도한다.
   async flush() {
     if (!this.online) return;
+    clearTimeout(this.retryTimer);
+    this.retryTimer = null;
     for (;;) {
       const db = await metaDb();
       const item = await new Promise((resolve, reject) => {
@@ -453,7 +457,11 @@ export class SaveSync {
         result = await this.upload(item.slot, new Uint8Array(item.bytes));
       } catch (e) {
         console.warn("[sync] upload", e);
-        this.status("offline", "오프라인 · 다음 접속 때 백업");
+        this.status("offline", "연결 문제 · 백업 재시도 대기");
+        this.retryTimer = setTimeout(() => {
+          this.retryTimer = null;
+          this.flushSoon();
+        }, BACKUP_RETRY_MS);
         return;
       }
       const db2 = await metaDb();
