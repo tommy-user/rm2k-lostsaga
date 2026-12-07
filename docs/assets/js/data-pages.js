@@ -395,6 +395,7 @@
         var it = byId[id];
         if (!it) return;
         detail(it);
+        if (!/^#item-/.test(location.hash)) prevHash = location.hash;
         if (idlg.showModal) { if (!idlg.open) idlg.showModal(); } else idlg.setAttribute("open", "");
         idlg.scrollTop = 0;
         if (focus === "fx") { var f = idlg.querySelector(".idlg__fxs"); if (f) f.scrollIntoView({ block: "nearest" }); }
@@ -403,7 +404,8 @@
       function closeItem() {
         if (idlg.close) idlg.close(); else idlg.removeAttribute("open");
       }
-      idlg.addEventListener("close", function () { if (/^#item-/.test(location.hash) && history.replaceState) history.replaceState(null, "", location.pathname + location.search); });
+      var prevHash = "";
+      idlg.addEventListener("close", function () { if (/^#item-/.test(location.hash) && history.replaceState) history.replaceState(null, "", location.pathname + location.search + prevHash); });
       idlg.addEventListener("click", function (e) {
         if (e.target === idlg || e.target.closest(".map-dlg__close")) closeItem();
       });
@@ -418,8 +420,86 @@
         return "<tr><th>" + badge(g.key) + "</th><td>" + esc(g.desc) + "</td></tr>";
       }).join("") + "<tr><th>" + badge("god") + "</th><td>엔딩 뒤에 얻는 장비.</td></tr>";
       document.getElementById("upgrade").textContent = d.upgrade.desc;
+      // ── 특수 효과 색인 (운영 지시 #511): 효과 이름·특성 칩 → 장비 ──
+      var NUM = /\d+(?:\.\d+)?/g;
+      function specKey(t) { return String(t).replace(/\d+/g, "N"); }
+      // 같은 꼴 글에서 수치만 다르면 범위("60~80%")로, 꼴이 다르면 가장 흔한 글 + "외 N종"
+      function mergeTexts(list) {
+        var u = [], freq = {};
+        list.forEach(function (t) { if (u.indexOf(t) < 0) u.push(t); freq[t] = (freq[t] || 0) + 1; });
+        if (u.length === 1) return { text: u[0], more: 0 };
+        var sk = u[0].replace(NUM, "#");
+        if (u.every(function (t) { return t.replace(NUM, "#") === sk; })) {
+          var nums = u.map(function (t) { return t.match(NUM); }), i = 0;
+          return { text: sk.replace(/#/g, function () {
+            var k = i++, v = nums.map(function (n) { return +n[k]; }), a = Math.min.apply(null, v), b = Math.max.apply(null, v);
+            return a === b ? String(a) : a + "~" + b;
+          }), more: 0 };
+        }
+        var rep = u.slice().sort(function (a, b) { return freq[b] - freq[a]; })[0];
+        return { text: rep, more: u.length - 1 };
+      }
+      var fxIdx = {}, spIdx = {};
+      Object.keys(byId).forEach(function (id) {
+        var it = byId[id];
+        if (!isEquip(it)) return;
+        (it.effects || []).forEach(function (f, i) {
+          var e = fxIdx[f.name] || (fxIdx[f.name] = { name: f.name, kind: f.kind, ids: [], texts: [], maxTexts: [] });
+          e.ids.push(it.id); e.texts.push(f.text);
+          var mx = it.effectsMax && it.effectsMax[i];
+          if (mx && mx.text !== f.text) e.maxTexts.push(mx.text);
+        });
+        var seenK = {};
+        (it.specs || []).forEach(function (sp) {
+          var k = specKey(sp.t), e = spIdx[k] || (spIdx[k] = { key: k, ts: [], tips: [], ids: [] });
+          e.ts.push(sp.t); if (sp.tip) e.tips.push(sp.tip);
+          if (!seenK[k]) { seenK[k] = 1; e.ids.push(it.id); }
+        });
+      });
+      function fxHas(it, v) {
+        var n = v.slice(2);
+        if (v.charAt(0) === "e") return (it.effects || []).some(function (f) { return f.name === n; });
+        return (it.specs || []).some(function (sp) { return specKey(sp.t) === n; });
+      }
+      // 해시·이름으로 온 값 → select 값 ("e:이름" / "s:특성꼴")
+      function fxValue(raw) {
+        if (fxIdx[raw]) return "e:" + raw;
+        var k = specKey(raw);
+        return spIdx[k] ? "s:" + k : "";
+      }
+      var FX_KINDS = [["일반", "일반 효과"], ["전용", "전용 효과"], ["기술", "전용 기술"]];
+      function byCount(a, b) { return (b.ids.length - a.ids.length) || ((a.name || a.key) < (b.name || b.key) ? -1 : 1); }
+      function fxList(kind) { return Object.keys(fxIdx).map(function (k) { return fxIdx[k]; }).filter(function (e) { return e.kind === kind; }).sort(byCount); }
+      var spList = Object.keys(spIdx).map(function (k) { return spIdx[k]; }).sort(byCount);
+      function spLabel(e) { return mergeTexts(e.ts).text; }
+      function fxOverview() {
+        var h = FX_KINDS.map(function (g) {
+          var rows = fxList(g[0]).map(function (e) {
+            var m = mergeTexts(e.texts), mx = e.maxTexts.length ? mergeTexts(e.maxTexts) : null;
+            return '<li class="fx-row"><button type="button" class="fx ' + (FX_CLS[e.kind] || "") + '" data-fx="e:' + esc(e.name) + '">◆' + esc(e.name) + "</button>" +
+              '<p class="fx-row__t">' + esc(m.text) + (m.more ? ' <span class="dim">외 수치 ' + m.more + "종</span>" : "") +
+              (mx ? '<span class="fx-row__max"><span class="pixel gold">최대 강화</span> ' + esc(mx.text) + "</span>" : "") + "</p>" +
+              '<span class="fx-row__n pixel">' + e.ids.length + "벌</span></li>";
+          }).join("");
+          return '<section class="win win--plain fx-grp"><h3 class="pixel">' + g[1] + ' <span class="dim">' + fxList(g[0]).length + "종</span></h3><ul>" + rows + "</ul></section>";
+        }).join("");
+        var sp = spList.map(function (e) {
+          var t = e.tips.length ? mergeTexts(e.tips) : null;
+          return '<li class="fx-row"><button type="button" class="spec" data-fx="s:' + esc(e.key) + '">' + esc(spLabel(e)) + "</button>" +
+            '<p class="fx-row__t">' + (t ? esc(t.text) : "") + "</p>" + '<span class="fx-row__n pixel">' + e.ids.length + "벌</span></li>";
+        }).join("");
+        return h + '<section class="win win--plain fx-grp"><h3 class="pixel">특성 <span class="dim">' + spList.length + "종</span></h3><ul>" + sp + "</ul></section>";
+      }
       var tabs = document.getElementById("item-tabs");
       var q = document.getElementById("item-q");
+      var fxSel = document.getElementById("item-fx");
+      fxSel.innerHTML = '<option value="">모든 특수 효과</option>' + FX_KINDS.map(function (g) {
+        return '<optgroup label="' + g[1] + '">' + fxList(g[0]).map(function (e) {
+          return '<option value="e:' + esc(e.name) + '">' + esc(e.name) + " · " + e.ids.length + "</option>";
+        }).join("") + "</optgroup>";
+      }).join("") + '<optgroup label="특성">' + spList.map(function (e) {
+        return '<option value="s:' + esc(e.key) + '">' + esc(spLabel(e)) + " · " + e.ids.length + "</option>";
+      }).join("") + "</optgroup>";
       var cur = "all";
       var sort = { key: null, dir: 1 };
       var gradeSel = document.getElementById("item-grade");
@@ -500,6 +580,7 @@
               if (!isEquip(it) || (ks && ks.indexOf(gk || jobSel.value) < 0)) return;
             }
             if (handSel.value && !!it.twoHanded !== (handSel.value === "two")) return;
+            if (fxSel.value && !fxHas(it, fxSel.value)) return;
             if (word && ((it.name + " " + (it.desc || "") + " " + (it.job || "") + " " + dropSrc(it).map(function (s) { return s.name + " " + s.region; }).join(" ") + " " +
                 (it.effects || []).map(function (f) { return f.name + " " + f.text; }).join(" ") + " " + (it.sources || []).map(function (s) { return s.places.join(" "); }).join(" ") + " " + (it.note || "")).toLowerCase().indexOf(word) < 0)) return;
             rows.push({ it: it, cat: c.name });
@@ -525,11 +606,54 @@
       gradeSel.addEventListener("change", refresh);
       jobSel.addEventListener("change", refresh);
       handSel.addEventListener("change", refresh);
+      fxSel.addEventListener("change", function () { setHash(fxSel.value ? "fx=" + encodeURIComponent(fxSel.value.slice(2)) : ""); refresh(); });
       viewToggle(refresh);
       render();
-      // items.html#item-<번호> 로 오면 그 아이템 창을 연다 (공유용)
-      var hm = /^#item-(\d+)$/.exec(location.hash);
-      if (hm) openItem(+hm[1]);
+
+      // ── 보기: 도감 / 특수 효과 / 템 세팅. 해시: #fx=이름 · #effects · #sim=… · #item-번호 (공유용) ──
+      var modeBtns = document.getElementById("item-modes");
+      var panes = { cat: document.getElementById("mode-cat"), fx: document.getElementById("mode-fx"), sim: document.getElementById("mode-sim") };
+      var mode = "cat", simMounted = false;
+      function setHash(h) { if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); }
+      var ctx = { d: d, byId: byId, esc: esc, badge: badge, openItem: openItem, rank: rank, fxIdx: fxIdx, fxList: fxList, FX_KINDS: FX_KINDS,
+        specKey: specKey, spList: spList, spLabel: spLabel, mergeTexts: mergeTexts, isEquip: isEquip, setHash: setHash, FX_CLS: FX_CLS, handChip: handChip,
+        dropSrc: dropSrc };
+      function setMode(m) {
+        mode = m;
+        Object.keys(panes).forEach(function (k) { panes[k].hidden = k !== m; });
+        modeBtns.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.m === m ? "true" : "false"); });
+        if (m === "fx" && !panes.fx.firstChild) panes.fx.innerHTML = fxOverview();
+        if (m === "sim" && !simMounted && window.ItemSim) { simMounted = true; window.ItemSim.mount(ctx, panes.sim); }
+      }
+      function applyHash() {
+        var h = decodeURIComponent(location.hash.slice(1) || "");
+        var m;
+        if ((m = /^item-(\d+)$/.exec(h))) { openItem(+m[1]); return; }
+        if (h.indexOf("fx=") === 0) {
+          var v = fxValue(h.slice(3));
+          fxSel.value = v; if (v) cur = "all";
+          setMode("cat"); refresh(); return;
+        }
+        if (h === "effects") { setMode("fx"); return; }
+        if (h === "sim" || h.indexOf("sim=") === 0) { setMode("sim"); if (window.ItemSim) window.ItemSim.fromHash(h.slice(4)); return; }
+        setMode("cat");
+      }
+      modeBtns.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        setMode(b.dataset.m);
+        setHash(b.dataset.m === "fx" ? "effects" : b.dataset.m === "sim" ? "sim" : (fxSel.value ? "fx=" + encodeURIComponent(fxSel.value.slice(2)) : ""));
+        if (b.dataset.m === "sim" && window.ItemSim) window.ItemSim.shown();
+      });
+      panes.fx.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-fx]");
+        if (!b) return;
+        fxSel.value = b.dataset.fx; cur = "all"; setMode("cat"); refresh();
+        setHash("fx=" + encodeURIComponent(b.dataset.fx.slice(2)));
+        window.scrollTo(0, panes.cat.getBoundingClientRect().top + window.pageYOffset - 70);
+      });
+      window.addEventListener("hashchange", applyHash);
+      applyHash();
     });
   }
 

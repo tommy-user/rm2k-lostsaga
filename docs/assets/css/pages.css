@@ -488,3 +488,46 @@ button.fx:hover, button.fx:focus-visible { filter: brightness(1.25); outline: 1p
 .faction-card:hover img, .faction-card:focus-visible img { transform: translateY(-6px); filter: brightness(1.08); }
 .faction-card h3, .intro-grid h2 { transition: color var(--t-fast) ease; }
 @media (prefers-reduced-motion: reduce) { .faction-card:hover img, .faction-card:focus-visible img { transform: none; } }
+
+/* ── 아이템: 특수 효과 보기 · 템 세팅 (운영 지시 #511) ── */
+.item-modes { margin-bottom: 14px; }
+#mode-fx, #mode-sim { display: grid; gap: 14px; }
+#mode-fx[hidden], #mode-sim[hidden], #mode-cat[hidden] { display: none; }
+.fx-grp { padding: 14px 16px; }
+.fx-grp h3, .sim-slot h3, #mode-sim section h3 { margin: 0 0 8px; font-weight: 400; font-size: .85rem; color: var(--gold); }
+.fx-grp ul { list-style: none; margin: 0; padding: 0; }
+.fx-row { display: grid; grid-template-columns: minmax(7em, 11em) minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid rgba(201, 211, 242, .15); }
+.fx-row:first-child { border-top: 0; }
+.fx-row > button { justify-self: start; max-width: 100%; white-space: normal; text-align: left; }
+.fx-row__t { margin: 0; font-size: .85rem; color: var(--ink-dim); overflow-wrap: anywhere; }
+.fx-row__max { display: block; margin-top: 2px; }
+.fx-row__n { font-size: .75rem; color: var(--gold); white-space: nowrap; }
+.sim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; }
+.sim-f { display: flex; align-items: center; gap: 8px; font-family: var(--pixel); font-size: .85rem; color: var(--gold); }
+.sim-bar select, .sim-bar input[type="number"], .sim-slot select, .sim-slot input { font: inherit; font-size: .95rem; color: var(--ink); background: #070b22; border: 2px solid #46538a; border-radius: 4px; padding: 6px 10px; min-width: 0; max-width: 100%; }
+.sim-bar input[type="number"] { width: 5em; }
+.sim-bar input[type="range"] { flex: 1 1 140px; min-width: 100px; accent-color: var(--gold); }
+.sim-bar select:focus, .sim-slot select:focus, .sim-slot input:focus, .sim-bar input:focus { border-color: var(--gold); outline: none; }
+.sim-reset { font-family: var(--pixel); font-size: .8rem; color: var(--ink); background: rgba(5, 8, 24, .5); border: 1px solid rgba(201, 211, 242, .4); border-radius: 3px; padding: 7px 12px; cursor: pointer; }
+.sim-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.sim-slot { padding: 12px 14px; min-width: 0; }
+.sim-slot.is-off { opacity: .55; }
+.sim-slot__pick { display: flex; gap: 8px; margin-bottom: 8px; min-width: 0; }
+.sim-slot__pick > * { flex: 1 1 0; min-width: 0; }
+.sim-slot__pick .sim-plus { flex: 0 0 auto; width: 4.5em; }
+.sim-slot__sum { margin: 0 0 6px; font-size: .85rem; }
+.sim-slot .sim-open { font-size: .78rem; }
+.sim-res { display: grid; gap: 12px; }
+.sim-res section { padding: 12px 14px; min-width: 0; }
+.sim-res__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.sim-stats th, .sim-stats td { padding: 4px 8px; }
+.sim-stats th { white-space: nowrap; }
+.sim-stats td.num { text-align: right; font-family: var(--pixel); }
+.sim-sets, .sim-fxs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .85rem; }
+.sim-fx-row__t { color: var(--ink-dim); overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .fx-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .fx-row__t { grid-column: 1 / -1; grid-row: 2; }
+  .sim-slots, .sim-res__grid { grid-template-columns: minmax(0, 1fr); }
+  .item-modes { margin-right: 0; flex-wrap: wrap; overflow: visible; }
+}
