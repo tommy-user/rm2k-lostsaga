@@ -681,7 +681,7 @@
       function bossCard(b) {
         if (b.secret) {
           return '<article class="boss-card boss-card--secret win"><div class="boss-card__img">' + (b.img ? '<img class="px" src="assets/img/monster/' + esc(imgName(b.img)) + '" alt="" loading="lazy">' : "") +
-            '</div><div><h3>???</h3><p class="t">???</p></div></article>';
+            '</div><div><h3>???</h3><p class="t">???</p>' + stLine(b) + "</div></article>";
         }
         return '<article class="boss-card win" id="' + esc(b._row.id) + '"><div class="boss-card__img">' + (b.img ? '<img class="px" src="assets/img/monster/' + esc(imgName(b.img)) + '" alt="' + esc(b.name) + '" loading="lazy">' : "") + "</div>" +
           "<div><h3>" + esc(b.name) + '</h3><p class="t">' + esc(b.title || "") + "</p><p>" + esc(b.desc) + "</p>" +
@@ -777,10 +777,10 @@
             if (hidden(r) || !ds.length) return dash();
             return ds.map(function (dr) { return dropName(dr) + ' <span class="dim pixel small">' + dr.prob + "%</span>"; }).join("<br>");
           } },
-        { key: "st", label: "잘 안 걸림", wide: true, get: function (r) { var st = r.m.st || []; return hidden(r) || !st.length ? null : st[0][0]; },
+        { key: "st", label: "잘 안 걸림", wide: true, get: function (r) { var st = r.m.st || []; return !st.length ? null : st[0][0]; },
           html: function (r) {
             var st = r.m.st || [];
-            if (hidden(r) || !st.length) return dash();
+            if (!st.length) return dash();
             return st.map(stText).join("<br>");
           } }
       ];
@@ -804,7 +804,7 @@
               return '<article class="mob' + (m.secret ? " mob--secret" : "") + (m.leader ? " mob--leader" : "") + '" id="' + esc(m._row.id) + '"><div class="mob__img">' + (m.img ? '<img class="px" src="assets/img/monster/' + esc(imgName(m.img)) + '"' + (m.hue && !m.secret ? ' style="filter:hue-rotate(' + m.hue + 'deg)"' : "") + ' alt="" loading="lazy">' : "") + "</div>" +
                 (m.leader ? '<p class="mob__tag pixel">리더</p>' : "") +
                 "<h3>" + (m.secret ? "???" : esc(m.name)) + "</h3>" +
-                (m.secret ? "<p>???</p>" : "<p>HP " + m.hp + " 공 " + m.atk + "</p>" + dropLine(m) + stLine(m) + (hasPlaces(m._row) ? '<p class="mob__loc">' + locBtn(m._row, "위치") + "</p>" : "")) + "</article>";
+                (m.secret ? "<p>???</p>" + stLine(m) : "<p>HP " + m.hp + " 공 " + m.atk + "</p>" + dropLine(m) + stLine(m) + (hasPlaces(m._row) ? '<p class="mob__loc">' + locBtn(m._row, "위치") + "</p>" : "")) + "</article>";
             }).join("") + "</div>" : "") + "</section>";
         }).join("");
       }
