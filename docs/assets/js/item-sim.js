@@ -138,6 +138,16 @@
         specs[sp.t].n++;
       });
     });
+    // 원작 착용 보너스: 지금 고른 캐릭터가 낄 때만 (병렬 CE 가 액터를 보고 올린다). 묶음의 장비를 모두 껴야 하는 것도 있다.
+    var bonuses = [], seenB = {}, who = charName(state.ch);
+    worn.forEach(function (w) {
+      (w.it.actorBonus || []).forEach(function (b) {
+        if (seenB[b.key] || b.who.indexOf(who) < 0) return;
+        if (!b.items.every(function (id) { return worn.some(function (x) { return x.it.id === id; }); })) return;
+        seenB[b.key] = 1; bonuses.push(b);
+        Object.keys(STAT_KO).forEach(function (k) { if (b[k]) eq[k] += b[k]; });
+      });
+    });
     // 세트: 같은 세트 장비를 낀 벌 수 (두 벌·세 벌은 합계, 한 벌짜리는 낀 것만으로)
     var sets = [], setSum = { hp: 0, mp: 0, atk: 0, def: 0, spi: 0, agi: 0 };
     sim.sets.forEach(function (st) {
@@ -156,7 +166,7 @@
       var hasArr = worn.some(function (w) { return sim.bowSet.arrows.indexOf(w.gid) >= 0; });
       if (hasBow && hasArr) { bow = Math.floor(tot.atk * sim.bowSet.pct / 100); tot.atk += bow; }
     }
-    return { base: base, eq: eq, setSum: setSum, tot: tot, fxs: fxs, specs: specOrder.map(function (t) { return specs[t]; }), sets: sets, bow: bow, worn: worn };
+    return { base: base, eq: eq, setSum: setSum, tot: tot, fxs: fxs, specs: specOrder.map(function (t) { return specs[t]; }), sets: sets, bow: bow, worn: worn, bonuses: bonuses, who: who };
   }
 
   // ── 그리기 ──
@@ -169,6 +179,11 @@
   function statText(it, plus) {
     var s = statsAt(it, plus);
     return STATS.filter(function (k) { return s[k[0]]; }).map(function (k) { return k[1] + s[k[0]]; }).join(" ");
+  }
+  function bonusText(b) {
+    var t = Object.keys(STAT_KO).filter(function (k) { return b[k]; }).map(function (k) { return STAT_KO[k] + " +" + b[k]; });
+    if (b.skills) t.push("기술 습득 " + b.skills.join(", "));
+    return t.join(", ");
   }
   function fmt(b) { return b ? Object.keys(b).map(function (k) { return STAT_KO[k] + " +" + b[k]; }).join(", ") : ""; }
   function img(dir, id, ext) { return "assets/img/" + dir + "/" + id + (ext || ".png"); }
@@ -222,8 +237,9 @@
     var specs = r.specs.map(function (s) {
       return '<span class="spec' + (s.tip ? "" : " spec--plain") + '"' + (s.tip ? ' title="' + esc(s.tip) + '"' : "") + ">" + esc(s.t) + (s.n > 1 ? " ×" + s.n : "") + "</span>";
     }).join("");
+    var bon = r.bonuses.map(function (b) { return '<p class="sim-bonus"><b class="pixel">' + esc(r.who) + " 착용 보너스:</b> " + esc(bonusText(b)) + "</p>"; }).join("");
     return '<section class="win win--plain"><h3 class="pixel">특수 효과 <span class="dim">' + r.fxs.length + "</span></h3>" +
-      (r.fxs.length ? '<ul class="sim-fxs">' + r.fxs.map(fxLine).join("") + "</ul>" : '<p class="dim">없음</p>') + "</section>" +
+      bon + (r.fxs.length ? '<ul class="sim-fxs">' + r.fxs.map(fxLine).join("") + "</ul>" : bon ? "" : '<p class="dim">없음</p>') + "</section>" +
       '<div class="sim-res__grid"><section class="win win--plain"><h3 class="pixel">특성 <span class="dim">' + r.specs.length + "</span></h3>" +
       (specs ? '<span class="specs">' + specs + "</span>" : '<p class="dim">없음</p>') + "</section>" +
       '<section class="win win--plain"><h3 class="pixel">세트 <span class="dim">' + r.sets.length + "</span></h3>" +
