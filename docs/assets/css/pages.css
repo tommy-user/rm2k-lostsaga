@@ -175,6 +175,8 @@
 .guard__learn .table { margin-top: 6px; font-size: .8rem; }
 .guard__learn .table th { font-family: var(--serif); color: var(--ink); white-space: nowrap; }
 .guard__learn .table td:first-child { white-space: nowrap; color: var(--ink-dim); }
+.grades-fold > summary { cursor: pointer; color: var(--gold); padding: 10px 0; }
+.grades-fold[open] > summary { margin-bottom: 8px; }
 .item-tools { display: flex; gap: 14px; align-items: center; margin: 0 0 12px; flex-wrap: wrap; }
 .item-tools input { font: inherit; font-size: 1rem; color: var(--ink); background: #070b22; border: 2px solid #46538a; border-radius: 4px; padding: 8px 12px; width: min(100%, 340px); }
 .item-tools input:focus { border-color: var(--gold); outline: none; }
