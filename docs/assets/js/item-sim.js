@@ -131,6 +131,7 @@
       worn.push({ it: it, plus: sl.plus, gid: it.id + sl.plus, slot: i });
       var st = statsAt(it, sl.plus);
       STATS.forEach(function (s) { eq[s[0]] += st[s[0]]; });
+      if (it.extra) { eq.hp += it.extra.hp || 0; eq.mp += it.extra.mp || 0; }   // 장비 최대 HP·MP (병렬 CE 가 올리는 값)
       fxAt(it, sl.plus).forEach(function (f) { fxs.push({ f: f, it: it }); });
       specsAt(it, sl.plus).forEach(function (sp) {
         if (!specs[sp.t]) { specs[sp.t] = { t: sp.t, tip: sp.tip, n: 0 }; specOrder.push(sp.t); }
