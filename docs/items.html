@@ -54,23 +54,35 @@
         <div class="win"><div class="table-scroll"><table class="table"><tbody id="grades"></tbody></table></div></div>
       </div>
       <h2>아이템 도감</h2>
+      <div class="item-tabs item-modes" id="item-modes" role="tablist" aria-label="보기">
+        <button type="button" role="tab" aria-selected="true" data-m="cat">도감</button>
+        <button type="button" role="tab" aria-selected="false" data-m="fx">특수 효과</button>
+        <button type="button" role="tab" aria-selected="false" data-m="sim">템 세팅</button>
+      </div>
+      <div id="mode-cat">
       <div class="item-tools">
         <input type="search" id="item-q" placeholder="이름·효과·몬스터·장소로 찾기" aria-label="아이템 찾기">
         <select id="item-cat" aria-label="부위"></select>
         <select id="item-grade" aria-label="등급"></select>
         <select id="item-job" aria-label="착용 직업"></select>
         <select id="item-hand" aria-label="한손·양손"></select>
+        <select id="item-fx" aria-label="특수 효과"></select>
         <span class="dim pixel" id="item-count"></span>
         <div class="view-toggle" id="view-toggle" role="group" aria-label="보기 방식"></div>
       </div>
       <div class="item-tabs" id="item-tabs" role="tablist" aria-label="아이템 분류"></div>
       <div class="item-list" id="items"></div>
+      </div>
+      <div id="mode-fx" hidden></div>
+      <div id="mode-sim" hidden></div>
     </div>
   </section>
 </main>
 
 <footer id="foot"></footer>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/characters.js"></script>
+<script src="assets/js/item-sim.js"></script>
 <script src="assets/js/data-pages.js"></script>
 </body>
 </html>
