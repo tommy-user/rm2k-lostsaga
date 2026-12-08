@@ -6,6 +6,7 @@ import { testPending, addTestInvite, canInviteLevel, INVITE_LEVEL_GAP } from "./
 import { registerWorker, prepareFiles, preloadGraphics, installPreload } from "./files.js";
 import { JOBS, PROMOTIONS, resolveLook, actorEntry, drawSprite, drawFace, clearArt, lookLine, growthText, playTime } from "./look.js";
 import { createPad } from "./pad.js";
+import { Minimap } from "./minimap.js";
 import { createSound } from "./sound.js";
 import { createKeys, keyName } from "./keys.js";
 import { initInstall } from "./install.js";
@@ -1235,6 +1236,9 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     player.initApi();
     pcDownloadFromEngine(player);
     window.easyrpgPlayer = player;
+    Minimap.setPlayer(player);  // 지도 오버레이가 힙에서 주인공 위치를 읽는다
+    if (save?.sum) Minimap.expect(save.sum.map_id, save.sum.position_x, save.sum.position_y);
+    else if (args.includes("new-game")) Minimap.expectStart();  // 새 게임 시작 위치는 minimap.json 에 있다
     played = true;
     sync.logEvent("play", { detail: kind, ms: performance.now() - clicked, info: times.join(" ") });
   } catch (e) {
@@ -1429,6 +1433,16 @@ function openTitle() {
   $("#title-cancel").focus();
 }
 for (const b of document.querySelectorAll('[data-act="title"]')) b.onclick = openTitle;
+
+// ---- 지도 ----
+// 게임 화면 위에 현재 맵 미니맵과 주인공 위치 점을 띄운다 (minimap.js). 게임은 그대로 돌고 키보드는 가로채지 않는다.
+Minimap.mount($("#play").querySelector(".screen"));
+Minimap.onchange = (on) => {
+  for (const b of document.querySelectorAll('[data-act="map"]')) b.setAttribute("aria-pressed", String(on));
+};
+for (const b of document.querySelectorAll('[data-act="map"]')) {
+  b.onclick = () => { Minimap.toggle(); canvas.focus(); };  // 버튼에 남은 포커스로 스페이스가 게임에 가지 않게
+}
 
 // ---- 몬스터 찾기 ----
 // 사이트의 몬스터 찾기(spawns.html)를 패널로 띄운다. 게임은 그대로 돌고, 패널 안 키 입력은 게임으로 가지 않는다(iframe).

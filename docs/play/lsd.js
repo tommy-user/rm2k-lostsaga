@@ -131,6 +131,8 @@ export function parseLsd(b) {
     leader_name: title.has(0x0b) ? cp949.decode(title.get(0x0b)) : "",
     level,
     map_id: int(loc, 0x0b),
+    position_x: int(loc, 0x0c),
+    position_y: int(loc, 0x0d),
     save_count: int(sys, 0x83),
     frame_count: int(sys, 0x0b),
     gold: int(inv, 0x15),
