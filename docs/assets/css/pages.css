@@ -575,3 +575,4 @@ button.fx:hover, button.fx:focus-visible { filter: brightness(1.25); outline: 1p
   .sim-dlg__bar { flex-wrap: wrap; }
   .item-modes { margin-right: 0; flex-wrap: wrap; overflow: visible; }
 }
+.sim-bonus { margin: 0 0 6px; font-size: .85rem; }

@@ -380,6 +380,13 @@
             return '<p class="idlg__src"><span class="pixel gold">' + esc(s.kind) + "</span> " + s.places.map(esc).join(", ") + "</p>";
           }).join("") + recipe(recipes[it.id]) + (it.note ? '<p class="idlg__note"><span class="pixel gold">참고</span> ' + esc(it.note) + "</p>" : "");
         var jobs = jobChips(it);
+        var bon = (it.actorBonus || []).map(function (b) {
+          var BN = { hp: "HP", mp: "MP", atk: "공격", def: "방어", spi: "정신", agi: "민첩" };
+          var t = Object.keys(BN).filter(function (k) { return b[k]; }).map(function (k) { return BN[k] + " +" + b[k]; });
+          if (b.skills) t.push("기술 습득 " + b.skills.join(", "));
+          var also = b.items.length > 1 ? " (" + b.items.map(function (i) { return byId[i] ? byId[i].name : i; }).join(" + ") + " 함께)" : "";
+          return "<p><b class=\"pixel gold\">" + esc(b.who.join("·")) + " 착용 보너스</b> " + esc(t.join(", ")) + esc(also) + "</p>";
+        }).join("");
         idlg.innerHTML = '<div class="map-dlg__head"><h2 id="item-dlg-title">' + esc(it.name) + " " + badge(it.grade) + " " + handChip(it) +
           (it.maxPlus ? ' <span class="dim pixel" style="font-size:.7rem">+' + it.maxPlus + "까지 강화</span>" : "") + "</h2>" +
           '<button type="button" class="map-dlg__close" aria-label="닫기">×</button></div>' +
@@ -387,6 +394,7 @@
           '<p class="idlg__intro">' + esc(introOf(it)) + "</p>" + stats +
           sec("특성", specs ? '<ul class="idlg__specs">' + specs + "</ul>" : "") +
           sec("특수 효과", fx ? '<ul class="idlg__fxs">' + fx + "</ul>" + (it.maxPlus && it.effects.some(function (f) { return f.kind === "전용"; }) ? '<p class="dim small">전용 효과는 강화 한 단계마다 확률과 수치가 10%씩 커진다.</p>' : "") : "") +
+          sec("착용 보너스", bon) +
           sec("착용", jobs ? '<p class="item__jobs">' + jobs + "</p>" : "") +
           sec("착용 가디언", guardChips(it) ? '<p class="item__jobs">' + guardChips(it) + "</p>" : "") +
           sec("얻는 곳", where || (it.srcHidden ? '<p class="dim pixel">???</p>' : '<p class="dim">아직 정리되지 않았다.</p>'));
