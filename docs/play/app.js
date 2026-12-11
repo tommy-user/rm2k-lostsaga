@@ -15,11 +15,12 @@ import { initInstall } from "./install.js";
 // 우르드의 샘·크라켄은 난이도마다 따로 줄을 세운다 (그 레이드 칩 아래 난이도 칩). 크라켄 노멀은 원래 종류 이름 "kraken" 그대로
 const URDS = ["urd_normal", "urd_hard", "urd_veryhard"];
 const KRAKENS = ["kraken", "kraken_hard", "kraken_veryhard"];
-const DIFF_KINDS = { urd: URDS, kraken: KRAKENS };
+const MADNESSES = ["madness", "madness_hard", "madness_veryhard"];   // 꿈의 심연 (운영 지시 #580). 노멀 칭호는 madness 에만
+const DIFF_KINDS = { urd: URDS, madness: MADNESSES, kraken: KRAKENS };
 const DIFF_NAME = Object.fromEntries(Object.values(DIFF_KINDS).flatMap((ks) => ks.map((k, i) => [k, ["노멀", "하드", "베리하드"][i]])));
 const raidOf = (kind) => Object.keys(DIFF_KINDS).find((r) => DIFF_KINDS[r].includes(kind)) ?? kind;
-const RAIDS = [...URDS, "dudael", "madness", ...KRAKENS];
-const RAID_SHORT = { dudael: "두다엘", madness: "심연" };
+const RAIDS = [...URDS, "dudael", ...MADNESSES, ...KRAKENS];
+const RAID_SHORT = { dudael: "두다엘" };
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -513,7 +514,7 @@ async function renderProfile() {
   $("#pf-invite-row").hidden = !inviteOn();
   if (inviteOn()) sync.inviteFights().then((n) => { $("#pf-invite").textContent = `${n}번`; }).catch(() => { $("#pf-invite").textContent = "—"; });
   // 난이도가 있는 레이드는 기록이 있는 가장 높은 난이도 한 줄
-  for (const [raid, short] of [["urd", "샘"], ["kraken", "크라켄"]]) {
+  for (const [raid, short] of [["urd", "샘"], ["madness", "심연"], ["kraken", "크라켄"]]) {
     const dd = $(`#pf-rank-${raid}`), kinds = [...DIFF_KINDS[raid]].reverse();
     dd.textContent = `${short} …`;
     Promise.all(kinds.map((k) => sync.ranking(k, null, 1).then((rows) => rows.find((r) => r.me)).catch(() => null)))
@@ -523,7 +524,7 @@ async function renderProfile() {
         dd.title = dd.textContent;   // 휴대폰 칸이 좁으면 말줄임
       });
   }
-  for (const kind of ["growth", "adventure", "wave", "dudael", "madness"]) {
+  for (const kind of ["growth", "adventure", "wave", "dudael"]) {
     const dd = $(`#pf-rank-${kind}`);
     const pre = RAID_SHORT[kind] ? `${RAID_SHORT[kind]} ` : "";
     dd.textContent = `${pre}…`;
@@ -934,22 +935,18 @@ const RANKS = {
   ...Object.fromEntries(KRAKENS.map((k) => [k, `크라켄 ${DIFF_NAME[k]} 난이도를 가장 빨리 잡은 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   dudael: "두다엘을 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.",
   ...Object.fromEntries(URDS.map((k) => [k, `우르드의 샘 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
-  madness: "꿈의 심연을 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다. 칭호: 꿈에서 깬 자(첫 처치) · 꿈으로 돌아가는 자(10번) · 각인을 새긴 자(각인 16개) · 심연에 잠긴 자(모두 3단계) · 맨정신으로 깬 자(유혹 없이 처치)",
+  ...Object.fromEntries(MADNESSES.slice(1).map((k) => [k, `꿈의 심연 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
+  madness: "꿈의 심연 노멀 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다. 칭호: 꿈에서 깬 자(첫 처치) · 꿈으로 돌아가는 자(10번) · 각인을 새긴 자(각인 16개) · 심연에 잠긴 자(모두 3단계) · 맨정신으로 깬 자(유혹 없이 처치)",
 };
-let rankRaid = "urd_normal";
-const rankDiff = { urd: "urd_normal", kraken: "kraken" };   // 레이드마다 마지막에 고른 난이도
 const RANK_LIMIT = 100;
 let rankKind = "growth", rankJob = null, rankSeq = 0;
 
-for (const b of document.querySelectorAll("#ranking [data-kind]")) {
-  b.onclick = () => { rankKind = b.dataset.kind === "raid" ? rankRaid : b.dataset.kind; showRanking(); };
-}
-for (const b of document.querySelectorAll("#rank-raids [data-raid]")) {
-  b.onclick = () => { rankKind = rankRaid = rankDiff[b.dataset.raid] ?? b.dataset.raid; showRanking(); };
-}
+// 랭킹 주소: #ranking = 첫 화면(보드), #ranking-<종류> = 상세
+const rankHash = (kind) => (kind ? `#ranking-${kind}` : "#ranking");
 for (const b of document.querySelectorAll(".rank-diff [data-diff]")) {
-  b.onclick = () => { rankKind = rankRaid = rankDiff[raidOf(b.dataset.diff)] = b.dataset.diff; showRanking(); };
+  b.onclick = () => { location.hash = rankHash(b.dataset.diff); };
 }
+$("#rank-back").onclick = () => { location.hash = "#ranking"; };
 $("#rank-jobs").replaceChildren(...[[null, "전체"], ...Object.entries(JOBS)].map(([key, label]) => {
   const b = document.createElement("button");
   b.type = "button";
@@ -959,10 +956,10 @@ $("#rank-jobs").replaceChildren(...[[null, "전체"], ...Object.entries(JOBS)].m
   return b;
 }));
 
-function rankValue(r, l) {
-  if (rankKind === "growth") return growthText(l);
-  if (rankKind === "adventure") return STAGE_NAMES[r.value] ?? `단계 ${r.value}`;
-  if (RAIDS.includes(rankKind)) return r.frames == null ? "—" : raidTime(r.frames);   // 레이드는 빠른 순이라 기록 시간이 큰 값
+function rankValue(kind, r, l) {
+  if (kind === "growth") return growthText(l);
+  if (kind === "adventure") return STAGE_NAMES[r.value] ?? `단계 ${r.value}`;
+  if (RAIDS.includes(kind)) return r.frames == null ? "—" : raidTime(r.frames);   // 레이드는 빠른 순이라 기록 시간이 큰 값
   return `웨이브 ${r.value}`;
 }
 
@@ -977,11 +974,11 @@ function minSec(frames) {
   const s = Math.round(frames / 60);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
-function rankTime(r, l) {
-  if (rankKind === "madness") return l.honor ?? `처치 ${r.value}번`;   // 꿈의 심연 칭호 (서버 madness_honor)
-  if (RAIDS.includes(rankKind)) return `처치 ${r.value}번`;
+function rankTime(kind, r, l) {
+  if (kind === "madness") return l.honor ?? `처치 ${r.value}번`;   // 꿈의 심연 칭호 (서버 madness_honor)
+  if (RAIDS.includes(kind)) return `처치 ${r.value}번`;
   if (r.frames == null) return "";
-  if (rankKind !== "wave" && !RAIDS.includes(rankKind)) return `달성 ${playTime(r.frames)}`;   // 전체 플레이 시간이 아니라 그 기록에 닿았을 때의 시간
+  if (kind !== "wave" && !RAIDS.includes(kind)) return `달성 ${playTime(r.frames)}`;   // 전체 플레이 시간이 아니라 그 기록에 닿았을 때의 시간
   return minSec(r.frames);
 }
 
@@ -997,8 +994,8 @@ function rankRow(tpl, r, l) {
   li.querySelector(".no").textContent = r.rank;
   nickLine(li.querySelector(".nick-line"), r);
   li.querySelector(".who-line").textContent = lookLine(l);
-  li.querySelector(".val").textContent = rankValue(r, l);
-  li.querySelector(".time").textContent = rankTime(r, l);
+  li.querySelector(".val").textContent = rankValue(rankKind, r, l);
+  li.querySelector(".time").textContent = rankTime(rankKind, r, l);
   if (rankKind === "madness" && l.honor_pure) {
     const pure = document.createElement("small");
     pure.className = "honor-pure";
@@ -1020,17 +1017,117 @@ function rankRow(tpl, r, l) {
   return li;
 }
 
+const RAID_NAME = { urd: "우르드의 샘", madness: "꿈의 심연", kraken: "크라켄", dudael: "두다엘" };
+const PLAIN_RANKS = [["growth", "성장", "승급 · 돌파 · 레벨"], ["adventure", "모험", "메인 시나리오 진행"], ["wave", "무한대전", "막아 낸 웨이브"]];
+// 레이드 판 순서와 색. 두다엘은 난이도가 없다
+const RAID_BOARD = [["urd", "108,196,160", URDS], ["madness", "160,112,220", MADNESSES], ["kraken", "86,150,220", KRAKENS], ["dudael", "232,206,140", ["dudael"]]];
+const BOARD_KINDS = [...PLAIN_RANKS.map((p) => p[0]), ...RAID_BOARD.flatMap((r) => r[2])];
+const rankTitle = (kind) => PLAIN_RANKS.find((p) => p[0] === kind)?.[1] ?? RAID_NAME[raidOf(kind)];
+
+function boardCell(kind, res) {
+  const box = document.createDocumentFragment();
+  const none = (text) => { const d = document.createElement("div"); d.className = "none"; d.textContent = text; box.append(d); return box; };
+  if (res === undefined) return none("불러오는 중");
+  if (!res) return none("불러오지 못했습니다");
+  const { rows, looks } = res;
+  if (!rows.length) return none("아직 기록 없음");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const [a, ...rest] = rows;
+  const one = el("div", "one"), face = el("img", "face"), who = el("div", "who");
+  face.alt = "";
+  drawFace(face, looks[0]);
+  who.append(el("b", null, a.nickname), el("span", "big", rankValue(kind, a, looks[0])), el("small", null, rankTime(kind, a, looks[0])));
+  one.append(el("span", "m", a.rank), face, who);
+  box.append(one);
+  rest.forEach((r, i) => {
+    const row = el("div", "row"), sp = el("img", "sp px");
+    sp.alt = "";
+    drawSprite(sp, looks[i + 1]);
+    row.append(el("span", `m m${r.rank}`, r.rank), sp, el("span", "n", r.nickname), el("span", "v", rankValue(kind, r, looks[i + 1]).replace(/^마스터 /, "")));
+    box.append(row);
+  });
+  box.append(el("div", "more", "전체 ›"));
+  return box;
+}
+
+// 첫 화면: 종류마다 위 세 명만 병렬로 받는다. 하나가 실패해도 그 칸만 "불러오지 못했습니다"
+async function showBoard() {
+  const seq = ++rankSeq;
+  const plain = $("#rank-plain"), raids = $("#rank-raidboard");
+  const cells = {};
+  const cardBtn = (kind, cls) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `tap ${cls}`.trim();
+    b.dataset.kind = kind;
+    b.onclick = () => { location.hash = rankHash(kind); };
+    return b;
+  };
+  plain.replaceChildren(...PLAIN_RANKS.map(([kind, title, hint]) => {
+    const b = cardBtn(kind, "");
+    const h = document.createElement("h3"), t = document.createElement("div");
+    h.textContent = title;
+    t.className = "hint";
+    t.textContent = hint;
+    b.append(h, t);
+    cells[kind] = b;
+    return b;
+  }));
+  raids.replaceChildren(...RAID_BOARD.map(([id, a, kinds]) => {
+    const box = document.createElement("div"), h = document.createElement("h3"), cols = document.createElement("div");
+    box.className = "raid";
+    box.style.setProperty("--a", a);
+    h.textContent = RAID_NAME[id];
+    cols.className = `cols${kinds.length === 1 ? " single" : ""}`;
+    kinds.forEach((kind, i) => {
+      const b = cardBtn(kind, `col d${i}`);
+      if (kinds.length > 1) {
+        const pill = document.createElement("span");
+        pill.className = "lvpill";
+        pill.textContent = DIFF_NAME[kind];
+        b.append(pill);
+      }
+      cells[kind] = b;
+      cols.append(b);
+    });
+    box.append(h, cols);
+    return box;
+  }));
+  for (const b of Object.values(cells)) b.append(boardCell("", undefined));
+  const fill = (kind, res) => {
+    if (seq !== rankSeq) return;
+    const b = cells[kind];
+    for (const n of [...b.children]) if (!n.matches("h3, .hint, .lvpill")) n.remove();
+    b.append(boardCell(kind, res));
+  };
+  if (!canRead()) {
+    for (const b of Object.values(cells)) b.querySelector(".none").textContent = "인터넷에 연결하면 볼 수 있습니다";
+    return;
+  }
+  await Promise.all(BOARD_KINDS.map(async (kind) => {
+    let res = null;
+    try {
+      // 성장·모험은 직업마다 한 명씩 올 수 있어 순위순으로 앞 세 명만 쓴다
+      const rows = (await sync.ranking(kind, null, 3)).sort((x, y) => x.rank - y.rank).slice(0, 3);
+      res = { rows, looks: await Promise.all(rows.map((r) => resolveLook(r.look ?? {}))) };
+    } catch (e) {
+      console.warn("[launcher] ranking board", kind, e);
+    }
+    fill(kind, res);
+  }));
+}
+
 async function showRanking() {
   const seq = ++rankSeq;
-  const tab = RAIDS.includes(rankKind) ? "raid" : rankKind;
-  for (const b of document.querySelectorAll("#ranking [data-kind]")) b.setAttribute("aria-selected", String(b.dataset.kind === tab));
-  $("#rank-raids").hidden = tab !== "raid";
-  $("#ranking").classList.toggle("raid", tab === "raid");
-  for (const b of $("#rank-raids").children) b.setAttribute("aria-pressed", String(b.dataset.raid === raidOf(rankKind)));
+  const diffGroup = raidOf(rankKind);
+  const plainKind = rankKind === "growth" || rankKind === "adventure";
+  $("#rank-title").textContent = rankTitle(rankKind);
+  $("#ranking").classList.toggle("raid", RAIDS.includes(rankKind));
   for (const g of document.querySelectorAll(".rank-diff")) {
-    g.hidden = g.dataset.raid !== raidOf(rankKind);
+    g.hidden = g.dataset.raid !== diffGroup;
     for (const b of g.children) b.setAttribute("aria-pressed", String(b.dataset.diff === rankKind));
   }
+  $("#rank-jobs").hidden = !plainKind;
   for (const b of $("#rank-jobs").children) b.setAttribute("aria-pressed", String(b.dataset.job === (rankJob ?? "")));
   $("#rank-note").textContent = RANKS[rankKind];
   const podium = $("#rank-podium"), list = $("#rank-list"), empty = $("#rank-empty"), bar = $("#rank-me");
@@ -1046,7 +1143,7 @@ async function showRanking() {
   empty.textContent = "불러오는 중";
   let rows, looks;
   try {
-    rows = await sync.ranking(rankKind, rankJob, RANK_LIMIT);
+    rows = await sync.ranking(rankKind, plainKind ? rankJob : null, RANK_LIMIT);
     looks = await Promise.all(rows.map((r) => resolveLook(r.look ?? {})));
   } catch (e) {
     console.warn("[launcher] ranking", e);
@@ -1057,7 +1154,7 @@ async function showRanking() {
   if (!rows.length) {
     empty.textContent = rankKind === "wave" ? "아직 기록이 없습니다. 몬스터대기실의 무한 웨이브에서 기록을 세울 수 있습니다."
       : KRAKENS.includes(rankKind) ? `아직 기록이 없습니다. 외항선을 타고 크라켄 해역(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.`
-      : rankKind === "madness" ? "아직 기록이 없습니다. 마스터 승급 뒤 광기의 던전에서 기록을 세울 수 있습니다."
+      : MADNESSES.includes(rankKind) ? `아직 기록이 없습니다. 마스터 승급 뒤 광기의 던전(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.`
       : rankKind === "dudael" ? "아직 기록이 없습니다. 테바가 쉼터에 내려앉는 날, 에녹에서 기록을 세울 수 있습니다."
       : URDS.includes(rankKind) ? `아직 기록이 없습니다. 되크 마을의 뿌리 문 너머 우르드의 샘(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.` : "아직 기록이 없습니다.";
     return;
@@ -1085,15 +1182,26 @@ async function showRanking() {
   }
 }
 
-// 주소가 #ranking 이면 랭킹 화면을 보인다.
+// 주소가 #ranking 이면 랭킹 첫 화면, #ranking-<종류> 면 그 상세를 보인다.
 function route() {
   if (started) return;
-  const ranking = location.hash === "#ranking";
+  const m = /^#ranking(?:-(\w+))?$/.exec(location.hash);
+  const ranking = rankMode || !!m;
   $("#home").hidden = ranking;
   $("#ranking").hidden = !ranking;
-  if (ranking) {
-    scrollTo(0, 0);
+  if (!ranking) return;
+  const kind = m?.[1];
+  const detail = BOARD_KINDS.includes(kind);
+  $("#rank-board").hidden = detail;
+  $("#rank-detail").hidden = !detail;
+  $("#rank-me").hidden = true;
+  scrollTo(0, 0);
+  if (detail) {
+    if (kind !== rankKind) rankJob = null;
+    rankKind = kind;
     showRanking();
+  } else {
+    showBoard();
   }
 }
 addEventListener("hashchange", route);
@@ -1764,8 +1872,7 @@ async function startTestRank() {
     console.warn("[test] 세이브 읽기 실패", e);
   }
   saves.sort((a, b) => a.slot - b.slot);
-  $("#ranking").hidden = false;
-  showRanking();
+  route();
 }
 
 function startTest() {
@@ -1794,7 +1901,7 @@ const graphics = preloadGraphics().catch((e) => {
   return new Map();
 });
 // Google 로그인에서 돌아오면 주소 뒤에 토큰이 붙어 있다. 읽은 뒤 지운다.
-if (location.hash && !/^#(account|ranking)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+if (location.hash && !/^#(account|ranking(-\w+)?)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 if (rankMode) {
   startTestRank();
 } else if (testId) {
