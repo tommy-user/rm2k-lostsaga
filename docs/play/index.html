@@ -264,16 +264,10 @@ dialog.sheet::backdrop { background: rgba(5, 6, 9, 0.72); }
 .rank-head { display: flex; align-items: center; gap: 20px; padding: 12px max(16px, 4vw); border-bottom: 1px solid rgba(217, 168, 78, 0.22); }
 .rank-head .brand { font-size: 20px; }
 .rank-head h1 { margin: 0; font-family: var(--serif); font-size: 20px; color: var(--gold-hi); }
-.tabs { display: flex; gap: 4px; }
-.tabs button { min-height: 44px; padding: 0 16px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 15px; }
-.tabs button[aria-selected="true"] { border-bottom-color: var(--gold); color: var(--gold-hi); font-weight: 700; }
 .rank-main { width: min(980px, 100%); margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 20px 16px 120px; }
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .chips button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--soft); font-size: 13px; }
 .chips button[aria-pressed="true"] { border-color: var(--gold); background: rgba(217, 168, 78, 0.18); color: var(--gold-hi); }
-#rank-raids { margin-bottom: 8px; }
-.rank-diff { margin: -8px 0 8px; }
-.rank-diff button { min-height: 30px; padding: 0 12px; font-size: 12px; }
 .time .honor-pure { display: block; font-size: 11px; font-weight: 400; color: var(--faint); }
 /* 레이드는 빠른 순이라 기록 시간이 큰 값, 처치 수·칭호가 작은 줄. 휴대폰 시상대에서도 둘째 줄을 보인다 */
 #ranking.raid .time { color: var(--soft); }
@@ -332,8 +326,6 @@ li .info { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; 
   .side { order: -1; }
   .rank-head { flex-wrap: wrap; gap: 4px 12px; padding-bottom: 0; }
   .rank-head .brand { display: none; }
-  .tabs { flex: 1 1 100%; }
-  .tabs button { flex: 1 1 0; padding: 0 6px; }
   .podium { gap: 8px; }
   .podium li { padding: 10px 4px; gap: 2px; }
   .podium .pd-art { width: 56px; height: 56px; }
@@ -349,6 +341,141 @@ li .info { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; 
   .rank-list li, #rank-me li { gap: 10px; padding: 2px 10px; }
   #rank-me { bottom: 0; width: 100vw; border-radius: 0; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* 랭킹 시안(운영 지시 #580) */
+/* 2. 난이도: 칩 → 한 덩어리 스위치, 난이도마다 색 */
+.rank-diff:not([hidden]) { display: inline-flex; align-self: flex-start; gap: 0; margin: 0; padding: 3px; border-radius: 12px;
+  background: rgba(13,15,20,.8); border: 1px solid var(--line); }
+.rank-diff button { min-height: 34px; padding: 0 18px; border: 0; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.rank-diff button[aria-pressed="true"] { color: #fff; background: #5a5446; }
+.rank-diff button[data-diff$="_hard"][aria-pressed="true"], .rank-diff button[data-diff="kraken_hard"][aria-pressed="true"] { background: linear-gradient(180deg,#d9813e,#a85a22); }
+.rank-diff button[data-diff$="veryhard"][aria-pressed="true"] { background: linear-gradient(180deg,#c8414a,#8a1f2a); }
+.rank-diff button[data-diff$="veryhard"]:not([aria-pressed="true"]) { color: #d98a8f; }
+.rank-diff button[data-diff$="_hard"]:not([aria-pressed="true"]) { color: #e0a776; }
+
+/* 3. 직업: 작은 칩 한 줄, 오른쪽 끝 흐림 */
+#rank-jobs { position: relative; gap: 4px; padding-bottom: 2px; -webkit-mask-image: linear-gradient(90deg,#000 92%,transparent); mask-image: linear-gradient(90deg,#000 92%,transparent); }
+#rank-jobs button { min-height: 30px; padding: 0 11px; font-size: 12px; border-color: transparent; background: rgba(239,230,210,.05); color: var(--muted); }
+#rank-jobs button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); font-weight: 700; border-color: var(--gold); }
+
+/* 4. 설명: 한 줄, 작게 */
+.rank-note { font-size: 12px; padding-left: 20px; position: relative; }
+.rank-note::before { content: "i"; position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--faint);
+  font: 700 10px/14px Georgia, serif; text-align: center; font-style: italic; }
+
+/* 5. 시상대: 금·은·동, 1위가 가장 높고 아래에 단 */
+.podium { gap: 12px; margin-top: 6px; }
+.podium li { --m: 192,200,214; position: relative; padding: 18px 12px 64px; border-radius: 18px 18px 6px 6px;
+  border: 1px solid rgba(var(--m), .45);
+  background: linear-gradient(180deg, rgba(var(--m), .16), rgba(var(--m), .02) 60%), var(--panel); }
+.podium li::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 46px; border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, rgba(var(--m), .55), rgba(var(--m), .22)); border-top: 1px solid rgba(255,255,255,.25); }
+.podium li:nth-child(1) { --m: 232,190,104; padding: 22px 12px 92px; border-color: rgba(232,190,104,.9);
+  box-shadow: 0 0 0 1px rgba(232,190,104,.35), 0 14px 40px rgba(232,190,104,.22);
+  background: linear-gradient(180deg, rgba(232,190,104,.30), rgba(232,190,104,.04) 60%), var(--panel); }
+.podium li:nth-child(1)::after { height: 74px; }
+.podium li:nth-child(3) { --m: 201,140,92; padding-bottom: 50px; border-color: rgba(201,140,92,.6); }
+.podium li:nth-child(3)::after { height: 32px; }
+.podium .no { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 22px !important; line-height: 1;
+  color: #1a1408 !important; background: radial-gradient(circle at 35% 30%, #fff, rgb(var(--m)) 55%, rgba(var(--m), .7));
+  box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.podium li:nth-child(1) .no { width: 50px; height: 50px; font-size: 28px !important; }
+.podium li:nth-child(1) .face { border: 2px solid #E8BE68; box-shadow: 0 0 18px rgba(232,190,104,.45); }
+.podium li:nth-child(2) .face { border: 2px solid rgba(192,200,214,.8); }
+.podium li:nth-child(3) .face { border: 2px solid rgba(201,140,92,.8); }
+.podium .val { font-size: 20px; color: rgb(var(--m)); text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.podium li:nth-child(1) .val { font-size: 24px; color: #F3CF7A; }
+
+/* 6. 4위부터 */
+.rank-list { border-color: rgba(239,230,210,.1); background: rgba(22,25,34,.7); }
+.rank-list li { padding: 2px 16px; }
+.rank-list li:nth-child(odd) { background: rgba(239,230,210,.025); }
+.rank-list li .no { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font-size: 14px;
+  background: rgba(239,230,210,.07); color: var(--soft); font-variant-numeric: tabular-nums; }
+.rank-list li:nth-child(-n+7) .no { background: rgba(217,168,78,.14); color: var(--gold-hi); }
+.rank-list .side-val .val { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .rank-diff:not([hidden]) { align-self: stretch; }
+  .rank-diff button { flex: 1; }
+  .podium { gap: 8px; }
+  .podium li { padding: 12px 6px 44px; }
+  .podium li::after { height: 30px; }
+  .podium li:nth-child(1) { padding: 14px 6px 64px; }
+  .podium li:nth-child(1)::after { height: 50px; }
+  .podium li:nth-child(3) { padding-bottom: 34px; }
+  .podium li:nth-child(3)::after { height: 20px; }
+  .podium .no { width: 32px; height: 32px; font-size: 18px !important; }
+  .podium li:nth-child(1) .no { width: 40px; height: 40px; font-size: 22px !important; }
+  .podium .val { font-size: 16px; }
+  .podium li:nth-child(1) .val { font-size: 18px; }
+}
+
+/* 랭킹 첫 화면(보드)과 상세 */
+.rank-main { gap: 14px; }
+#rank-detail { display: flex; flex-direction: column; gap: 14px; }
+#rank-board h2, #rank-detail h2 { margin: 0; }
+#rank-board h2 { font-size: 14px; font-weight: 500; color: var(--muted); margin: 8px 0 10px; }
+#rank-board h3 { margin: 0; font-family: var(--serif); font-size: 18px; }
+#rank-board .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#rank-board .tap { display: block; width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(217,168,78,.10), transparent 60%), var(--panel); padding: 14px 14px 10px; transition: transform .15s, border-color .15s; }
+#rank-board .tap:hover { border-color: rgba(217,168,78,.5); transform: translateY(-2px); }
+#rank-board .tap:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#rank-board .hint { font-size: 13px; color: var(--faint); margin: 2px 0 10px; }
+#rank-board .one { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 12px;
+  background: rgba(var(--a, 232,190,104), .10); border: 1px solid rgba(var(--a, 232,190,104), .4); }
+#rank-board .face { width: 56px; height: 56px; border-radius: 10px; border: 2px solid #E8BE68; flex: none; background: #0f1118; }
+#rank-board .who { display: flex; flex-direction: column; line-height: 1.3; }
+#rank-board .who b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#rank-board .big { color: #F3CF7A; font-weight: 700; font-size: 17px; white-space: nowrap; }
+#rank-board .who small { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#rank-board .m { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 Georgia, serif; color: #1a1408;
+  background: radial-gradient(circle at 35% 30%, #fff, #E8BE68 55%); }
+#rank-board .one .m { align-self: flex-start; }
+#rank-board .m2 { background: radial-gradient(circle at 35% 30%, #fff, #c0c8d6 55%); }
+#rank-board .m3 { background: radial-gradient(circle at 35% 30%, #fff, #c98c5c 55%); }
+#rank-board .row { display: flex; align-items: center; gap: 8px; padding: 6px 6px 0; font-size: 13px; }
+#rank-board .sp { width: 18px; height: 24px; image-rendering: pixelated; flex: none; }
+#rank-board .n { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#rank-board .v { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#rank-board .more { text-align: right; font-size: 13px; color: var(--gold); margin-top: 8px; }
+#rank-board .none { padding: 22px 8px; text-align: center; color: var(--faint); font-size: 13px; border: 1px dashed var(--line); border-radius: 12px; }
+#rank-board .raid { --a: 217,168,78; border: 1px solid rgba(var(--a), .35); border-radius: 18px; padding: 14px; margin-bottom: 12px;
+  background: linear-gradient(160deg, rgba(var(--a), .16), rgba(var(--a), .02) 55%), var(--panel); }
+#rank-board .raid h3 { margin-bottom: 10px; }
+#rank-board .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+#rank-board .cols.single { grid-template-columns: minmax(0, 1fr); }
+#rank-board .col { padding: 0; border: 0; background: none; border-radius: 12px; display: flex; flex-direction: column; justify-content: flex-start; align-self: stretch; }
+#rank-board .col .none { flex: 1; }
+#rank-board .col:hover { transform: translateY(-2px); border-color: transparent; }
+#rank-board .lvpill { display: inline-block; align-self: flex-start; margin: 0 0 6px; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #5a5446; color: #fff; }
+#rank-board .d1 .lvpill, .rank-diff button[data-diff$="_hard"][aria-pressed="true"] { background: linear-gradient(180deg, #d9813e, #a85a22); }
+#rank-board .d2 .lvpill { background: linear-gradient(180deg, #c8414a, #8a1f2a); }
+.rank-top { display: flex; align-items: center; gap: 14px; }
+.rank-back { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--soft); font-size: 14px; cursor: pointer; flex: none; }
+.rank-top h2 { font-family: var(--serif); font-size: 26px; line-height: 1.2; color: var(--gold-hi); }
+@media (max-width: 640px) {
+  #rank-board .g3 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; gap: 10px; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  #rank-board .g3 > .tap { flex: 0 0 84%; scroll-snap-align: start; }
+  #rank-board .g3 .hint { display: none; }
+  #rank-board .g3 h3 { margin-bottom: 8px; }
+  #rank-board .cols { gap: 6px; }
+  #rank-board .col .one { flex-direction: column; align-items: center; text-align: center; padding: 8px 4px; gap: 4px; }
+  #rank-board .col .one .m, #rank-board .col .sp, #rank-board .col .who small { display: none; }
+  #rank-board .col .face { width: 42px; height: 42px; }
+  #rank-board .col .who b { font-size: 13px; max-width: 100%; }
+  #rank-board .col .big { font-size: 14px; }
+  #rank-board .col .row { padding: 5px 2px 0; font-size: 12px; gap: 4px; }
+  #rank-board .col .m { width: 17px; height: 17px; font-size: 10px; }
+  #rank-board .col .lvpill { display: block; text-align: center; align-self: stretch; }
+  #rank-board .cols.single .one { flex-direction: row; text-align: left; }
+  #rank-board .cols.single .one .m { display: grid; }
+  #rank-board .cols.single .sp, #rank-board .cols.single .who small { display: initial; }
+  .rank-top h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { #rank-board .tap { transition: none; } #rank-board .tap:hover { transform: none; } }
 
 /* ---------- 테스트 링크 (play/?test=<id>) ---------- */
 body.test #home { display: none; }
@@ -735,40 +862,37 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
     <a class="brand" href="#">LOST SAGA</a>
     <a class="who-chip" href="#" aria-label="홈으로">홈</a>
     <h1>랭킹</h1>
-    <div class="tabs" role="tablist" aria-label="랭킹 종류">
-      <button type="button" role="tab" data-kind="growth" aria-selected="true">성장</button>
-      <button type="button" role="tab" data-kind="adventure" aria-selected="false">모험</button>
-      <button type="button" role="tab" data-kind="wave" aria-selected="false">무한대전</button>
-      <button type="button" role="tab" data-kind="raid" aria-selected="false">레이드</button>
-    </div>
   </header>
   <main class="rank-main">
-    <div class="chips" id="rank-raids" role="group" aria-label="레이드" hidden>
-      <button type="button" data-raid="urd">우르드의 샘</button>
-      <button type="button" data-raid="dudael">두다엘</button>
-      <button type="button" data-raid="madness">꿈의 심연</button>
-      <button type="button" data-raid="kraken">크라켄</button>
+    <div id="rank-board" hidden>
+      <h2>성장 · 모험 · 무한대전</h2>
+      <div class="g3" id="rank-plain"></div>
+      <h2>레이드</h2>
+      <div id="rank-raidboard"></div>
     </div>
-    <div class="chips rank-diff" data-raid="urd" role="group" aria-label="우르드의 샘 난이도" hidden>
-      <button type="button" data-diff="urd_normal">노멀</button>
-      <button type="button" data-diff="urd_hard">하드</button>
-      <button type="button" data-diff="urd_veryhard">베리하드</button>
+    <div id="rank-detail" hidden>
+      <div class="rank-top"><button class="rank-back" id="rank-back" type="button">‹ 랭킹</button><h2 id="rank-title"></h2></div>
+      <div class="chips rank-diff" data-raid="urd" role="group" aria-label="우르드의 샘 난이도" hidden>
+        <button type="button" data-diff="urd_normal">노멀</button>
+        <button type="button" data-diff="urd_hard">하드</button>
+        <button type="button" data-diff="urd_veryhard">베리하드</button>
+      </div>
+      <div class="chips rank-diff" data-raid="madness" role="group" aria-label="꿈의 심연 난이도" hidden>
+        <button type="button" data-diff="madness">노멀</button>
+        <button type="button" data-diff="madness_hard">하드</button>
+        <button type="button" data-diff="madness_veryhard">베리하드</button>
+      </div>
+      <div class="chips rank-diff" data-raid="kraken" role="group" aria-label="크라켄 난이도" hidden>
+        <button type="button" data-diff="kraken">노멀</button>
+        <button type="button" data-diff="kraken_hard">하드</button>
+        <button type="button" data-diff="kraken_veryhard">베리하드</button>
+      </div>
+      <div class="chips" id="rank-jobs" role="group" aria-label="직업" hidden></div>
+      <p class="rank-note" id="rank-note"></p>
+      <ol class="podium" id="rank-podium"></ol>
+      <ol class="rank-list" id="rank-list"></ol>
+      <p class="rank-empty" id="rank-empty" hidden></p>
     </div>
-    <div class="chips rank-diff" data-raid="madness" role="group" aria-label="꿈의 심연 난이도" hidden>
-      <button type="button" data-diff="madness">노멀</button>
-      <button type="button" data-diff="madness_hard">하드</button>
-      <button type="button" data-diff="madness_veryhard">베리하드</button>
-    </div>
-    <div class="chips rank-diff" data-raid="kraken" role="group" aria-label="크라켄 난이도" hidden>
-      <button type="button" data-diff="kraken">노멀</button>
-      <button type="button" data-diff="kraken_hard">하드</button>
-      <button type="button" data-diff="kraken_veryhard">베리하드</button>
-    </div>
-    <div class="chips" id="rank-jobs" role="group" aria-label="직업"></div>
-    <p class="rank-note" id="rank-note"></p>
-    <ol class="podium" id="rank-podium"></ol>
-    <ol class="rank-list" id="rank-list"></ol>
-    <p class="rank-empty" id="rank-empty" hidden></p>
   </main>
   <ol id="rank-me" aria-label="내 순위" hidden></ol>
 </div>
