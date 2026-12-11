@@ -82,6 +82,8 @@ const VAR_URD_BEST = [3347, 3349, 3351];   // 우르드의 샘 노멀·하드·�
 const VAR_URD_KILLS = [3348, 3350, 3352];  // 우르드의 샘 난이도별 처치 횟수
 const VAR_KRAKEN_HARD_BEST = [3713, 3715];   // 크라켄 하드·베리하드 최고 기록(초, 0 = 아직 못 잡음). 노멀은 1555·1556 그대로
 const VAR_KRAKEN_HARD_KILLS = [3714, 3716];  // 크라켄 하드·베리하드 처치 횟수
+const VAR_MADNESS_HARD_BEST = [10502, 10504];   // 꿈의 심연 하드·베리하드 최고 기록(초, 0 = 아직 못 깸). 노멀은 2208·2209 그대로
+const VAR_MADNESS_HARD_KILLS = [10503, 10505];  // 꿈의 심연 하드·베리하드 처치 횟수
 
 export function parseLsd(b) {
   let [n, i] = ber(b, 0);
@@ -161,6 +163,8 @@ export function parseLsd(b) {
     urd_kills: VAR_URD_KILLS.map((n) => Math.max(0, v(n))),
     kraken_hard_best: VAR_KRAKEN_HARD_BEST.map((n) => Math.max(0, v(n))),
     kraken_hard_kills: VAR_KRAKEN_HARD_KILLS.map((n) => Math.max(0, v(n))),
+    madness_hard_best: VAR_MADNESS_HARD_BEST.map((n) => Math.max(0, v(n))),
+    madness_hard_kills: VAR_MADNESS_HARD_KILLS.map((n) => Math.max(0, v(n))),
   };
 }
 

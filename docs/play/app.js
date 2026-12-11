@@ -15,11 +15,12 @@ import { initInstall } from "./install.js";
 // 우르드의 샘·크라켄은 난이도마다 따로 줄을 세운다 (그 레이드 칩 아래 난이도 칩). 크라켄 노멀은 원래 종류 이름 "kraken" 그대로
 const URDS = ["urd_normal", "urd_hard", "urd_veryhard"];
 const KRAKENS = ["kraken", "kraken_hard", "kraken_veryhard"];
-const DIFF_KINDS = { urd: URDS, kraken: KRAKENS };
+const MADNESSES = ["madness", "madness_hard", "madness_veryhard"];   // 꿈의 심연 (운영 지시 #580). 노멀 칭호는 madness 에만
+const DIFF_KINDS = { urd: URDS, madness: MADNESSES, kraken: KRAKENS };
 const DIFF_NAME = Object.fromEntries(Object.values(DIFF_KINDS).flatMap((ks) => ks.map((k, i) => [k, ["노멀", "하드", "베리하드"][i]])));
 const raidOf = (kind) => Object.keys(DIFF_KINDS).find((r) => DIFF_KINDS[r].includes(kind)) ?? kind;
-const RAIDS = [...URDS, "dudael", "madness", ...KRAKENS];
-const RAID_SHORT = { dudael: "두다엘", madness: "심연" };
+const RAIDS = [...URDS, "dudael", ...MADNESSES, ...KRAKENS];
+const RAID_SHORT = { dudael: "두다엘" };
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -513,7 +514,7 @@ async function renderProfile() {
   $("#pf-invite-row").hidden = !inviteOn();
   if (inviteOn()) sync.inviteFights().then((n) => { $("#pf-invite").textContent = `${n}번`; }).catch(() => { $("#pf-invite").textContent = "—"; });
   // 난이도가 있는 레이드는 기록이 있는 가장 높은 난이도 한 줄
-  for (const [raid, short] of [["urd", "샘"], ["kraken", "크라켄"]]) {
+  for (const [raid, short] of [["urd", "샘"], ["madness", "심연"], ["kraken", "크라켄"]]) {
     const dd = $(`#pf-rank-${raid}`), kinds = [...DIFF_KINDS[raid]].reverse();
     dd.textContent = `${short} …`;
     Promise.all(kinds.map((k) => sync.ranking(k, null, 1).then((rows) => rows.find((r) => r.me)).catch(() => null)))
@@ -523,7 +524,7 @@ async function renderProfile() {
         dd.title = dd.textContent;   // 휴대폰 칸이 좁으면 말줄임
       });
   }
-  for (const kind of ["growth", "adventure", "wave", "dudael", "madness"]) {
+  for (const kind of ["growth", "adventure", "wave", "dudael"]) {
     const dd = $(`#pf-rank-${kind}`);
     const pre = RAID_SHORT[kind] ? `${RAID_SHORT[kind]} ` : "";
     dd.textContent = `${pre}…`;
@@ -934,10 +935,11 @@ const RANKS = {
   ...Object.fromEntries(KRAKENS.map((k) => [k, `크라켄 ${DIFF_NAME[k]} 난이도를 가장 빨리 잡은 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   dudael: "두다엘을 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.",
   ...Object.fromEntries(URDS.map((k) => [k, `우르드의 샘 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
-  madness: "꿈의 심연을 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다. 칭호: 꿈에서 깬 자(첫 처치) · 꿈으로 돌아가는 자(10번) · 각인을 새긴 자(각인 16개) · 심연에 잠긴 자(모두 3단계) · 맨정신으로 깬 자(유혹 없이 처치)",
+  ...Object.fromEntries(MADNESSES.slice(1).map((k) => [k, `꿈의 심연 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
+  madness: "꿈의 심연 노멀 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다. 칭호: 꿈에서 깬 자(첫 처치) · 꿈으로 돌아가는 자(10번) · 각인을 새긴 자(각인 16개) · 심연에 잠긴 자(모두 3단계) · 맨정신으로 깬 자(유혹 없이 처치)",
 };
 let rankRaid = "urd_normal";
-const rankDiff = { urd: "urd_normal", kraken: "kraken" };   // 레이드마다 마지막에 고른 난이도
+const rankDiff = { urd: "urd_normal", madness: "madness", kraken: "kraken" };   // 레이드마다 마지막에 고른 난이도
 const RANK_LIMIT = 100;
 let rankKind = "growth", rankJob = null, rankSeq = 0;
 
@@ -1057,7 +1059,7 @@ async function showRanking() {
   if (!rows.length) {
     empty.textContent = rankKind === "wave" ? "아직 기록이 없습니다. 몬스터대기실의 무한 웨이브에서 기록을 세울 수 있습니다."
       : KRAKENS.includes(rankKind) ? `아직 기록이 없습니다. 외항선을 타고 크라켄 해역(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.`
-      : rankKind === "madness" ? "아직 기록이 없습니다. 마스터 승급 뒤 광기의 던전에서 기록을 세울 수 있습니다."
+      : MADNESSES.includes(rankKind) ? `아직 기록이 없습니다. 마스터 승급 뒤 광기의 던전(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.`
       : rankKind === "dudael" ? "아직 기록이 없습니다. 테바가 쉼터에 내려앉는 날, 에녹에서 기록을 세울 수 있습니다."
       : URDS.includes(rankKind) ? `아직 기록이 없습니다. 되크 마을의 뿌리 문 너머 우르드의 샘(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.` : "아직 기록이 없습니다.";
     return;
