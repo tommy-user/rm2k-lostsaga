@@ -142,6 +142,10 @@
     {
       "key": "118",
       "name": "루가"
+    },
+    {
+      "key": "261",
+      "name": "카일라"
     }
   ],
   "categories": [
@@ -284,7 +288,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -325,7 +330,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -366,7 +372,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -403,7 +410,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -443,7 +451,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": true,
           "job": null,
@@ -483,7 +492,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -524,7 +534,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": true,
           "job": null,
@@ -569,7 +580,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -601,7 +613,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -642,7 +655,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -673,7 +687,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -710,7 +725,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -743,7 +759,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -788,7 +805,8 @@
             "115",
             "116",
             "117",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -832,7 +850,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -1064,7 +1083,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -1310,7 +1330,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -1540,7 +1561,8 @@
           "guardians": [
             "66",
             "112",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -1744,7 +1766,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -2069,7 +2093,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -2170,7 +2196,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -2302,7 +2330,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -2526,7 +2555,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -2683,7 +2714,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -2889,7 +2921,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": true,
           "job": null,
           "note": null,
@@ -2955,7 +2989,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -3030,7 +3066,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -3188,7 +3225,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": true,
           "job": null,
           "note": null,
@@ -3266,7 +3305,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -3349,7 +3390,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -4025,7 +4067,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "순례자 세트. 장인 나노무토·마나무토가 신의 성지 재료로 만든다. 두 벌 민첩+10, 세 벌 민첩+20·정신+10",
@@ -6135,7 +6179,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6172,7 +6218,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6195,7 +6243,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6224,7 +6274,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6253,7 +6305,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6303,7 +6357,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6349,7 +6405,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6399,7 +6457,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6441,7 +6501,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6477,7 +6539,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6519,7 +6583,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -6953,7 +7019,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -7227,7 +7295,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -9193,7 +9263,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": "요정",
           "note": "마스터 승급 수여식(크리엔드 침투 작전 뒤)에서 직업별 마스터 아이템 가운데 하나를 고른다. +4까지 강화하면 전용 스킬 「게일 애로우」(위력330/바람/개인) (장착한 동안). 고유 효과: 낀 동안 천공의 화살 위력 240→290 · 폭풍의 시위 MP 65→50",
@@ -9423,7 +9495,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": "요정",
           "note": "마스터 승급 수여식(크리엔드 침투 작전 뒤)에서 직업별 마스터 아이템 가운데 하나를 고른다. +4까지 강화하면 전용 스킬 「정령의 가호」(민첩·방어 효과50/아군) (장착한 동안)",
@@ -10178,7 +10252,20 @@
           "price": 100,
           "maxPlus": null,
           "jobs": null,
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -10212,7 +10299,20 @@
           "price": 200,
           "maxPlus": null,
           "jobs": null,
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -10246,7 +10346,20 @@
           "price": 400,
           "maxPlus": null,
           "jobs": null,
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -10280,7 +10393,20 @@
           "price": 800,
           "maxPlus": null,
           "jobs": null,
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12055,7 +12181,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12092,7 +12220,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12132,7 +12262,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12180,7 +12312,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "얼음성에서 전투를 이기면 상자로 드물게 나온다",
@@ -12223,7 +12357,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12267,7 +12403,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12311,7 +12449,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12355,7 +12495,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12399,7 +12541,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12442,7 +12586,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -12493,7 +12639,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -13365,7 +13512,20 @@
             "anti",
             "monster"
           ],
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -13856,7 +14016,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -15076,7 +15237,20 @@
           "price": 2,
           "maxPlus": null,
           "jobs": null,
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -15116,7 +15290,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -15157,7 +15332,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -15198,7 +15374,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -15238,7 +15415,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": true,
           "job": null,
@@ -15278,7 +15456,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -15319,7 +15498,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": true,
           "job": null,
@@ -15359,7 +15539,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -15394,7 +15575,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -15429,7 +15612,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -15464,7 +15649,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -15499,7 +15686,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -15534,7 +15723,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -15568,7 +15759,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -15601,7 +15794,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -16031,7 +16226,20 @@
           "price": 100,
           "maxPlus": null,
           "jobs": null,
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -16231,7 +16439,20 @@
           "price": 1,
           "maxPlus": null,
           "jobs": null,
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": true,
           "job": null,
           "note": null,
@@ -18561,7 +18782,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -18663,7 +18886,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "본토던전의 나이트메어리더 드롭 (33%)",
@@ -18765,7 +18990,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -18909,7 +19136,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -20946,7 +21175,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": "요정",
           "note": "마스터 승급 수여식(크리엔드 침투 작전 뒤)에서 직업별 마스터 아이템 가운데 하나를 고른다. +4까지 강화하면 전용 스킬 「게일 애로우」(위력330/바람/개인) (장착한 동안). 고유 효과: 낀 동안 천공의 화살 위력 240→290 · 폭풍의 시위 MP 65→50",
@@ -21826,7 +22057,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -22388,7 +22621,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -22785,7 +23020,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -23109,7 +23346,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -23757,7 +23996,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": true,
           "job": null,
           "note": null,
@@ -23823,7 +24064,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -23920,7 +24163,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": true,
           "job": null,
           "note": null,
@@ -23998,7 +24243,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -24480,7 +24727,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "외항 섬에서 필드 몬스터를 이기면 상자로 드물게 나온다. 낡은 보물지도를 파거나 해적선을 이겨도 나온다",
@@ -24644,7 +24893,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "등대섬에서 필드 몬스터를 이기면 상자로 아주 드물게 나온다 (리더가 있는 무리에서 조금 더). 낡은 보물지도를 파거나 해적선을 열 번째로 이겨도 나온다",
@@ -24977,7 +25228,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "본토던전에서 전투를 이기면 상자로 드물게 나온다. 로저스 경매장에도 오른다",
@@ -25377,7 +25630,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "얼음성에서 전투를 이기면 상자로 드물게 나온다. 로저스 경매장에도 오른다",
@@ -25550,7 +25805,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "순례자 세트. 장인 나노무토·마나무토가 신의 성지 재료로 만든다. 두 벌 민첩+10, 세 벌 민첩+20·정신+10",
@@ -25718,7 +25975,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "신의 성지에서 전투를 이기면 상자로 드물게 나온다. 로저스 경매장에도 오른다",
@@ -26221,7 +26480,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "그랜드마운틴에서 전투를 이기면 상자로 아주 드물게 나온다 (리더가 있는 무리에서 조금 더). 로저스 경매장에도 사흘마다 오른다",
@@ -26437,7 +26698,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "광기의 던전에서 전투를 이기면 상자로 드물게 나온다. 로저스 경매장에도 오른다",
@@ -27008,7 +27271,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "지하던전에서 전투를 이기면 상자로 드물게 나온다. 로저스 경매장에도 오른다",
@@ -27392,7 +27657,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "마왕의 침소에서 전투를 이기면 상자로 드물게 나온다. 로저스 경매장에도 오른다",
@@ -27727,7 +27994,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "고대던전에서 전투를 이기면 상자로 드물게 나온다. 로저스 경매장에도 오른다",
@@ -27883,7 +28152,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "고대던전에서 전투를 이기면 상자로 아주 드물게 나온다 (리더가 있는 무리에서 조금 더). 로저스 경매장에도 사흘마다 오른다",
@@ -28565,7 +28836,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -28602,7 +28875,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -28652,7 +28927,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -28698,7 +28975,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -28995,7 +29274,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -29192,7 +29473,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "사막신전에서 전투를 이기면 상자로 드물게 나온다",
@@ -29917,7 +30200,9 @@
             "elf",
             "monster"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -30384,7 +30669,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "스바르트알프헤임 뿌리 계곡에서 리더가 있는 무리를 이기면 드물게 나온다",
@@ -31308,7 +31595,8 @@
             "114",
             "115",
             "116",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -31357,7 +31645,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -31411,7 +31700,8 @@
             "114",
             "115",
             "116",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -31513,7 +31803,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -31564,7 +31855,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -31660,7 +31952,20 @@
             "anti",
             "monster"
           ],
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -32628,7 +32933,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -32659,7 +32965,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -32696,7 +33003,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -32729,7 +33037,8 @@
             "monster"
           ],
           "guardians": [
-            "93"
+            "93",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -32856,7 +33165,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -32936,7 +33246,8 @@
           "guardians": [
             "66",
             "112",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -33987,7 +34298,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "마왕의 침소의 뱀파이어리더 드롭 (33%)",
@@ -35257,7 +35570,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": "요정",
           "note": "마스터 승급 수여식(크리엔드 침투 작전 뒤)에서 직업별 마스터 아이템 가운데 하나를 고른다. +4까지 강화하면 전용 스킬 「정령의 가호」(민첩·방어 효과50/아군) (장착한 동안)",
@@ -35335,7 +35650,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -35526,7 +35842,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -35639,7 +35956,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -35752,7 +36070,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -35810,7 +36129,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -35902,7 +36222,8 @@
           "guardians": [
             "66",
             "112",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -36008,7 +36329,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -36051,7 +36374,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -36107,7 +36431,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -36155,7 +36480,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -36250,7 +36576,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -36294,7 +36621,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -36342,7 +36670,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -36430,7 +36759,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -36490,7 +36820,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -37334,7 +37665,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -38666,7 +38999,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -38703,7 +39037,8 @@
             "113",
             "114",
             "115",
-            "116"
+            "116",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -40304,7 +40639,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -40973,7 +41310,20 @@
             "anti",
             "monster"
           ],
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -41243,7 +41593,20 @@
             "anti",
             "monster"
           ],
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -41431,7 +41794,9 @@
             "ninja",
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -41990,7 +42355,8 @@
             "115",
             "116",
             "117",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -42034,7 +42400,8 @@
             "93",
             "112",
             "114",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -42447,7 +42814,8 @@
             "elf"
           ],
           "guardians": [
-            "66"
+            "66",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -43859,7 +44227,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -43882,7 +44252,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -43911,7 +44283,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -44159,7 +44533,20 @@
             "anti",
             "monster"
           ],
-          "guardians": null,
+          "guardians": [
+            "66",
+            "67",
+            "68",
+            "69",
+            "93",
+            "112",
+            "113",
+            "114",
+            "115",
+            "116",
+            "117",
+            "118"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -44972,7 +45359,8 @@
             "114",
             "115",
             "116",
-            "118"
+            "118",
+            "261"
           ],
           "twoHanded": null,
           "job": null,
@@ -45397,7 +45785,7 @@
             "spi": 0,
             "agi": 0
           },
-          "price": 0,
+          "price": 20000,
           "maxPlus": null,
           "jobs": null,
           "guardians": null,
@@ -45436,7 +45824,7 @@
             "spi": 15,
             "agi": 5
           },
-          "price": 0,
+          "price": 20000,
           "maxPlus": null,
           "jobs": null,
           "guardians": null,
@@ -45475,7 +45863,7 @@
             "spi": 0,
             "agi": 15
           },
-          "price": 0,
+          "price": 20000,
           "maxPlus": null,
           "jobs": null,
           "guardians": null,
@@ -45514,7 +45902,7 @@
             "spi": 6,
             "agi": 6
           },
-          "price": 0,
+          "price": 20000,
           "maxPlus": null,
           "jobs": null,
           "guardians": null,
@@ -46846,7 +47234,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -46875,7 +47265,9 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [],
+          "guardians": [
+            "261"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -50569,6 +50961,1046 @@
               ]
             }
           ]
+        },
+        {
+          "id": 8651,
+          "name": "생명의 농축액",
+          "grade": "normal",
+          "type": 6,
+          "desc": "인삼과 버섯을 농축한 약. ＨＰ50% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8652,
+          "name": "마력의 농축액",
+          "grade": "normal",
+          "type": 6,
+          "desc": "정신갈피제와 해독초의 약. ＭＰ50% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8657,
+          "name": "부활의 생약",
+          "grade": "normal",
+          "type": 6,
+          "desc": "인삼 생약. 쓰러진 아군을 ＨＰ30%로 일으킨다",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 5000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8658,
+          "name": "만능 해독제",
+          "grade": "normal",
+          "type": 6,
+          "desc": "해독초를 우려낸 약. 기본 상태 치료 ＨＰ20%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8659,
+          "name": "허브 생기탕",
+          "grade": "normal",
+          "type": 6,
+          "desc": "인삼과 버섯의 생기탕. ＨＰ40% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1200,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8660,
+          "name": "정신 안정차",
+          "grade": "normal",
+          "type": 6,
+          "desc": "마음을 가라앉히는 차. ＭＰ40% 혼란·수면 치료",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8673,
+          "name": "만능 구급함",
+          "grade": "normal",
+          "type": 6,
+          "desc": "만능 구급함. ＨＰＭＰ 전부 회복, 상태 치료, 부활",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 30000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8674,
+          "name": "여왕의 생수",
+          "grade": "normal",
+          "type": 6,
+          "desc": "여왕만이 마셨다는 생수. 파티 전원 ＨＰ70% ＭＰ70%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 25000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8678,
+          "name": "삼겹살",
+          "grade": "normal",
+          "type": 6,
+          "desc": "두툼한 삼겹살을 마늘과 구운 요리. ＨＰ60%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8679,
+          "name": "오리 주물럭",
+          "grade": "normal",
+          "type": 6,
+          "desc": "양념 오리고기 구이. ＨＰ40% ＭＰ10%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8681,
+          "name": "제왕의 등심",
+          "grade": "normal",
+          "type": 6,
+          "desc": "제왕에게 바치는 최상급 등심. ＨＰ 전부 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 8000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8682,
+          "name": "마늘 스테이크",
+          "grade": "normal",
+          "type": 6,
+          "desc": "마늘 향이 진한 스테이크. ＨＰ30% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8683,
+          "name": "샤브샤브",
+          "grade": "normal",
+          "type": 6,
+          "desc": "얇은 고기를 데쳐 먹는 요리. ＨＰ50% ＭＰ25%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8684,
+          "name": "갈비찜",
+          "grade": "normal",
+          "type": 6,
+          "desc": "양념에 오래 찐 갈비 요리. ＨＰ50% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8685,
+          "name": "보쌈",
+          "grade": "normal",
+          "type": 6,
+          "desc": "삶은 고기를 채소에 싸 먹는 요리. ＨＰ50% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8686,
+          "name": "육개장",
+          "grade": "normal",
+          "type": 6,
+          "desc": "고기와 고추를 볶아 끓인 국. ＨＰ30% ＭＰ15%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8688,
+          "name": "함박 스테이크",
+          "grade": "normal",
+          "type": 6,
+          "desc": "다진 고기를 둥글게 구운 요리. ＨＰ45% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8689,
+          "name": "잡채",
+          "grade": "normal",
+          "type": 6,
+          "desc": "고기와 채소를 볶은 요리. ＨＰ40% ＭＰ20%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8690,
+          "name": "도시락",
+          "grade": "normal",
+          "type": 6,
+          "desc": "정성껏 차린 한 상의 도시락. ＨＰ35% ＭＰ15%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8691,
+          "name": "돼지국밥",
+          "grade": "normal",
+          "type": 6,
+          "desc": "뜨끈한 국물에 밥을 말은 국밥. ＨＰ40% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1200,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8692,
+          "name": "설렁탕",
+          "grade": "normal",
+          "type": 6,
+          "desc": "뼈를 오래 끓인 맑은 탕. ＨＰ45% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8693,
+          "name": "곰탕",
+          "grade": "normal",
+          "type": 6,
+          "desc": "고명을 올린 진한 탕. ＨＰ50% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8694,
+          "name": "덮밥",
+          "grade": "normal",
+          "type": 6,
+          "desc": "고기를 밥에 덮은 요리. ＨＰ40% ＭＰ20%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8695,
+          "name": "생선 덮밥",
+          "grade": "normal",
+          "type": 6,
+          "desc": "은어를 밥에 덮은 요리. ＨＰ45% ＭＰ15%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8696,
+          "name": "성게밥",
+          "grade": "normal",
+          "type": 6,
+          "desc": "성게 알을 밥에 얹은 요리. ＭＰ40% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8697,
+          "name": "소주",
+          "grade": "normal",
+          "type": 6,
+          "desc": "알코올을 증류한 술. ＭＰ10% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8698,
+          "name": "농주",
+          "grade": "normal",
+          "type": 6,
+          "desc": "버섯을 넣어 빚은 진한 술. ＭＰ15% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8699,
+          "name": "파전",
+          "grade": "normal",
+          "type": 6,
+          "desc": "파를 듬뿍 넣어 부친 전. ＨＰ20% 수면·혼란 치료",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1200,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8700,
+          "name": "무생채",
+          "grade": "normal",
+          "type": 6,
+          "desc": "무를 새콤하게 무친 나물. ＭＰ30% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8701,
+          "name": "무 피클",
+          "grade": "normal",
+          "type": 6,
+          "desc": "무를 절여 저장한 피클. ＭＰ25% 맹목 치료",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8702,
+          "name": "해독 스무디",
+          "grade": "normal",
+          "type": 6,
+          "desc": "해독초를 갈아 만든 음료. ＨＰ20% 중독 치료",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8703,
+          "name": "버섯 튀김",
+          "grade": "normal",
+          "type": 6,
+          "desc": "버섯을 바삭하게 튀긴 요리. ＨＰ25% ＭＰ25%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8704,
+          "name": "은어 구이",
+          "grade": "normal",
+          "type": 6,
+          "desc": "은어에 소금을 뿌려 구운 요리. ＨＰ30% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1200,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8705,
+          "name": "연어 스테이크",
+          "grade": "normal",
+          "type": 6,
+          "desc": "연어를 구운 스테이크. ＨＰ40% ＭＰ15%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8706,
+          "name": "광어 튀김",
+          "grade": "normal",
+          "type": 6,
+          "desc": "광어를 바삭하게 튀긴 요리. ＨＰ30% ＭＰ10%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1200,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8707,
+          "name": "참치 구이",
+          "grade": "normal",
+          "type": 6,
+          "desc": "참치를 두툼하게 구운 요리. ＨＰ35% ＭＰ20%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8708,
+          "name": "생선찜",
+          "grade": "normal",
+          "type": 6,
+          "desc": "생선을 무와 함께 찐 요리. ＨＰ35% ＭＰ20%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8709,
+          "name": "생선 조림",
+          "grade": "normal",
+          "type": 6,
+          "desc": "생선을 양념에 조린 요리. ＨＰ40% 중독 치료",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8710,
+          "name": "문어볶음",
+          "grade": "normal",
+          "type": 6,
+          "desc": "문살 톡톡한 해물 볶음. ＨＰ30% ＭＰ20%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8711,
+          "name": "새우 튀김",
+          "grade": "normal",
+          "type": 6,
+          "desc": "새우를 바삭하게 튀긴 요리. ＨＰ35% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1200,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8712,
+          "name": "버섯 전골",
+          "grade": "normal",
+          "type": 6,
+          "desc": "버섯만 담은 진한 전골. ＭＰ50% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8713,
+          "name": "생선 전골",
+          "grade": "normal",
+          "type": 6,
+          "desc": "은어를 넣고 끓인 전골. ＨＰ40% ＭＰ10%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1800,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8714,
+          "name": "무 화골탕",
+          "grade": "normal",
+          "type": 6,
+          "desc": "무와 말고기를 끓인 보양식. ＨＰ50% ＭＰ20%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8715,
+          "name": "무국",
+          "grade": "normal",
+          "type": 6,
+          "desc": "무를 시원하게 끓인 국. ＨＰ25% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 600,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8716,
+          "name": "인삼차",
+          "grade": "normal",
+          "type": 6,
+          "desc": "인삼을 달여 만든 차. ＭＰ30% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8717,
+          "name": "허브티",
+          "grade": "normal",
+          "type": 6,
+          "desc": "해독초 허브를 우린 차. ＭＰ20% 독 치료",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 1000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8718,
+          "name": "약선 탕",
+          "grade": "normal",
+          "type": 6,
+          "desc": "약재를 넣어 끓인 탕. ＨＰ40% ＭＰ30%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8719,
+          "name": "별미 탕",
+          "grade": "normal",
+          "type": 6,
+          "desc": "기운이 넘치는 희귀한 탕. ＨＰ50% 회복",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 5000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8720,
+          "name": "백숙",
+          "grade": "normal",
+          "type": 6,
+          "desc": "오리에 인삼을 넣고 찐 요리. ＨＰ50% ＭＰ30%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8728,
+          "name": "특선 만찬상",
+          "grade": "normal",
+          "type": 6,
+          "desc": "특별히 차린 만찬. 파티 전원 ＨＰ50% ＭＰ50%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 8000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8729,
+          "name": "해장국",
+          "grade": "normal",
+          "type": 6,
+          "desc": "해장하기 좋은 국. 모든 상태 치료 ＭＰ20%",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8733,
+          "name": "구원의 백숙",
+          "grade": "normal",
+          "type": 6,
+          "desc": "기력 백숙. 쓰러진 아군을 ＨＰ50%로 일으킨다",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 8000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
         }
       ]
     },
@@ -53260,6 +54692,466 @@
               ]
             }
           ]
+        },
+        {
+          "id": 8664,
+          "name": "만드라고라 완전추출액",
+          "grade": "normal",
+          "type": 8,
+          "desc": "만드라고라의 힘을 온전히 뽑은 액. 먹으면 민첩 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 9000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8665,
+          "name": "바람의 정제",
+          "grade": "normal",
+          "type": 8,
+          "desc": "바람처럼 가벼워지는 정제. 먹으면 민첩 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 9000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8666,
+          "name": "세계수의 생명수",
+          "grade": "normal",
+          "type": 8,
+          "desc": "세계수의 이슬을 담은 물. 먹으면 정신 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 9000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8667,
+          "name": "달빛의 안개약",
+          "grade": "normal",
+          "type": 8,
+          "desc": "달빛을 담아 만든 안개약. 먹으면 정신 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 9000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8668,
+          "name": "골수의 농축액",
+          "grade": "normal",
+          "type": 8,
+          "desc": "뼛속까지 힘이 넘치는 액. 먹으면 최대ＨＰ +6",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 12000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8669,
+          "name": "심연의 이슬",
+          "grade": "normal",
+          "type": 8,
+          "desc": "심연의 이슬을 담은 약. 먹으면 최대ＭＰ +6",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 12000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8670,
+          "name": "초원의 정령약",
+          "grade": "normal",
+          "type": 8,
+          "desc": "초원의 정령이 깃든 약. 먹으면 민첩 +1",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 6000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8671,
+          "name": "정신 통일환",
+          "grade": "normal",
+          "type": 8,
+          "desc": "정신을 하나로 모으는 환약. 먹으면 정신 +1",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 6000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8672,
+          "name": "생명의 화로",
+          "grade": "normal",
+          "type": 8,
+          "desc": "생명의 불을 피우는 약. 먹으면 최대ＨＰ +1",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 6000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8677,
+          "name": "우르드의 눈물",
+          "grade": "normal",
+          "type": 8,
+          "desc": "노르드 운명의 샘의 눈물. 먹으면 최대ＭＰ +3",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 50000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8734,
+          "name": "수정어 스테이크",
+          "grade": "normal",
+          "type": 8,
+          "desc": "수정어의 기운을 담은 요리. 먹으면 공격 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 10000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8735,
+          "name": "성유물 등심",
+          "grade": "normal",
+          "type": 8,
+          "desc": "성유물 같은 등심 요리. 먹으면 공격 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 10000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8736,
+          "name": "왕국 만찬",
+          "grade": "normal",
+          "type": 8,
+          "desc": "왕국의 진미를 차린 만찬. 먹으면 방어 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 12000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8737,
+          "name": "전사의 연회",
+          "grade": "normal",
+          "type": 8,
+          "desc": "전사를 위한 연회. 먹으면 공격·방어 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 14000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8738,
+          "name": "외항의 풍요",
+          "grade": "normal",
+          "type": 8,
+          "desc": "외항의 풍요로움을 담은 요리. 먹으면 최대ＨＰ +6",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 12000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8739,
+          "name": "사막의 골수탕",
+          "grade": "normal",
+          "type": 8,
+          "desc": "사막의 뼈를 오래 끓인 탕. 먹으면 공격 +1",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 8000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8740,
+          "name": "짐승의 갑피탕",
+          "grade": "normal",
+          "type": 8,
+          "desc": "짐승 가죽을 넣어 끓인 탕. 먹으면 방어 +1",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 8000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8741,
+          "name": "발할라의 성찬",
+          "grade": "normal",
+          "type": 8,
+          "desc": "발할라 영웅에게 내리는 성찬. 먹으면 최대ＨＰ +3",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 50000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8742,
+          "name": "정련 미스릴괴",
+          "grade": "normal",
+          "type": 8,
+          "desc": "미스릴을 골렘 파편으로 정련. 먹으면 최대ＭＰ +6",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 12000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8743,
+          "name": "미스릴 심장석",
+          "grade": "normal",
+          "type": 8,
+          "desc": "미스릴의 심장을 닮은 광석. 먹으면 방어 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 12000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8744,
+          "name": "오리하르콘 심장석",
+          "grade": "normal",
+          "type": 8,
+          "desc": "오리하르콘의 심장을 닮은 광석. 먹으면 공격 +2",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 15000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8745,
+          "name": "이계의 광핵",
+          "grade": "normal",
+          "type": 8,
+          "desc": "이계신의 힘이 깃든 광핵. 먹으면 최대ＭＰ +1",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 8000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8747,
+          "name": "위그드라실의 정수",
+          "grade": "normal",
+          "type": 8,
+          "desc": "세계수의 정수. 먹으면 모든 능력치 +1",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 80000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
         }
       ]
     },
@@ -55348,6 +57240,466 @@
           "grade": "normal",
           "type": 10,
           "desc": "우르드의 샘에서 맺힌 열매. 피로가 가시고 몸이 가득 찬다.",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8653,
+          "name": "힘의 각성약",
+          "grade": "normal",
+          "type": 9,
+          "desc": "매운 고추의 독기로 만든 각성약. 전투 중 공격+10",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8654,
+          "name": "수호의 각성약",
+          "grade": "normal",
+          "type": 9,
+          "desc": "버섯의 기운을 굳힌 각성약. 전투 중 방어+10",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8655,
+          "name": "각성의 비약",
+          "grade": "normal",
+          "type": 9,
+          "desc": "매운 나물과 알코올의 비약. 전투 중 민첩+10",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8656,
+          "name": "명상의 향주머니",
+          "grade": "normal",
+          "type": 9,
+          "desc": "버섯과 해독초의 향. 전투 중 정신+10",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8661,
+          "name": "강장의 환",
+          "grade": "normal",
+          "type": 9,
+          "desc": "몸을 단단히 하는 환약. 전투 중 공격·방어+5",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 3000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8662,
+          "name": "진정의 향",
+          "grade": "normal",
+          "type": 9,
+          "desc": "정신을 또렷히 하는 향. 전투 중 정신·민첩+5",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 3000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8663,
+          "name": "기운의 정제",
+          "grade": "normal",
+          "type": 10,
+          "desc": "활랭이와 해독초의 정제. 피로도를 3 회복시킨다",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 4000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8675,
+          "name": "용맹의 굴뜸",
+          "grade": "normal",
+          "type": 9,
+          "desc": "용맹한 기운을 피운다. 파티 전원 전투 중 공격+30",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 30000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8676,
+          "name": "광폭의 선술",
+          "grade": "normal",
+          "type": 9,
+          "desc": "정신이 풀려 광폭해진다. 전투 중 공격+40",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 20000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8721,
+          "name": "힘찬 곰국",
+          "grade": "normal",
+          "type": 9,
+          "desc": "힘이 솟는 진한 곰국. 전투 중 공격+15",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 3000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8722,
+          "name": "뼈 갈비탕",
+          "grade": "normal",
+          "type": 9,
+          "desc": "뼈째 끓여 방어가 튼튼해지는 탕. 전투 중 방어+15",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 3000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8723,
+          "name": "명상의 다과",
+          "grade": "normal",
+          "type": 9,
+          "desc": "마음을 가다듬는 다과. 전투 중 정신+15",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 3000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8724,
+          "name": "산들바람 냉면",
+          "grade": "normal",
+          "type": 9,
+          "desc": "몸이 가벼워지는 냉면. 전투 중 민첩+15",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 3000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8725,
+          "name": "용사의 아침",
+          "grade": "normal",
+          "type": 9,
+          "desc": "용사가 먹는 든든한 아침. 전투 중 공격·방어+10",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 4000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8726,
+          "name": "군단의 오찬",
+          "grade": "normal",
+          "type": 9,
+          "desc": "군단이 함께하는 오찬. 파티 전원 전투 중 공격+10",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 6000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8727,
+          "name": "마라탕",
+          "grade": "normal",
+          "type": 9,
+          "desc": "혀가 얼얼한 매운 탕. 전투 중 공격+20",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 2500,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8730,
+          "name": "집밥 한상",
+          "grade": "normal",
+          "type": 10,
+          "desc": "정성껏 차린 집밥. 피로도를 10 회복시킨다",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 5000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8731,
+          "name": "바베큐 파티",
+          "grade": "normal",
+          "type": 10,
+          "desc": "고기를 통째로 구운 연회. 피로도를 20 회복시킨다",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 12000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8732,
+          "name": "지혜의 학식",
+          "grade": "normal",
+          "type": 10,
+          "desc": "학문의 맛이 담긴 식사. 경험치를 100 얻는다",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 8000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8746,
+          "name": "전투 연마석",
+          "grade": "normal",
+          "type": 9,
+          "desc": "갈아 넣은 연마석. 파티 전원 전투 중 공격·방어+20",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 40000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8748,
+          "name": "대군의 만찬",
+          "grade": "normal",
+          "type": 9,
+          "desc": "대군을 먹이는 만찬. 파티 전원 전투 중 방어+30",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 40000,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8751,
+          "name": "얕은 꿈",
+          "grade": "normal",
+          "type": 10,
+          "desc": "그림자 동료에게 쓴다. 공·방·정·민 +1, HP +10",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8752,
+          "name": "깊은 꿈",
+          "grade": "normal",
+          "type": 10,
+          "desc": "그림자 동료에게 쓴다. 공·방·정·민 +5, HP +50",
           "stats": {
             "atk": 0,
             "def": 0,
