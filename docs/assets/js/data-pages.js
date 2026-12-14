@@ -219,8 +219,8 @@
   var iEl = document.getElementById("items");
   if (iEl) {
     Promise.all([load("items"), load("recipes").catch(function () { return {}; }), load("monsters").catch(function () { return null; }),
-      load("spawns").catch(function () { return null; })]).then(function (res) {
-      var d = res[0], recipes = res[1], mons = res[2], spawnMons = (res[3] && res[3].mons) || {};
+      load("spawns").catch(function () { return null; }), load("awaken").catch(function () { return null; })]).then(function (res) {
+      var d = res[0], recipes = res[1], mons = res[2], spawnMons = (res[3] && res[3].mons) || {}, awaken = res[4];
       // 아이템 id(없으면 이름) → 떨어뜨리는 몬스터. 가린 몬스터(???)와 신급 드롭은 넣지 않는다
       var dropById = {}, dropByName = {};
       if (mons) {
@@ -618,9 +618,41 @@
       viewToggle(refresh);
       render();
 
-      // ── 보기: 도감 / 특수 효과 / 템 세팅. 해시: #fx=이름 · #effects · #sim=… · #item-번호 (공유용) ──
+      // ── 각성 (마스터 +4 장비): 패시브와 접두·접미 효과. data/awaken.json (scripts/site/build_awaken.py) ──
+      function awakenView() {
+        if (!awaken) return '<p class="dim">각성 자료를 불러오지 못했습니다.</p>';
+        function rows(list, extra) {
+          return list.map(function (e) {
+            var dsc = (e.desc || []).map(esc).join("<br>");
+            return "<tr><td>" + (extra ? extra(e) + " " : "") + esc(e.name) + "</td><td>" + esc(e.short) + '</td><td class="dim">' + dsc + "</td></tr>";
+          }).join("");
+        }
+        function table(head, body) {
+          return '<div class="table-scroll"><table class="table"><thead><tr>' + head.map(function (h) {
+            return "<th>" + h + "</th>";
+          }).join("") + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+        }
+        var gear = awaken.gear.map(function (g) {
+          return "<tr><td>" + esc(g.name) + '</td><td class="dim">' + esc(g.passive) + "</td></tr>";
+        }).join("");
+        return '<p class="lede" style="max-width:820px">' + esc(awaken.intro) + '</p><p class="dim">' + esc(awaken.cost) + "</p>" +
+          '<section class="win win--plain fx-grp"><h3 class="pixel">각성 장비 패시브 <span class="dim">' + awaken.gear.length + "종</span></h3>" +
+          table(["장비 (+4)", "패시브"], gear) + "</section>" +
+          '<section class="win win--plain fx-grp"><h3 class="pixel">공용 접두 <span class="dim">' + awaken.prefixes.length + "종</span></h3>" +
+          table(["접두", "목록", "효과"], rows(awaken.prefixes)) + "</section>" +
+          '<section class="win win--plain fx-grp"><h3 class="pixel">직업 전용 접두 <span class="dim">' + awaken.jobPrefixes.length + "종</span></h3>" +
+          table(["직업", "접두", "목록", "효과"], rows(awaken.jobPrefixes, function (e) { return '<span class="dim">' + esc(e.jobName) + "</span>"; })) + "</section>" +
+          '<section class="win win--plain fx-grp"><h3 class="pixel">접미 <span class="dim">' + awaken.suffixes.length + "종</span></h3>" +
+          table(["접미", "직업", "목록", "효과"], awaken.suffixes.map(function (e) {
+            return "<tr><td>" + esc(e.name) + '</td><td class="dim">' + (e.job ? esc(e.job) : "공용") + "</td><td>" + esc(e.short) +
+              '</td><td class="dim">' + (e.desc || []).map(esc).join("<br>") + "</td></tr>";
+          }).join("")) + "</section>";
+      }
+
+      // ── 보기: 도감 / 특수 효과 / 템 세팅 / 각성. 해시: #fx=이름 · #effects · #sim=… · #awaken · #item-번호 (공유용) ──
       var modeBtns = document.getElementById("item-modes");
-      var panes = { cat: document.getElementById("mode-cat"), fx: document.getElementById("mode-fx"), sim: document.getElementById("mode-sim") };
+      var panes = { cat: document.getElementById("mode-cat"), fx: document.getElementById("mode-fx"),
+        sim: document.getElementById("mode-sim"), awaken: document.getElementById("mode-awaken") };
       var mode = "cat", simMounted = false;
       function setHash(h) { if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); }
       var ctx = { d: d, byId: byId, esc: esc, badge: badge, openItem: openItem, rank: rank, fxIdx: fxIdx, fxList: fxList, FX_KINDS: FX_KINDS,
@@ -632,7 +664,9 @@
         modeBtns.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.m === m ? "true" : "false"); });
         if (m === "fx" && !panes.fx.firstChild) panes.fx.innerHTML = fxOverview();
         if (m === "sim" && !simMounted && window.ItemSim) { simMounted = true; window.ItemSim.mount(ctx, panes.sim); }
+        if (m === "awaken" && !panes.awaken.firstChild) panes.awaken.innerHTML = awakenView();
       }
+      function toMode(el) { window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 70); }
       function applyHash() {
         var h = decodeURIComponent(location.hash.slice(1) || "");
         var m;
@@ -642,7 +676,8 @@
           fxSel.value = v; if (v) cur = "all";
           setMode("cat"); refresh(); return;
         }
-        if (h === "effects") { setMode("fx"); return; }
+        if (h === "effects") { setMode("fx"); toMode(panes.fx); return; }
+        if (h === "awaken") { setMode("awaken"); toMode(panes.awaken); return; }
         if (h === "sim" || h.indexOf("sim=") === 0) { setMode("sim"); if (window.ItemSim) window.ItemSim.fromHash(h.slice(4)); return; }
         setMode("cat");
       }
@@ -650,7 +685,7 @@
         var b = e.target.closest("button");
         if (!b) return;
         setMode(b.dataset.m);
-        setHash(b.dataset.m === "fx" ? "effects" : b.dataset.m === "sim" ? "sim" : (fxSel.value ? "fx=" + encodeURIComponent(fxSel.value.slice(2)) : ""));
+        setHash(b.dataset.m === "fx" ? "effects" : b.dataset.m === "sim" ? "sim" : b.dataset.m === "awaken" ? "awaken" : (fxSel.value ? "fx=" + encodeURIComponent(fxSel.value.slice(2)) : ""));
         if (b.dataset.m === "sim" && window.ItemSim) window.ItemSim.shown();
       });
       panes.fx.addEventListener("click", function (e) {
