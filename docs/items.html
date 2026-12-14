@@ -40,12 +40,13 @@
     <img class="page-head__bg px" src="assets/img/pic/rogers.png" alt="">
     <div class="wrap">
       <h1>아이템</h1>
-      <p>장비와 소모품, 제작 레시피 도감.</p>
+      <p>장비와 소모품, 제작 레시피 도감. 장비의 특수 효과·각성 접두·접미와 각인 수치도 여기서 본다.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
+      <p class="lede" style="max-width:760px">업데이트 패치내역은 그때 바뀐 것만 적은 기록입니다. 지금 장비에 붙는 특수 효과·수치와 각성 접두·접미, 각인은 이 도감을 기준으로 보면 됩니다. 장비 이름을 누르면 특성·특수 효과·얻는 곳이 자세히 나옵니다.</p>
       <div class="grid grid--2" style="align-items:start;margin-bottom:50px">
         <div>
           <h2>등급</h2>
@@ -61,6 +62,8 @@
         <button type="button" role="tab" aria-selected="true" data-m="cat">도감</button>
         <button type="button" role="tab" aria-selected="false" data-m="fx">특수 효과</button>
         <button type="button" role="tab" aria-selected="false" data-m="sim">템 세팅</button>
+        <button type="button" role="tab" aria-selected="false" data-m="awaken">각성</button>
+        <button type="button" role="tab" aria-selected="false" data-m="engrave">각인</button>
       </div>
       <div id="mode-cat">
       <div class="item-tools">
@@ -78,6 +81,8 @@
       </div>
       <div id="mode-fx" hidden></div>
       <div id="mode-sim" hidden></div>
+      <div id="mode-awaken" hidden></div>
+      <div id="mode-engrave" hidden></div>
     </div>
   </section>
 </main>
