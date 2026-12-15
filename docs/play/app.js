@@ -7,6 +7,7 @@ import { registerWorker, prepareFiles, preloadGraphics, installPreload } from ".
 import { JOBS, PROMOTIONS, resolveLook, actorEntry, drawSprite, drawFace, clearArt, lookLine, growthText, playTime } from "./look.js";
 import { createPad } from "./pad.js";
 import { Minimap } from "./minimap.js";
+import { Status } from "./status.js";
 import { createSound } from "./sound.js";
 import { createKeys, keyName } from "./keys.js";
 import { initInstall } from "./install.js";
@@ -1345,6 +1346,7 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     pcDownloadFromEngine(player);
     window.easyrpgPlayer = player;
     Minimap.setPlayer(player);  // 지도 오버레이가 힙에서 주인공 위치를 읽는다
+    Status.setPlayer(player);  // 상태창이 엔진의 읽기 전용 api 로 파티·적을 읽는다
     if (save?.sum) Minimap.expect(save.sum.map_id, save.sum.position_x, save.sum.position_y);
     else if (args.includes("new-game")) Minimap.expectStart();  // 새 게임 시작 위치는 minimap.json 에 있다
     played = true;
@@ -1399,6 +1401,7 @@ for (const type of ["keydown", "keyup"]) {
         if (send) key("keyup", send);
       } else if (!e.repeat && started) {
         if (act.speed) toggleSpeed(act.speed);
+        else if (act.status) Status.toggle();
         else { heldMapped.set(e.code, act.send); key("keydown", act.send); }
       }
       return;
@@ -1552,6 +1555,13 @@ for (const b of document.querySelectorAll('[data-act="map"]')) {
   b.onclick = () => { Minimap.toggle(); canvas.focus(); };  // 버튼에 남은 포커스로 스페이스가 게임에 가지 않게
 }
 
+// ---- 상태창 ----
+// 파티·적의 HP·MP·능력치·상태·효과를 게임 화면 위에 띄운다 (status.js, 운영 지시 #689). 전투에 들어가면 저절로 켜진다.
+Status.mount($("#play").querySelector(".screen"));
+for (const b of document.querySelectorAll('[data-act="status"]')) {
+  b.onclick = () => { Status.toggle(); canvas.focus(); };
+}
+
 // ---- 몬스터 찾기 ----
 // 사이트의 몬스터 찾기(spawns.html)를 패널로 띄운다. 게임은 그대로 돌고, 패널 안 키 입력은 게임으로 가지 않는다(iframe).
 // 열 때 이 기기에서 가장 최근에 저장한 세이브의 맵으로 연다.
@@ -1692,6 +1702,14 @@ function showKeys() {
   $("#ctl-shift").textContent = add("Shift", "shift");
   $("#ctl-speed").textContent = keyName(keys.keyOf("speed")) || "없음";
   $("#ctl-speed5").textContent = keyName(keys.keyOf("speed5")) || "없음";
+  $("#ctl-status").textContent = keyName(keys.keyOf("status")) || "없음";
+  for (const b of document.querySelectorAll('[data-act="status"]')) {
+    const k = keyName(keys.keyOf("status"));
+    let s = b.querySelector("small");
+    if (!s) b.append((s = document.createElement("small")));
+    s.textContent = k;
+    s.hidden = !k;
+  }
 }
 const keys = createKeys({ onOpen: releasePad, onClose: () => canvas.focus(), onChange: showKeys });
 for (const b of document.querySelectorAll('[data-act="keys"]')) b.onclick = () => { if (!modal()) keys.open(); };

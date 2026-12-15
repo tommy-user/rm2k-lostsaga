@@ -1,0 +1,187 @@
+diff --git a/src/platform/emscripten/interface.cpp b/src/platform/emscripten/interface.cpp
+index e122f62..e4da7c0 100644
+--- a/src/platform/emscripten/interface.cpp
++++ b/src/platform/emscripten/interface.cpp
+@@ -30,6 +30,18 @@
+ #include "player.h"
+ #include "scene_save.h"
+ #include "output.h"
++#include "scene.h"
++#include "main_data.h"
++#include "game_party.h"
++#include "game_enemyparty.h"
++#include "game_actor.h"
++#include "game_enemy.h"
++#include "game_battle.h"
++#include "game_switches.h"
++#include "game_variables.h"
++#include "game_player.h"
++#include <lcf/data.h>
++#include <lcf/reader_util.h>
+ 
+ void Emscripten_Interface::Reset() {
+ 	Player::reset_flag = true;
+@@ -171,6 +183,138 @@ bool Emscripten_Interface::ResetCanvas() {
+ 	return DisplayUi != nullptr;
+ }
+ 
++
++// ---- Lost Saga web launcher: read-only status bridge ----
++// Reads party / enemy state for the launcher's status overlay. Nothing here changes game state.
++namespace {
++void JsonStr(std::ostringstream& o, std::string_view v) {
++	o << '"';
++	for (unsigned char c : v) {
++		switch (c) {
++			case '"': o << "\\\""; break;
++			case '\\': o << "\\\\"; break;
++			case '\n': o << "\\n"; break;
++			case '\r': o << "\\r"; break;
++			case '\t': o << "\\t"; break;
++			default:
++				if (c < 0x20) {
++					char buf[8];
++					snprintf(buf, sizeof(buf), "\\u%04x", c);
++					o << buf;
++				} else {
++					o << c;
++				}
++		}
++	}
++	o << '"';
++}
++
++void JsonBattler(std::ostringstream& o, const Game_Battler& b) {
++	o << "\"name\":"; JsonStr(o, b.GetName());
++	o << ",\"hp\":" << b.GetHp() << ",\"mhp\":" << b.GetMaxHp()
++	  << ",\"sp\":" << b.GetSp() << ",\"msp\":" << b.GetMaxSp()
++	  << ",\"atk\":" << b.GetAtk() << ",\"def\":" << b.GetDef()
++	  << ",\"spi\":" << b.GetSpi() << ",\"agi\":" << b.GetAgi()
++	  << ",\"batk\":" << b.GetBaseAtk() << ",\"bdef\":" << b.GetBaseDef()
++	  << ",\"bspi\":" << b.GetBaseSpi() << ",\"bagi\":" << b.GetBaseAgi()
++	  << ",\"hidden\":" << (b.IsHidden() ? 1 : 0)
++	  << ",\"dead\":" << (b.IsDead() ? 1 : 0)
++	  << ",\"states\":[";
++	bool first = true;
++	for (auto id : b.GetInflictedStates()) {
++		const auto* st = lcf::ReaderUtil::GetElement(lcf::Data::states, id);
++		if (!st) continue;
++		if (!first) o << ',';
++		first = false;
++		o << "{\"id\":" << id << ",\"name\":"; JsonStr(o, st->name);
++		o << ",\"pri\":" << st->priority << ",\"color\":" << st->color << '}';
++	}
++	o << ']';
++}
++}
++
++std::string Emscripten_Interface::GetStatus() {
++	std::ostringstream o;
++	const auto scene = Scene::instance ? Scene::instance->type : Scene::Null;
++	o << "{\"scene\":"; JsonStr(o, scene < Scene::SceneMax ? Scene::scene_names[scene] : "Null");
++	const bool battle = Game_Battle::IsBattleRunning();
++	o << ",\"battle\":" << (battle ? 1 : 0);
++	const bool live = Main_Data::game_party && Main_Data::game_actors && scene != Scene::Null
++		&& scene != Scene::Title && scene != Scene::Logo && scene != Scene::Gameover;
++	o << ",\"party\":[";
++	if (live) {
++		bool first = true;
++		for (const auto* a : Main_Data::game_party->GetActors()) {
++			if (!a) continue;
++			if (!first) o << ',';
++			first = false;
++			o << "{\"id\":" << a->GetId() << ",\"level\":" << a->GetLevel() << ",\"face\":"; JsonStr(o, a->GetFaceName());
++			o << ",\"faceIndex\":" << a->GetFaceIndex() << ",\"cls\":"; JsonStr(o, a->GetClassName());
++			o << ",\"sprite\":"; JsonStr(o, a->GetSpriteName());
++			o << ",\"equip\":[";
++			bool fe = true;
++			for (auto it : a->GetWholeEquipment()) {
++				if (!fe) o << ',';
++				fe = false;
++				o << it;
++			}
++			o << "],";
++			JsonBattler(o, *a);
++			o << '}';
++		}
++	}
++	o << "],\"enemies\":[";
++	if (live && battle && Main_Data::game_enemyparty) {
++		bool first = true;
++		int index = 0;
++		for (const auto* e : Main_Data::game_enemyparty->GetEnemies()) {
++			++index;
++			if (!e) continue;
++			if (!first) o << ',';
++			first = false;
++			o << "{\"id\":" << e->GetId() << ",\"member\":" << index << ",\"sprite\":"; JsonStr(o, e->GetSpriteName());
++			o << ",\"hue\":" << e->GetHue() << ',';
++			JsonBattler(o, *e);
++			o << '}';
++		}
++	}
++	o << "]}";
++	return o.str();
++}
++
++std::string Emscripten_Interface::GetLocation() {
++	// "map,x,y" of the hero, or "" on title/logo/gameover (no live player)
++	const auto scene = Scene::instance ? Scene::instance->type : Scene::Null;
++	if (!Main_Data::game_player || scene == Scene::Null || scene == Scene::Title
++		|| scene == Scene::Logo || scene == Scene::Gameover) return "";
++	std::ostringstream o;
++	o << Main_Data::game_player->GetMapId() << ',' << Main_Data::game_player->GetX() << ',' << Main_Data::game_player->GetY();
++	return o.str();
++}
++
++std::string Emscripten_Interface::ReadVars(std::string ids) {
++	// "v12,s34,..." -> "value,value,..." (switches as 0/1). Out-of-range ids read as 0 without warnings.
++	std::ostringstream o;
++	std::stringstream in(ids);
++	std::string tok;
++	bool first = true;
++	const bool live = Main_Data::game_variables && Main_Data::game_switches;
++	while (std::getline(in, tok, ',')) {
++		if (!first) o << ',';
++		first = false;
++		if (!live || tok.size() < 2) { o << 0; continue; }
++		const int id = atoi(tok.c_str() + 1);
++		if (tok[0] == 'v') {
++			o << (id > 0 && id <= Main_Data::game_variables->GetSizeWithLimit() ? Main_Data::game_variables->Get(id) : 0);
++		} else if (tok[0] == 's') {
++			o << (id > 0 && id <= Main_Data::game_switches->GetSizeWithLimit() && Main_Data::game_switches->Get(id) ? 1 : 0);
++		} else {
++			o << 0;
++		}
++	}
++	return o.str();
++}
++
+ // Binding code
+ EMSCRIPTEN_BINDINGS(player_interface) {
+ 	emscripten::class_<Emscripten_Interface>("api")
+@@ -186,6 +330,9 @@ EMSCRIPTEN_BINDINGS(player_interface) {
+ 		.class_function("refreshScene", &Emscripten_Interface::RefreshScene)
+ 		.class_function("takeScreenshot", &Emscripten_Interface::TakeScreenshot)
+ 		.class_function("resetCanvas", &Emscripten_Interface::ResetCanvas)
++		.class_function("getStatus", &Emscripten_Interface::GetStatus)
++		.class_function("readVars", &Emscripten_Interface::ReadVars)
++		.class_function("getLocation", &Emscripten_Interface::GetLocation)
+ 	;
+ 
+ 	emscripten::class_<Emscripten_Interface_Private>("api_private")
+diff --git a/src/platform/emscripten/interface.h b/src/platform/emscripten/interface.h
+index cdff3b1..bc26ff8 100644
+--- a/src/platform/emscripten/interface.h
++++ b/src/platform/emscripten/interface.h
+@@ -30,6 +30,10 @@ public:
+ 	static void TakeScreenshot(bool is_auto_screenshot = false);
+ 	static void Reset();
+ 	static bool ResetCanvas();
++	// Lost Saga web launcher: read-only status bridge
++	static std::string GetStatus();
++	static std::string ReadVars(std::string ids);
++	static std::string GetLocation();
+ };
+ 
+ class Emscripten_Interface_Private {

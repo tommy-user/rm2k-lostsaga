@@ -42,6 +42,7 @@ function saveHave(have) {
 // 런처 화면 파일. Service Worker 가 붙기 전에 받은 것이라 한 번 더 받아 저장소에 넣는다.
 const SHELL = [
   "./", "app.js", "sync.js", "lsd.js", "look.js", "pad.js", "sound.js", "keys.js", "files.js", "config.js", "vendor/supabase-fossil.js",
+  "status.js", "effects.json",
   "maps.json", "actors.json", "version.json", "files.json", "../favicon.ico", "../assets/img/pic/title.png",
 ];
 

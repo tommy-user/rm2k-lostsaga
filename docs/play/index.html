@@ -609,6 +609,7 @@ body:not(.touch) #play.spp-on .keys { visibility: hidden; }
   padding: 8px 10px 10px; border-radius: 10px; background: rgba(10, 12, 17, 0.82); border: 1px solid rgba(239, 230, 210, 0.2);
   color: #efe6d2; font-size: 12px; }
 .minimap[hidden] { display: none; }
+#play.sov-battle .minimap { display: none; }  /* 전투 중엔 지도 대신 상태창 자리 */
 .minimap-name { padding-right: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .minimap-map { position: relative; display: block; line-height: 0; }
 .minimap-cvs { image-rendering: pixelated; max-width: 100%; height: auto; }
@@ -633,6 +634,86 @@ body:not(.touch) #play.spp-on .keys { visibility: hidden; }
 .minimap-close:hover { background: rgba(239, 230, 210, 0.15); }
 
 @media (orientation: portrait) and (max-width: 420px) { .touch .quick .qbtn svg { display: none; } }
+
+/* 상태창 (status.js, 운영 지시 #689): 게임 화면(4:3) 위. 자리·크기는 JS 가 실제 그려진 칸에 맞춘다. 누름은 게임 쪽으로 지나간다 */
+.sov { position: absolute; z-index: 4; pointer-events: none; container-type: inline-size; overflow: hidden; }
+.sov[hidden] { display: none; }
+.sov-hud { --accent: #f0c980; position: absolute; top: 1.6cqw; right: 1.6cqw; width: 34cqw; max-width: 258px;
+  max-height: calc(100% - 3.2cqw); overflow: hidden; padding: 6px 9px 7px; border: 1px solid #d6aa644f; border-top-color: #d6aa6499;
+  border-radius: 8px; background: #11161aef; box-shadow: 0 3px 12px #0008; color: #efe6d2;
+  font: clamp(11px, 1.6cqw, 13px)/1.2 "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.sov-hud[hidden], .sov-hud:empty { display: none; }
+.sov-foes { --accent: #f5b2a2; background: #1e1719ef; border-color: #f3a99248; border-top-color: #f3a99299; }
+.sov[data-scene="battle"] .sov-party { left: 1.6cqw; right: auto; max-height: var(--sov-battle-max, 63%); }
+.sov[data-scene="battle"] .sov-foes { max-height: var(--sov-battle-max, 63%); }
+.sov[data-scene="battle"] .sov-class { display: none; }
+.sov-head { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-bottom: 4px; border-bottom: 1px solid #ffffff24; }
+.sov-head h2 { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--accent); font: 700 .94em/1.2 inherit; font-family: inherit; letter-spacing: .015em; }
+.sov-head h2::before { content: ""; width: 3px; height: .82em; border-radius: 3px; background: var(--accent); }
+.sov-count { color: #c0b4a3; font-size: .83em; }
+.sov-list { margin: 0; padding: 0; list-style: none; }
+.sov-unit { padding-top: 5px; }
+.sov-unit + .sov-unit { margin-top: 5px; border-top: 1px solid #ffffff24; }
+.sov-unit[data-dead] { opacity: .6; }
+.sov-id { display: grid; grid-template-columns: 19px minmax(0, 1fr); align-items: center; gap: 5px; }
+.sov-face { width: 19px; height: 19px; object-fit: contain; image-rendering: pixelated; background: #ffffff0d; border-radius: 3px; }
+.sov-name { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; min-width: 0; }
+.sov-name strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1em; }
+.sov-meta { display: inline-flex; flex: none; align-items: center; gap: 4px; }
+.sov-level, .sov-class { color: #c4bcae; font-size: .8em; white-space: nowrap; }
+.sov-state { padding: 1px 4px; border-radius: 3px; background: #5c406b; color: #f4e3ff; font-size: .8em; white-space: nowrap; }
+.sov-state[data-normal] { background: #ffffff0d; color: #d2c7b3; }
+.sov-vitals { display: grid; gap: 6px; margin-top: 3px; }
+.sov[data-scene="battle"] .sov-party .sov-vitals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sov-vital { display: grid; grid-template-columns: auto minmax(5px, 1fr) auto; align-items: center; gap: 4px; font-size: .85em; white-space: nowrap; }
+.sov-label { color: #f3baa9; font-size: .91em; }
+.sov-vital.mp .sov-label { color: #b6d5ff; }
+.sov-meter { height: 3px; border-radius: 3px; background: #ffffff24; overflow: hidden; }
+.sov-meter span { display: block; height: 100%; border-radius: inherit; background: #ee9488; }
+.sov-vital.mp .sov-meter span { background: #82b1ea; }
+.sov-foes .sov-meter span { background: #ed9a71; }
+.sov-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin: 4px 0 0; padding: 2px; border-radius: 4px; background: #ffffff0b; }
+.sov-stats div { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 3px; padding: 2px 0; border-radius: 3px; text-align: center; white-space: nowrap; }
+.sov-stats dt { color: #bdb3a0; font-size: .77em; }
+.sov-stats dd { margin: 0; font-size: .94em; font-weight: 720; white-space: normal; }
+.sov-stats div[data-change="up"] { background: #a6dfa719; }
+.sov-stats div[data-change="down"] { background: #ffad9f1c; }
+.sov-change { display: inline-block; margin-left: 2px; font-size: .77em; white-space: nowrap; }
+.sov-change.up { color: #b5eca9; }
+.sov-change.down { color: #ffad9f; }
+.sov-effects { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 4px; margin: 3px 0 0; font-size: .8em; color: #f1d69b; }
+.sov-effect-label { color: #bdb3a0; }
+.sov-effect::before { content: "•"; color: #dab16a; margin-right: 3px; }
+.sov-effect time { margin-left: 3px; color: #e0cdb0; font-weight: 700; }
+.sov-hud[data-tight] .sov-stats { margin-top: 2px; }
+.sov-hud[data-tight] .sov-stats div { display: flex; padding: 0; }
+.sov-hud[data-tight] .sov-vitals { gap: 2px; margin-top: 1px; }
+.sov-hud[data-tight] .sov-unit { padding-top: 2px; }
+.sov-hud[data-tight] .sov-unit + .sov-unit { margin-top: 2px; }
+.sov-hud[data-tight] .sov-effects { margin-top: 1px; }
+.sov[data-scene="field"] .sov-hud[data-tight] .sov-stats::before { display: none; }
+.sov[data-scene="field"] .sov-stats::before { content: "현재 능력치"; grid-column: 1 / -1; color: #bdb3a0; font-size: .82em; text-align: left; padding: 0 2px; }
+@container (max-width: 560px) {
+  .sov-hud { width: 46cqw; padding: 4px 5px 5px; border-radius: 6px; }
+  .sov[data-scene="battle"] .sov-hud { width: 47cqw; }
+  .sov-head { padding-bottom: 3px; }
+  .sov-unit { padding-top: 3px; }
+  .sov-unit + .sov-unit { margin-top: 3px; }
+  .sov-id { grid-template-columns: 14px minmax(0, 1fr); gap: 4px; }
+  .sov-face { width: 14px; height: 14px; }
+  .sov[data-scene="battle"] .sov-level { display: none; }
+  .sov-vital { gap: 3px; }
+  .sov-meter { height: 2px; }
+  .sov-stats { gap: 1px; margin-top: 3px; padding: 1px; }
+  .sov-stats div { display: grid; padding: 1px 0; }
+  .sov-change { margin-left: 1px; }
+  .sov-effects { margin-top: 2px; }
+}
+/* 폰 세로 전투: 게임 화면을 아래로 내리고 위에 빈칸을 두어, 상태창이 아래 전투 메뉴를 덮지 않게 (4:3 은 그대로) */
+@media (orientation: portrait) and (max-width: 560px) {
+  .touch #play.sov-space .screen { aspect-ratio: auto; height: calc(100vw * 3 / 4 + var(--status-space, 0px)); }
+  .touch #play.sov-space #canvas { object-position: 50% 100%; }
+}
 
 /* 빠른 버튼: 배속·타이틀로 (세로는 게임 화면 아래 한 줄, 가로는 양옆 칸 위, 데스크톱은 오른쪽 칸) */
 .qbtn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px;
@@ -854,7 +935,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
       </div>
     </div>
   </section>
-  <footer class="home-foot">엔진: EasyRPG Player 0.8.1.1 (GPLv3) · <a href="https://github.com/EasyRPG/Player/tree/0.8.1.1">소스</a> · <a href="../privacy.html">개인정보처리방침</a></footer>
+  <footer class="home-foot">엔진: EasyRPG Player 0.8.1.1 (GPLv3) · <a href="https://github.com/EasyRPG/Player/tree/0.8.1.1">소스</a> · <a href="player/status-api.patch">패치</a> · <a href="../privacy.html">개인정보처리방침</a></footer>
 </div>
 
 <div id="ranking" hidden>
@@ -1028,6 +1109,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
       <button type="button" class="qbtn" data-act="speed" data-speed="5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
       <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
       <button type="button" class="qbtn" data-act="map" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도</button>
+      <button type="button" class="qbtn" data-act="status" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
       <button type="button" class="qbtn" data-act="title"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>타이틀로<small>F12</small></button>
       <button type="button" class="icon-btn" data-act="sound" aria-label="소리 크기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8.5 8.5 0 0 1 0 12"></path></svg></button>
       <button type="button" class="icon-btn" data-act="keys" aria-label="키 설정"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg></button>
@@ -1046,6 +1128,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
         <button type="button" class="qbtn" data-act="speed" data-speed="5" data-pad="speed5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
         <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
         <button type="button" class="qbtn" data-act="map" aria-pressed="false" data-pad="map"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도</button>
+        <button type="button" class="qbtn" data-act="status" aria-pressed="false" data-pad="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
       </div>
       <div class="dpad" id="dpad" data-pad="dpad" role="group" aria-label="방향">
         <i class="up" data-key="ArrowUp"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7l6 9H6z"></path></svg></i>
@@ -1064,6 +1147,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
       <button type="button" class="qbtn" data-act="speed" data-speed="5" data-pad="speed5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
       <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
       <button type="button" class="qbtn" data-act="map" aria-pressed="false" data-pad="map"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도</button>
+      <button type="button" class="qbtn" data-act="status" aria-pressed="false" data-pad="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
       <button type="button" class="qbtn" data-act="title" data-pad="title"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>타이틀로<small>F12</small></button>
       <span class="test-keys"><button type="button" class="qbtn" data-key="F9">F9</button><button type="button" class="qbtn" data-key="ControlLeft" data-toggle>벽 통과</button></span>
       <span class="spacer"></span>
@@ -1092,6 +1176,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
           <button type="button" class="qbtn" data-act="speed" data-speed="5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
           <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
           <button type="button" class="qbtn" data-act="map" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도</button>
+          <button type="button" class="qbtn" data-act="status" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
           <button type="button" class="qbtn" data-act="title"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>타이틀로<small>F12</small></button>
           <button type="button" class="qbtn" data-act="sound"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8.5 8.5 0 0 1 0 12"></path></svg>소리</button>
         </div>
@@ -1105,6 +1190,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
           <dt>능력치 분배</dt><dd id="ctl-shift">Shift</dd>
           <dt>2배속 (켜기·끄기)</dt><dd id="ctl-speed">F</dd>
           <dt>5배속 (켜기·끄기)</dt><dd id="ctl-speed5">G</dd>
+          <dt>상태창 (켜기·끄기)</dt><dd id="ctl-status">P</dd>
         </dl>
         <button type="button" class="btn keys-open" data-act="keys">키 바꾸기</button>
       </section>
@@ -1119,7 +1205,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
         <h2>저장</h2>
         <p id="save-note">게임에서 저장하면 자동으로 백업됩니다. 다른 기기에서 이어 하려면 계정 연결이 필요합니다 (준비 중).</p>
       </section>
-      <p>엔진: EasyRPG Player 0.8.1.1 (GPLv3) · <a href="https://github.com/EasyRPG/Player/tree/0.8.1.1">소스</a></p>
+      <p>엔진: EasyRPG Player 0.8.1.1 (GPLv3) · <a href="https://github.com/EasyRPG/Player/tree/0.8.1.1">소스</a> · <a href="player/status-api.patch">패치</a></p>
     </aside>
   </div>
   <aside id="spawns-panel" class="spp" hidden aria-labelledby="spp-h">
