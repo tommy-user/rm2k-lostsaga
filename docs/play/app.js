@@ -1382,7 +1382,8 @@ canvas.addEventListener("click", () => canvas.focus());
 // F12(타이틀로)는 확인창을 띄운다. 확인창·버튼 배치 편집 중에는 키 입력이 게임으로 가지 않는다.
 // 런처가 보내는 키(화면 버튼, 배속)는 isTrusted 가 false 라 막지 않는다.
 const BLOCKED = new Set(["KeyF", "KeyG", "F1", "F12"]);
-const modal = () => titleDlg.open || crashDlg.open || pad.editing || sound.isOpen() || keys.isOpen();
+const optionsDlg = $("#options-dlg");
+const modal = () => optionsDlg.open || titleDlg.open || crashDlg.open || pad.editing || sound.isOpen() || keys.isOpen();
 const heldMapped = new Map();  // 정한 키 code → 보낸 기본 키 code (누르고 있는 것)
 function releaseMapped() {
   for (const send of heldMapped.values()) key("keyup", send);
@@ -1556,7 +1557,7 @@ for (const b of document.querySelectorAll('[data-act="map"]')) {
 }
 
 // ---- 상태창 ----
-// 파티·적의 HP·MP·능력치·상태·효과를 게임 화면 위에 띄운다 (status.js, 운영 지시 #689). 전투에 들어가면 저절로 켜진다.
+// 상태 버튼과 옵션은 같은 상태창 표시 설정을 사용한다.
 Status.mount($("#play").querySelector(".screen"));
 for (const b of document.querySelectorAll('[data-act="status"]')) {
   b.onclick = () => { Status.toggle(); canvas.focus(); };
@@ -1682,6 +1683,24 @@ for (const b of document.querySelectorAll('[data-act="layout"]')) b.onclick = ()
 // 엔진이 소리를 내기 전에 만들어야 전체 소리 조절이 걸린다.
 const sound = createSound({ onOpen: releasePad, onClose: () => canvas.focus() });
 for (const b of document.querySelectorAll('[data-act="sound"]')) b.onclick = () => { if (!modal()) sound.open(); };
+
+const statusEnabled = $("#option-status-enabled");
+for (const b of document.querySelectorAll('[data-act="options"]')) {
+  b.onclick = () => {
+    if (modal()) return;
+    releasePad();
+    statusEnabled.checked = Status.visible;
+    optionsDlg.querySelector(`input[name="status-mode"][value="${Status.mode}"]`).checked = true;
+    optionsDlg.showModal();
+  };
+}
+statusEnabled.onchange = () => Status.setVisible(statusEnabled.checked);
+for (const input of optionsDlg.querySelectorAll('input[name="status-mode"]')) {
+  input.onchange = () => { if (input.checked) Status.setMode(input.value); };
+}
+$("#options-close").onclick = () => optionsDlg.close();
+optionsDlg.addEventListener("click", (e) => { if (e.target === optionsDlg) optionsDlg.close(); });
+optionsDlg.addEventListener("close", () => canvas.focus());
 
 // 키 설정. 바꾸면 2배속·5배속 버튼의 키 표시와 옆 패널의 조작 안내를 고친다.
 function showKeys() {
