@@ -1,5 +1,5 @@
 // 지도 오버레이: 게임 화면 위에 현재 맵의 미니맵과 주인공 위치 점을 띄운다.
-// 위치는 wasm 힙(HEAPU32)에서 [map_id, position_x, position_y] 연속 3워드(=rpg::SaveLocation 꼴)를
+// 위치는 엔진 api.getLocation() 이 있으면 그 값을 쓰고, 없는 옛 엔진에서는 wasm 힙(HEAPU32)에서 [map_id, position_x, position_y] 연속 3워드(=rpg::SaveLocation 꼴)를
 // 스캔해 읽는다. 실행마다 주소가 바뀌고, 같은 꼴이 NPC·정적 데이터에도 많으므로:
 //   1) 힌트(expect: 세이브·새 게임의 시작 위치)가 있으면 그 값과 같은 꼴부터 찾는다
 //   2) 후보가 여럿이면 방향키와 함께 움직이는 쪽(주인공)을 가린다. NPC는 키가 없어도 제멋대로 움직인다
@@ -97,8 +97,18 @@ function scan(H, want) {
 }
 
 function locate() {
+  if (!data) return;
+  // 자체 빌드 엔진은 주인공 위치를 바로 알려 준다 (player/README.md). 옛 엔진만 힙을 뒤진다
+  const api = player?.api;
+  if (typeof api?.getLocation === "function") {
+    const loc = api.getLocation();
+    if (!loc) return;  // 타이틀·로고 화면
+    const [m, x, y] = loc.split(",").map(Number);
+    if (inMap(m, x, y)) set(m, x, y);
+    return;
+  }
   const H = player?.HEAPU32;
-  if (!H || !data) return;
+  if (!H) return;
   ticks++;
   // 캐시한 인덱스가 아직 맵 크기 안의 값이면 스캔 없이 쓴다
   if (idx >= 0 && idx + 3 < H.length && inMap(H[idx], H[idx + 1], H[idx + 2])) {

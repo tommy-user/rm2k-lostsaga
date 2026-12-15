@@ -165,6 +165,25 @@ export async function drawFace(img, look) {
   return show(img, await cell("FaceSet", look.face, look.faceIndex, 48, 48, 48, 48, 0, 0));
 }
 
+// 전투 그림(Monster) 한 장 통째로 (상태창 적 얼굴 칸, 운영 지시 #689). 칸 크기는 CSS 가 맞춘다.
+const wholes = new Map();
+export async function drawWhole(img, dir, name) {
+  const k = `${dir}/${name}`;
+  if (!wholes.has(k)) {
+    wholes.set(k, sheet(dir, name).then((px) => {
+      if (!px) return null;
+      const c = document.createElement("canvas");
+      c.width = px.width;
+      c.height = px.height;
+      c.getContext("2d").putImageData(px, 0, 0);
+      const url = c.toDataURL("image/png");
+      c.width = c.height = 0;
+      return url;
+    }));
+  }
+  return show(img, await wholes.get(k));
+}
+
 export function clearArt(img) {
   img.src = BLANK;
 }
