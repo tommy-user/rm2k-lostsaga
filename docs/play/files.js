@@ -226,14 +226,18 @@ async function run({ onStart, onProgress, version }, firstReady) {
 // 그 파일 요청은 send() 안에서 바로 응답한다. 플레이어 소스에도 즉시 완료하는 경로가 있다 (async_handler.cpp).
 const GRAPHICS = /\/games\/[^/]+\/(Picture|System|System2|Title|CharSet|ChipSet|FaceSet|Panorama|Backdrop|Battle|Battle2|BattleCharSet|BattleWeapon|Frame|Monster|GameOver)\//i;
 
-export async function preloadGraphics() {
+// onProgress(done, total): 그림 하나를 올릴 때마다 (게임 켜기 표시, 운영 지시 #694)
+export async function preloadGraphics(onProgress = () => {}) {
   const out = new Map();
   if (!("caches" in window)) return out;
   const cache = await caches.open(FILES);
   const reqs = (await cache.keys()).filter((r) => GRAPHICS.test(fileKey(r.url)));
+  let done = 0;
+  onProgress(0, reqs.length);
   await Promise.all(reqs.map(async (r) => {
     const res = await cache.match(r);
     if (res) out.set(fileKey(r.url), await res.arrayBuffer());
+    onProgress(++done, reqs.length);
   }));
   return out;
 }

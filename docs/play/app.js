@@ -1291,6 +1291,64 @@ function pcDownloadFromEngine(player) {
 const LAUNCH_SECS = { worker: "w", graphics: "g", clock: "c", engine: "e" };
 const LAUNCH_TIMEOUT = 60000;
 
+// ---- 게임 켜기 표시 (운영 지시 #694) ----
+// 누른 뒤 엔진이 뜰 때까지 받기 창(#loading)을 "게임 켜는 중" 으로 띄운다. 안드로이드는 그림 올리기가 길다 (25–36초).
+// 막대: 그림 0–80% (올린 그림 수), 테스트 파일 80%, 서버 시계 84%, 엔진 90%, 다 켜지면 닫는다.
+let gfxDone = 0, gfxTotal = 0, gfxReady = false;
+let boot = null;  // 켜는 중이면 { pct, step }
+let bootFrame = 0;
+function drawBoot() {
+  bootFrame = 0;
+  if (!boot) return;
+  let { pct, step } = boot;
+  if (step === "graphics") {
+    pct = gfxReady || !gfxTotal ? (gfxReady ? 80 : 0) : (gfxDone / gfxTotal) * 80;
+    step = gfxTotal ? `그림 불러오는 중 · ${gfxDone.toLocaleString("ko-KR")} / ${gfxTotal.toLocaleString("ko-KR")}` : "그림 불러오는 중";
+  }
+  const bar = $("#load-bar");
+  bar.style.width = `${pct}%`;
+  bar.parentElement.setAttribute("aria-valuenow", Math.round(pct));
+  $("#load-pct").textContent = `${Math.floor(pct)}%`;
+  $("#load-size").textContent = step;
+}
+function showBoot(pct, step) {
+  if (!boot) {
+    $("#load-title").textContent = "게임 켜는 중";
+    $("#load-note").textContent = "";
+    $("#load-note").hidden = true;
+    $("#load-retry").hidden = true;
+    $("#loading").hidden = false;
+  }
+  boot = { pct, step };
+  if (!bootFrame) bootFrame = requestAnimationFrame(drawBoot);
+}
+// 엔진이 켜진 뒤에도 데이터베이스·첫 맵을 읽는 동안(로고 장면) 화면이 검다. 휴대폰은 이 단계가 수십 초 걸리기도 한다.
+// 첫 장면(타이틀·맵)이 뜰 때까지 표시를 두고, 막대는 95%에서 99%로 천천히 다가간다.
+// 읽기 api 가 없는 엔진이거나 60초가 지나면 그냥 닫는다.
+function hideBootWhenShown(player) {
+  const t0 = performance.now();
+  const tick = () => {
+    if (!boot) return;
+    let scene = "";
+    try {
+      scene = player.api?.getStatus ? JSON.parse(player.api.getStatus()).scene : "Map";
+    } catch {
+      scene = "Map";
+    }
+    const t = performance.now() - t0;
+    if ((scene && scene !== "Null" && scene !== "Logo") || t > LAUNCH_TIMEOUT) return hideBoot();
+    showBoot(95 + 4 * (1 - Math.exp(-t / 10000)), scene === "Logo" ? "게임 데이터 읽는 중" : "게임 여는 중");
+    setTimeout(tick, 150);
+  };
+  tick();
+}
+function hideBoot() {
+  if (!boot) return;
+  boot = null;
+  $("#loading").hidden = true;
+  $("#load-note").hidden = false;
+}
+
 async function launch(args, title, save = null, clicked = performance.now()) {
   if (started) return;
   started = true;
@@ -1318,18 +1376,23 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     pad.apply();
     // 플레이어는 주소의 쿼리를 명령줄 인자로 읽는다. 엔진은 exe 크기로 판별하지 못해 직접 정한다.
     stage = "worker";
+    showBoot(0, "준비 중");
     await worker;  // 처음 연 페이지는 Service Worker 가 붙어야 받아 둔 파일을 플레이어에 준다
     step("graphics");
+    showBoot(0, "graphics");
     installPreload(await graphics);
     if (testId) {
       stage = "testfiles";
+      showBoot(80, "테스트 파일 넣는 중");
       installTestRoute(await testFiles);
     }
     step("clock");
+    if (!offline) showBoot(84, "서버와 맞추는 중");
     if (!offline) await sync.syncClock();
     if (!offline && INVITE_OPEN) await loadInvites();
     if (testId) await loadTestInvites();
     step("engine");
+    showBoot(90, "게임 여는 중");
     history.replaceState(null, "", `?game=${GAME}&engine=rpg2kv150&config-path=${CONFIG_DIR}${args}${dev}`);
     player = await createEasyRpgPlayer({
       game: GAME,
@@ -1343,6 +1406,7 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     step("initApi");
     history.replaceState(null, "", location.pathname + search);
     player.initApi();
+    hideBootWhenShown(player);
     pcDownloadFromEngine(player);
     window.easyrpgPlayer = player;
     Minimap.setPlayer(player);  // 지도 오버레이가 힙에서 주인공 위치를 읽는다
@@ -1353,6 +1417,7 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     sync.logEvent("play", { detail: kind, ms: performance.now() - clicked, info: times.join(" ") });
   } catch (e) {
     clearTimeout(slow);
+    hideBoot();
     console.error("[launcher] 켜기 실패", stage, e);
     const info = errorText({ error: e });
     sync.logEvent("play_fail", { detail: stage, info: [info.msg, info.at].filter(Boolean).join(" · ").slice(0, 200) });
@@ -1499,6 +1564,7 @@ function checkCrash() {
 
 function showCrashDialog(info, heading) {
   if (crashDlg.open) return;
+  if (boot) hideBoot();
   if (titleDlg.open) titleDlg.close();
   releasePad();
   $("#status").hidden = true;
@@ -1768,11 +1834,13 @@ async function getFiles() {
         rest.hidden = needFirst;
       },
       onProgress(done, total) {
+        rest.lastElementChild.textContent = `${mb(done)} / ${mb(total)}MB`;
+        if (boot) return;  // 게임 켜는 중에는 남은 묶음이 켜기 표시를 덮지 않게
         const pct = Math.min(100, (done / total) * 100);
         bar.style.width = `${pct}%`;
         bar.parentElement.setAttribute("aria-valuenow", Math.round(pct));
+        $("#load-pct").textContent = `${Math.floor(pct)}%`;
         $("#load-size").textContent = `${mb(done)} / ${mb(total)}MB`;
-        rest.lastElementChild.textContent = `${mb(done)} / ${mb(total)}MB`;
       },
     });
     try {
@@ -1841,6 +1909,7 @@ async function getTestFiles() {
           done += value.length;
           const pct = Math.min(100, (done / total) * 100);
           bar.style.width = `${pct}%`;
+          $("#load-pct").textContent = `${Math.floor(pct)}%`;
           $("#load-size").textContent = `${mb(done)} / ${mb(total)}MB`;
         }
         if (at !== k.size) throw new Error(`${k.url} ${at}/${k.size}`);
@@ -1853,6 +1922,7 @@ async function getTestFiles() {
       $("#load-title").textContent = e.gone ? "이 테스트가 없습니다" : "테스트 파일을 받지 못했습니다";
       $("#load-note").textContent = e.gone ? "닫힌 PR 이거나 아직 만드는 중입니다." : "연결을 확인하고 다시 시도해 주세요.";
       $("#load-size").textContent = "";
+      $("#load-pct").textContent = "";
       $("#load-retry").textContent = e.gone ? "테스트 목록" : "다시 시도";
       $("#load-retry").hidden = false;
       box.hidden = false;
@@ -1933,10 +2003,14 @@ const worker = registerWorker();
 const testFiles = testId && !rankMode ? getFiles().then(getTestFiles) : null;
 await Promise.all([testFiles ?? getFiles(), offline ? setStatus("offline", testId ? "테스트" : "오프라인") : sync.start()]);
 // 홈을 보는 동안 그림 파일을 메모리에 올려 둔다 (게임을 시작할 때 기다린다).
-const graphics = preloadGraphics().catch((e) => {
+const graphics = preloadGraphics((done, total) => {
+  gfxDone = done;
+  gfxTotal = total;
+  if (boot && !bootFrame) bootFrame = requestAnimationFrame(drawBoot);
+}).catch((e) => {
   console.warn("[launcher] preload", e);
   return new Map();
-});
+}).finally(() => { gfxReady = true; });
 // Google 로그인에서 돌아오면 주소 뒤에 토큰이 붙어 있다. 읽은 뒤 지운다.
 if (location.hash && !/^#(account|ranking(-\w+)?)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 if (rankMode) {
