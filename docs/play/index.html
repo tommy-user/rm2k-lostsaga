@@ -488,14 +488,32 @@ body.test-play .keys .test-keys { display: flex !important; }
 /* ---------- 게임 파일 받기 ---------- */
 #loading { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
   background: rgba(13, 15, 20, 0.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.load-box { width: min(440px, 100%); display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 16px;
-  background: var(--panel); border: 1px solid rgba(217, 168, 78, 0.35); }
-.load-box .brand { font-size: 20px; }
-.load-box strong { font-size: 18px; }
-.load-bar { height: 8px; border-radius: 4px; background: rgba(239, 230, 210, 0.12); overflow: hidden; }
-.load-bar i { display: block; width: 0; height: 100%; background: var(--gold); transition: width 0.2s; }
-#load-size { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
-#load-note { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+/* 얼굴 + 진행 막대 (운영 지시 #694): 게임 파일 받기와 게임 켜기에 같이 쓴다 */
+.load-box { width: min(460px, 100%); display: flex; align-items: center; gap: 18px; padding: 18px 22px 18px 16px; border-radius: 18px;
+  background: var(--panel); border: 1px solid rgba(217, 168, 78, 0.35); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); }
+.load-face { flex: none; width: 112px; height: 112px; animation: load-bob 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+@keyframes load-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+.load-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.load-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.load-top strong { font-size: 17px; }
+#load-pct { font-size: 15px; font-weight: 700; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.load-bar { position: relative; height: 12px; border-radius: 6px; background: rgba(239, 230, 210, 0.12); overflow: hidden; }
+.load-bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 6px; transition: width 0.25s;
+  background: linear-gradient(90deg, #b98a3a, var(--gold-hi)); }
+.load-bar i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background-size: 22.6px 100%;
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 8px, transparent 8px 16px);
+  animation: load-flow 0.8s linear infinite; }
+@keyframes load-flow { to { background-position: 22.6px 0; } }
+#load-size { font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#load-note { margin: 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+#load-retry { align-self: flex-start; }
+@media (max-width: 520px) {
+  .load-box { gap: 12px; padding: 14px 16px 14px 10px; width: min(340px, 100%); }
+  .load-face { width: 84px; height: 84px; }
+  .load-top strong { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .load-face, .load-bar i::after { animation: none; } }
 
 /* ---------- 플레이 ---------- */
 /* 누를 때 브라우저가 버튼 둘레에 칠하는 파란 사각형을 끈다 (눌림 표시는 .on 이 한다) */
@@ -1092,12 +1110,14 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
 
 <div id="loading" hidden role="dialog" aria-modal="true" aria-labelledby="load-title">
   <div class="load-box">
-    <span class="brand">LOST SAGA</span>
-    <strong id="load-title">게임 파일 받는 중</strong>
-    <div class="load-bar" role="progressbar" aria-labelledby="load-title" aria-valuemin="0" aria-valuemax="100"><i id="load-bar"></i></div>
-    <span id="load-size"></span>
-    <p id="load-note"></p>
-    <button type="button" class="btn" id="load-retry" hidden>다시 시도</button>
+    <img class="load-face" src="wizard-sd.webp" width="112" height="112" alt="">
+    <div class="load-side">
+      <div class="load-top"><strong id="load-title">게임 파일 받는 중</strong><span id="load-pct"></span></div>
+      <div class="load-bar" role="progressbar" aria-labelledby="load-title" aria-valuemin="0" aria-valuemax="100"><i id="load-bar"></i></div>
+      <span id="load-size"></span>
+      <p id="load-note"></p>
+      <button type="button" class="btn" id="load-retry" hidden>다시 시도</button>
+    </div>
   </div>
 </div>
 
