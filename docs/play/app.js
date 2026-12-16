@@ -1345,6 +1345,7 @@ function hideBootWhenShown(player) {
 function hideBoot() {
   if (!boot) return;
   boot = null;
+  graphics.pause(false);  // 나머지 그림 올리기를 이어 간다
   $("#loading").hidden = true;
   $("#load-note").hidden = false;
 }
@@ -1380,7 +1381,9 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     await worker;  // 처음 연 페이지는 Service Worker 가 붙어야 받아 둔 파일을 플레이어에 준다
     step("graphics");
     showBoot(0, "graphics");
-    installPreload(await graphics);
+    graphics.pause(true);  // 켜는 동안엔 나머지 그림 올리기를 멈춘다 (hideBoot 에서 다시)
+    await graphics.first.catch(() => {});
+    installPreload(graphics);
     if (testId) {
       stage = "testfiles";
       showBoot(80, "테스트 파일 넣는 중");
@@ -1393,7 +1396,9 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     if (testId) await loadTestInvites();
     step("engine");
     showBoot(90, "게임 여는 중");
-    history.replaceState(null, "", `?game=${GAME}&engine=rpg2kv150&config-path=${CONFIG_DIR}${args}${dev}`);
+    // encoding: RPG_RT.ini 에 없으면 엔진이 인코딩을 추측하려고 DB(31MB)를 한 번 더 읽는다(휴대폰에서 수십 초, 운영 지시 #694).
+    // 값은 추측 결과와 같은 이름(Detected encoding: windows-949-2000).
+    history.replaceState(null, "", `?game=${GAME}&engine=rpg2kv150&encoding=windows-949-2000&config-path=${CONFIG_DIR}${args}${dev}`);
     player = await createEasyRpgPlayer({
       game: GAME,
       // 엔진의 main 이 돌기 직전에 불린다 (this = 플레이어 모듈).
@@ -2003,14 +2008,14 @@ const worker = registerWorker();
 const testFiles = testId && !rankMode ? getFiles().then(getTestFiles) : null;
 await Promise.all([testFiles ?? getFiles(), offline ? setStatus("offline", testId ? "테스트" : "오프라인") : sync.start()]);
 // 홈을 보는 동안 그림 파일을 메모리에 올려 둔다 (게임을 시작할 때 기다린다).
+// 시작 그림만 기다리고, 나머지는 뒤에서 올린다(게임을 켜는 동안엔 멈춤, 운영 지시 #694).
 const graphics = preloadGraphics((done, total) => {
   gfxDone = done;
   gfxTotal = total;
   if (boot && !bootFrame) bootFrame = requestAnimationFrame(drawBoot);
-}).catch((e) => {
-  console.warn("[launcher] preload", e);
-  return new Map();
-}).finally(() => { gfxReady = true; });
+});
+graphics.first.catch((e) => console.warn("[launcher] preload", e)).finally(() => { gfxReady = true; });
+graphics.rest.catch((e) => console.warn("[launcher] preload rest", e));
 // Google 로그인에서 돌아오면 주소 뒤에 토큰이 붙어 있다. 읽은 뒤 지운다.
 if (location.hash && !/^#(account|ranking(-\w+)?)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 if (rankMode) {

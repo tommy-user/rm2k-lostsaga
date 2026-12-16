@@ -226,28 +226,66 @@ async function run({ onStart, onProgress, version }, firstReady) {
 // 그 파일 요청은 send() 안에서 바로 응답한다. 플레이어 소스에도 즉시 완료하는 경로가 있다 (async_handler.cpp).
 const GRAPHICS = /\/games\/[^/]+\/(Picture|System|System2|Title|CharSet|ChipSet|FaceSet|Panorama|Backdrop|Battle|Battle2|BattleCharSet|BattleWeapon|Frame|Monster|GameOver)\//i;
 
-// onProgress(done, total): 그림 하나를 올릴 때마다 (게임 켜기 표시, 운영 지시 #694)
-export async function preloadGraphics(onProgress = () => {}) {
-  const out = new Map();
-  if (!("caches" in window)) return out;
-  const cache = await caches.open(FILES);
-  const reqs = (await cache.keys()).filter((r) => GRAPHICS.test(fileKey(r.url)));
-  let done = 0;
-  onProgress(0, reqs.length);
-  await Promise.all(reqs.map(async (r) => {
-    const res = await cache.match(r);
-    if (res) out.set(fileKey(r.url), await res.arrayBuffer());
-    onProgress(++done, reqs.length);
-  }));
-  return out;
+// 시작 전에 기다리는 그림: 타이틀·메뉴 창·걷기·지형·얼굴. 나머지(Picture·전투·원경 등, 정식 판 약 1만 8천 장·120MB)는
+// 다 기다리면 휴대폰에서 25–36초 걸려(운영 지시 #694 서버 기록), 홈에 있는 동안과 게임 중에 조금씩 올린다.
+// 아직 못 올린 그림은 예전처럼 Service Worker 가 내준다(처음 쓸 때 잠깐 빠질 수 있음).
+const FIRST_GFX = /\/games\/[^/]+\/(System|System2|Title|CharSet|ChipSet|FaceSet|Frame|GameOver)\//i;
+const REST_GAP = 8;  // ms
+
+// 돌려주는 것: { files, first, rest, pause(bool) }
+//   files: 경로 키 → ArrayBuffer (계속 채워진다), first: 시작 그림을 다 올리면 끝, rest: 전부 올리면 끝.
+//   onProgress(done, total): 시작 그림 하나를 올릴 때마다 (게임 켜기 표시)
+// 목록은 받아 둔 기록(localStorage)에서 만든다. cache.keys() 는 파일이 2만 개라 휴대폰에서 몇 초 걸린다.
+export function preloadGraphics(onProgress = () => {}) {
+  const files = new Map();
+  const taken = new Set();  // 플레이어가 이미 가져간 그림 (다시 올리지 않는다)
+  let gate = null;  // 멈춘 동안 기다리는 약속
+  let open = () => {};
+  const ctl = {
+    files, taken,
+    pause(v) {
+      if (v && !gate) gate = new Promise((r) => { open = r; });
+      if (!v && gate) { gate = null; open(); }
+    },
+  };
+  const load = async (cache, key) => {
+    if (taken.has(key) || files.has(key)) return;
+    const res = await cache.match(key);
+    if (res && !taken.has(key)) files.set(key, await res.arrayBuffer());
+  };
+  const keys = (async () => {
+    if (!("caches" in window)) return null;
+    const cache = await caches.open(FILES);
+    const all = Object.keys(loadHave()).map((p) => fileKey(fileUrl(p))).filter((k) => GRAPHICS.test(k));
+    return { cache, first: all.filter((k) => FIRST_GFX.test(k)), rest: all.filter((k) => !FIRST_GFX.test(k)) };
+  })();
+  ctl.first = keys.then(async (k) => {
+    if (!k) return;
+    let done = 0;
+    onProgress(0, k.first.length);
+    await Promise.all(k.first.map(async (key) => {
+      await load(k.cache, key).catch(() => {});
+      onProgress(++done, k.first.length);
+    }));
+  });
+  ctl.rest = ctl.first.then(() => keys).then(async (k) => {
+    if (!k) return;
+    // 한 장씩, 사이에 쉬어 가며 올린다. 여러 장을 같이 올리면 홈·게임 화면이 1초 넘게 멈춘다.
+    for (const key of k.rest) {
+      while (gate) await gate;
+      await load(k.cache, key).catch(() => {});
+      await new Promise((r) => setTimeout(r, REST_GAP));
+    }
+  });
+  return ctl;
 }
 
-export function installPreload(files) {
-  if (!files.size) return;
+export function installPreload({ files, taken }) {
   const Real = window.XMLHttpRequest;
   window.XMLHttpRequest = class extends Real {
     open(method, url, ...rest) {
       const key = method === "GET" ? fileKey(new URL(url, location.href).href) : null;
+      if (key && GRAPHICS.test(key)) taken.add(key);
       this._pre = key && files.get(key);
       if (this._pre) {
         files.delete(key);  // 플레이어 안 파일 시스템에 들어가므로 여기서는 놓는다
