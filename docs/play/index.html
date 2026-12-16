@@ -743,7 +743,7 @@ body:not(.touch) #play.spp-on .keys { visibility: hidden; }
 }
 @media (max-width: 600px) { .head-quick small { display: none; } }
 @media (orientation: portrait) {
-  .touch .stage { grid-template: "screen screen" auto "quick quick" auto "left right" minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); }
+  .touch .stage { grid-template: "screen screen" auto "quick quick" auto "left right" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }  /* 이름 붙인 칸 문법에선 repeat() 를 못 쓴다 — 쓰면 규칙 전체가 버려져 화면·버튼이 겹친다 (운영 지시 #692) */
   .touch .quick { grid-area: quick; display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 12px;
     border-bottom: 1px solid rgba(239, 230, 210, 0.08); }
   .touch .quick .icon-btn { border-radius: 12px; border-color: rgba(239, 230, 210, 0.18); }
