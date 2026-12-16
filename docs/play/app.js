@@ -823,10 +823,18 @@ async function openInvite(publicId, nickname) {
           toast(`테스트 세이브에 넣음 · 슬롯 ${slot}`);
           return;
         }
-        const r = await sync.createInvite(publicId, chosen, slot);
+        const targetSlot = slot;
+        const r = await sync.createInvite(publicId, chosen, targetSlot);
         if (r?.result === "ok") {
           dlg.close();
-          toast(`슬롯 ${slot} · ${name} 초대됨`);
+          const save = saves.find((s) => s.slot === targetSlot);
+          if (save && inviteCells(save.bytes).some((c) => c.id >= r.id)) {
+            toast(`슬롯 ${targetSlot} · 이번 초대로는 동료가 바뀌지 않습니다.`);
+          } else if (save && !canWriteInvites(save.bytes)) {
+            toast(`슬롯 ${targetSlot} · 한 번 저장한 뒤 다시 이어하기를 해 주세요.`);
+          } else {
+            toast(`슬롯 ${targetSlot} · ${name} 초대됨 · 이어하기 후 파티에서 맺어 주세요.`);
+          }
           return;
         }
         msg.className = "sheet-msg err";
@@ -1685,16 +1693,30 @@ const sound = createSound({ onOpen: releasePad, onClose: () => canvas.focus() })
 for (const b of document.querySelectorAll('[data-act="sound"]')) b.onclick = () => { if (!modal()) sound.open(); };
 
 const statusEnabled = $("#option-status-enabled");
+const statusParty = $("#option-status-party");
+const statusFoe = $("#option-status-foe");
+const showStatusOptions = () => {
+  statusEnabled.checked = Status.visible;
+  statusParty.checked = Status.party;
+  statusFoe.checked = Status.foe;
+};
 for (const b of document.querySelectorAll('[data-act="options"]')) {
   b.onclick = () => {
     if (modal()) return;
     releasePad();
-    statusEnabled.checked = Status.visible;
+    showStatusOptions();
     optionsDlg.querySelector(`input[name="status-mode"][value="${Status.mode}"]`).checked = true;
     optionsDlg.showModal();
   };
 }
-statusEnabled.onchange = () => Status.setVisible(statusEnabled.checked);
+statusEnabled.onchange = () => {
+  Status.setVisible(statusEnabled.checked);
+  showStatusOptions();
+};
+statusParty.onchange = statusFoe.onchange = () => {
+  Status.setTargets(statusParty.checked, statusFoe.checked);
+  showStatusOptions();
+};
 for (const input of optionsDlg.querySelectorAll('input[name="status-mode"]')) {
   input.onchange = () => { if (input.checked) Status.setMode(input.value); };
 }

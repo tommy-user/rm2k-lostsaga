@@ -9,6 +9,7 @@ import { drawFace, clearArt } from "./look.js";
 const TICK = 300;
 const STORE = "lostsaga-status-field";
 const MODE_STORE = "lostsaga-status-mode";
+const TARGET_STORE = "lostsaga-status-targets";
 const STATS = [["atk", "batk", "공격", 2], ["def", "bdef", "방어", 3], ["spi", "bspi", "정신", 4], ["agi", "bagi", "민첩", 5]];
 // 새 게임의 시작 파티(시스템 party [22] 오프닝맨). 안내·오프닝·직업 고르기 동안만 있고 직업 맵(177 등)에서 빠진다.
 // 파티가 이 사람뿐이면 아직 게임 전이라 상태창을 비운다
@@ -19,6 +20,11 @@ let host = null, root = null, partyBox = null, foeBox = null;
 let player = null, data = null, timer = 0, lastSig = "", hiddenPage = false;
 let inBattle = false, visible = readSetting(STORE) === "1", alive = false;
 let mode = readSetting(MODE_STORE) === "detail" ? "detail" : "compact";
+const storedTargets = readSetting(TARGET_STORE);
+const targets = {
+  party: storedTargets !== "foe" && storedTargets !== "none",
+  foe: storedTargets !== "party" && storedTargets !== "none",
+};
 let reqIds = "", reqKey = "";
 const faces = new Map();  // 얼굴 칸 <img> 재사용 (키 → img)
 
@@ -100,12 +106,17 @@ function apply() {
   root.hidden = !show;
   root.dataset.mode = mode;
   root.dataset.scene = inBattle ? "battle" : "field";
-  foeBox.hidden = !inBattle;
+  partyBox.hidden = !targets.party;
+  foeBox.hidden = !inBattle || !targets.foe;
   for (const b of document.querySelectorAll('[data-act="status"]')) b.setAttribute("aria-pressed", String(show));
   if (show) place();
 }
 
 function setVisible(on) {
+  if (on && !targets.party && !targets.foe) {
+    targets.party = targets.foe = true;
+    saveSetting(TARGET_STORE, "both");
+  }
   visible = on;
   saveSetting(STORE, on ? "1" : "0");
   apply();
@@ -114,6 +125,13 @@ function setVisible(on) {
 }
 
 function toggle() { setVisible(!visible); }
+
+function setTargets(party, foe) {
+  targets.party = party;
+  targets.foe = foe;
+  saveSetting(TARGET_STORE, party ? (foe ? "both" : "party") : (foe ? "foe" : "none"));
+  setVisible(visible && (party || foe));
+}
 
 function setMode(next) {
   if ((next !== "compact" && next !== "detail") || next === mode) return;
@@ -394,7 +412,9 @@ function render(s, main, on, V) {
 }
 
 export const Status = {
-  mount, setPlayer, toggle, setVisible, setMode,
+  mount, setPlayer, toggle, setVisible, setMode, setTargets,
   get visible() { return visible; },
   get mode() { return mode; },
+  get party() { return targets.party; },
+  get foe() { return targets.foe; },
 };
