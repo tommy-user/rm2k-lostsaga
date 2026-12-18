@@ -217,7 +217,7 @@ function tick() {
   const main = detailed ? mainActor(s.party) : null;
   const V = detailed && data ? readVars(request(main)) : new Map();
   const on = detailed ? (data?.effects ?? []).filter((e) => active(e, main, s.party, V)) : [];
-  const sig = JSON.stringify([s, on.map((e) => [e.name, remain(e, V)])]);
+  const sig = JSON.stringify([s, on.map((e) => [e.name, e.desc, remain(e, V)])]);
   if (sig === lastSig) return;
   lastSig = sig;
   const partyOffset = partyBox.scrollTop;
@@ -297,6 +297,7 @@ function effectsLine(list, V) {
     seen.add(e.name);
     const s = el("span", "sov-effect", e.name);
     s.title = e.desc;
+    if (e.desc) s.append(el("span", "sov-effect-desc", ` ${e.desc}`));
     const t = remain(e, V);
     if (t) {
       const time = el("time", "", fmt(t));
