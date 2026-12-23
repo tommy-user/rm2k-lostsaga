@@ -10230,6 +10230,96 @@
               ]
             }
           ]
+        },
+        {
+          "id": 8796,
+          "name": "월식의 송곳니",
+          "grade": "master",
+          "type": 1,
+          "desc": "달을 삼킨 늑대의 송곳니를 벼렸다. 공100/민45/방10/치명20",
+          "stats": {
+            "atk": 100,
+            "def": 10,
+            "spi": 0,
+            "agi": 45
+          },
+          "price": 2,
+          "maxPlus": 4,
+          "jobs": [
+            "monster"
+          ],
+          "guardians": [],
+          "twoHanded": true,
+          "job": null,
+          "note": null,
+          "maxDesc": "공125/민55/방20/치명25",
+          "intro": "달을 삼킨 늑대의 송곳니를 벼렸다.",
+          "specs": [
+            {
+              "t": "치명20",
+              "tip": "치명타 확률 20%"
+            }
+          ],
+          "plusStats": [
+            [
+              106,
+              12,
+              0,
+              47
+            ],
+            [
+              112,
+              15,
+              0,
+              50
+            ],
+            [
+              118,
+              17,
+              0,
+              52
+            ],
+            [
+              125,
+              20,
+              0,
+              55
+            ]
+          ],
+          "specsPlus": [
+            [
+              {
+                "t": "치명21",
+                "tip": "치명타 확률 21%"
+              }
+            ],
+            [
+              {
+                "t": "치명22",
+                "tip": "치명타 확률 22%"
+              }
+            ],
+            [
+              {
+                "t": "치명23",
+                "tip": "치명타 확률 23%"
+              }
+            ],
+            [
+              {
+                "t": "치명25",
+                "tip": "치명타 확률 25%"
+              }
+            ]
+          ],
+          "sources": [
+            {
+              "kind": "퀘스트·이벤트",
+              "places": [
+                "빈왕좌"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -31741,6 +31831,96 @@
             ]
           ],
           "srcHidden": true
+        },
+        {
+          "id": 8796,
+          "name": "월식의 송곳니",
+          "grade": "master",
+          "type": 1,
+          "desc": "달을 삼킨 늑대의 송곳니를 벼렸다. 공100/민45/방10/치명20",
+          "stats": {
+            "atk": 100,
+            "def": 10,
+            "spi": 0,
+            "agi": 45
+          },
+          "price": 2,
+          "maxPlus": 4,
+          "jobs": [
+            "monster"
+          ],
+          "guardians": [],
+          "twoHanded": true,
+          "job": null,
+          "note": null,
+          "maxDesc": "공125/민55/방20/치명25",
+          "intro": "달을 삼킨 늑대의 송곳니를 벼렸다.",
+          "specs": [
+            {
+              "t": "치명20",
+              "tip": "치명타 확률 20%"
+            }
+          ],
+          "plusStats": [
+            [
+              106,
+              12,
+              0,
+              47
+            ],
+            [
+              112,
+              15,
+              0,
+              50
+            ],
+            [
+              118,
+              17,
+              0,
+              52
+            ],
+            [
+              125,
+              20,
+              0,
+              55
+            ]
+          ],
+          "specsPlus": [
+            [
+              {
+                "t": "치명21",
+                "tip": "치명타 확률 21%"
+              }
+            ],
+            [
+              {
+                "t": "치명22",
+                "tip": "치명타 확률 22%"
+              }
+            ],
+            [
+              {
+                "t": "치명23",
+                "tip": "치명타 확률 23%"
+              }
+            ],
+            [
+              {
+                "t": "치명25",
+                "tip": "치명타 확률 25%"
+              }
+            ]
+          ],
+          "sources": [
+            {
+              "kind": "퀘스트·이벤트",
+              "places": [
+                "빈왕좌"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -66044,6 +66224,426 @@
           "grade": "normal",
           "type": 0,
           "desc": "수배 보스를 잡은 증표. 관리원에게 물건과 바꾼다.",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8791,
+          "name": "침묵의 증표",
+          "grade": "normal",
+          "type": 0,
+          "desc": "고르하에게 가져가 침묵의 장을 봉인한다.",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8792,
+          "name": "봉인의 증표",
+          "grade": "normal",
+          "type": 0,
+          "desc": "고르하에게 가져가 봉인의 장을 봉인한다.",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8793,
+          "name": "광기의 증표",
+          "grade": "normal",
+          "type": 0,
+          "desc": "고르하에게 가져가 광기의 장을 봉인한다.",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8794,
+          "name": "공포의 증표",
+          "grade": "normal",
+          "type": 0,
+          "desc": "고르하에게 가져가 공포의 장을 봉인한다.",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8795,
+          "name": "쇠약의 증표",
+          "grade": "normal",
+          "type": 0,
+          "desc": "고르하에게 가져가 쇠약의 장을 봉인한다.",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8801,
+          "name": "연막 주머니(하급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 맹목 60% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8802,
+          "name": "연막 주머니(중급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 맹목 75% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8803,
+          "name": "연막 주머니(상급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 맹목 90% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8804,
+          "name": "연막 주머니(특급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 맹목 100% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8805,
+          "name": "화염병(하급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 공격력 30% 피해 + 화상 50% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8806,
+          "name": "화염병(중급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 공격력 40% 피해 + 화상 65% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8807,
+          "name": "화염병(상급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 공격력 50% 피해 + 화상 80% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8808,
+          "name": "화염병(특급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 공격력 60% 피해 + 화상 100% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8809,
+          "name": "발목 덫(하급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 둔화 50% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8810,
+          "name": "발목 덫(중급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 둔화 65% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8811,
+          "name": "발목 덫(상급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 둔화 80% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8812,
+          "name": "발목 덫(특급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 전체 둔화 100% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8813,
+          "name": "마취 표창(하급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 하나 수면 40% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8814,
+          "name": "마취 표창(중급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 하나 수면 55% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8815,
+          "name": "마취 표창(상급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 하나 수면 70% · 도적 전투용",
+          "stats": {
+            "atk": 0,
+            "def": 0,
+            "spi": 0,
+            "agi": 0
+          },
+          "price": 0,
+          "maxPlus": null,
+          "jobs": null,
+          "guardians": null,
+          "twoHanded": null,
+          "job": null,
+          "note": null
+        },
+        {
+          "id": 8816,
+          "name": "마취 표창(특급)",
+          "grade": "normal",
+          "type": 0,
+          "desc": "적 하나 수면 85% · 도적 전투용",
           "stats": {
             "atk": 0,
             "def": 0,
