@@ -7230,31 +7230,19 @@
           "agi": 75,
           "boss": false,
           "hue": 30,
+          "st": [],
           "drops": [
-            {
-              "id": 751,
-              "name": "포이즌 마법서",
-              "prob": 50,
-              "god": false
-            },
             {
               "id": 1277,
               "name": "전갈꼬리",
               "prob": 33,
-              "god": false
-            },
-            {
-              "id": 215,
-              "name": "대지의 원소",
-              "prob": 17,
               "god": false
             }
           ],
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 601,
@@ -7293,31 +7281,19 @@
           "agi": 180,
           "boss": false,
           "hue": 30,
+          "st": [],
           "drops": [
-            {
-              "id": 751,
-              "name": "포이즌 마법서",
-              "prob": 50,
-              "god": false
-            },
             {
               "id": 1278,
               "name": "뱀의 독니",
               "prob": 33,
-              "god": false
-            },
-            {
-              "id": 183,
-              "name": "광속의 반지",
-              "prob": 21,
               "god": false
             }
           ],
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 605,
@@ -7355,31 +7331,19 @@
           "agi": 80,
           "boss": false,
           "hue": 60,
+          "st": [],
           "drops": [
-            {
-              "id": 165,
-              "name": "강철",
-              "prob": 40,
-              "god": false
-            },
             {
               "id": 1279,
               "name": "골렘의 파편",
               "prob": 40,
-              "god": false
-            },
-            {
-              "id": 215,
-              "name": "대지의 원소",
-              "prob": 17,
               "god": false
             }
           ],
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 609,
@@ -7396,8 +7360,8 @@
           "st": [],
           "drops": [
             {
-              "id": 167,
-              "name": "미스릴",
+              "id": 1279,
+              "name": "골렘의 파편",
               "prob": 40,
               "god": false
             }
@@ -7417,13 +7381,8 @@
           "spi": 200,
           "agi": 100,
           "boss": false,
+          "st": [],
           "drops": [
-            {
-              "id": 2,
-              "name": "헤비힐링포션",
-              "prob": 44,
-              "god": false
-            },
             {
               "id": 1280,
               "name": "미노타우로스의 해머",
@@ -7434,8 +7393,7 @@
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 618,
@@ -7473,31 +7431,19 @@
           "spi": 180,
           "agi": 360,
           "boss": false,
+          "st": [],
           "drops": [
-            {
-              "id": 678,
-              "name": "금색보따리",
-              "prob": 33,
-              "god": false
-            },
             {
               "id": 1281,
               "name": "코카트리스의 볏",
               "prob": 33,
-              "god": false
-            },
-            {
-              "id": 293,
-              "name": "상급 다이아몬드",
-              "prob": 11,
               "god": false
             }
           ],
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 622,
@@ -7514,9 +7460,9 @@
           "st": [],
           "drops": [
             {
-              "id": 741,
-              "name": "미니엄쉴드 마법서",
-              "prob": 30,
+              "id": 1281,
+              "name": "코카트리스의 볏",
+              "prob": 33,
               "god": false
             }
           ],
@@ -7535,31 +7481,19 @@
           "spi": 210,
           "agi": 420,
           "boss": false,
+          "st": [],
           "drops": [
-            {
-              "id": 3,
-              "name": "풀힐링포션",
-              "prob": 44,
-              "god": false
-            },
             {
               "id": 1282,
               "name": "가루다의 깃털",
               "prob": 33,
-              "god": false
-            },
-            {
-              "id": 7,
-              "name": "풀힐링포션 세트",
-              "prob": 22,
               "god": false
             }
           ],
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 626,
@@ -7597,6 +7531,7 @@
           "spi": 150,
           "agi": 110,
           "boss": false,
+          "st": [],
           "drops": [
             {
               "id": 2610,
@@ -7608,8 +7543,7 @@
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 1204,
@@ -7646,6 +7580,7 @@
           "spi": 260,
           "agi": 150,
           "boss": false,
+          "st": [],
           "drops": [
             {
               "id": 2610,
@@ -7657,8 +7592,7 @@
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 1208,
@@ -7695,6 +7629,7 @@
           "spi": 120,
           "agi": 380,
           "boss": false,
+          "st": [],
           "drops": [
             {
               "id": 2611,
@@ -7706,8 +7641,7 @@
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 1212,
@@ -7744,6 +7678,7 @@
           "spi": 80,
           "agi": 100,
           "boss": false,
+          "st": [],
           "drops": [
             {
               "id": 2612,
@@ -7755,8 +7690,7 @@
           "places": [
             "desert"
           ],
-          "secret": false,
-          "st": []
+          "secret": false
         },
         {
           "enemyId": 1216,
@@ -13106,60 +13040,6 @@
       ]
     },
     {
-      "enemyId": 1217,
-      "name": "아누비스",
-      "img": "Monster/K1_아누비스.png",
-      "hp": 10000,
-      "atk": 340,
-      "def": 340,
-      "spi": 320,
-      "agi": 380,
-      "boss": true,
-      "title": "사막신전의 수호자",
-      "where": "사막신전 최심부",
-      "region": "new-continent-desert",
-      "desc": "신전을 지키는 자칼 머리의 몬스터. 쓰러뜨리면 인장과 유니크 장비 하나를 얻는다.",
-      "drops": [
-        {
-          "id": 2613,
-          "name": "아누비스의 인장",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [
-        "desert"
-      ],
-      "secret": false,
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          20,
-          [
-            "봉쇄"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
       "enemyId": 1918,
       "name": "떨어진 수호 석상",
       "img": "Monster/AH1_statue.png",
@@ -14032,6 +13912,60 @@
           ]
         ]
       ]
+    },
+    {
+      "enemyId": 1217,
+      "name": "아누비스",
+      "img": "Monster/K1_아누비스.png",
+      "hp": 10000,
+      "atk": 340,
+      "def": 340,
+      "spi": 320,
+      "agi": 380,
+      "boss": true,
+      "title": "사막신전의 수호자",
+      "where": "사막신전 최심부",
+      "region": "new-continent-desert",
+      "desc": "신전을 지키는 자칼 머리의 몬스터. 쓰러뜨리면 인장과 유니크 장비 하나를 얻는다.",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [
+        {
+          "id": 2613,
+          "name": "아누비스의 인장",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "desert"
+      ],
+      "secret": false
     }
   ],
   "places": {
