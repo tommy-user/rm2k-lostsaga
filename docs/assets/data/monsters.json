@@ -7232,21 +7232,9 @@
           "hue": 30,
           "drops": [
             {
-              "id": 751,
-              "name": "포이즌 마법서",
-              "prob": 50,
-              "god": false
-            },
-            {
               "id": 1277,
               "name": "전갈꼬리",
               "prob": 33,
-              "god": false
-            },
-            {
-              "id": 215,
-              "name": "대지의 원소",
-              "prob": 17,
               "god": false
             }
           ],
@@ -7295,21 +7283,9 @@
           "hue": 30,
           "drops": [
             {
-              "id": 751,
-              "name": "포이즌 마법서",
-              "prob": 50,
-              "god": false
-            },
-            {
               "id": 1278,
               "name": "뱀의 독니",
               "prob": 33,
-              "god": false
-            },
-            {
-              "id": 183,
-              "name": "광속의 반지",
-              "prob": 21,
               "god": false
             }
           ],
@@ -7357,21 +7333,9 @@
           "hue": 60,
           "drops": [
             {
-              "id": 165,
-              "name": "강철",
-              "prob": 40,
-              "god": false
-            },
-            {
               "id": 1279,
               "name": "골렘의 파편",
               "prob": 40,
-              "god": false
-            },
-            {
-              "id": 215,
-              "name": "대지의 원소",
-              "prob": 17,
               "god": false
             }
           ],
@@ -7396,8 +7360,8 @@
           "st": [],
           "drops": [
             {
-              "id": 167,
-              "name": "미스릴",
+              "id": 1279,
+              "name": "골렘의 파편",
               "prob": 40,
               "god": false
             }
@@ -7418,12 +7382,6 @@
           "agi": 100,
           "boss": false,
           "drops": [
-            {
-              "id": 2,
-              "name": "헤비힐링포션",
-              "prob": 44,
-              "god": false
-            },
             {
               "id": 1280,
               "name": "미노타우로스의 해머",
@@ -7475,21 +7433,9 @@
           "boss": false,
           "drops": [
             {
-              "id": 678,
-              "name": "금색보따리",
-              "prob": 33,
-              "god": false
-            },
-            {
               "id": 1281,
               "name": "코카트리스의 볏",
               "prob": 33,
-              "god": false
-            },
-            {
-              "id": 293,
-              "name": "상급 다이아몬드",
-              "prob": 11,
               "god": false
             }
           ],
@@ -7514,9 +7460,9 @@
           "st": [],
           "drops": [
             {
-              "id": 741,
-              "name": "미니엄쉴드 마법서",
-              "prob": 30,
+              "id": 1281,
+              "name": "코카트리스의 볏",
+              "prob": 33,
               "god": false
             }
           ],
@@ -7537,21 +7483,9 @@
           "boss": false,
           "drops": [
             {
-              "id": 3,
-              "name": "풀힐링포션",
-              "prob": 44,
-              "god": false
-            },
-            {
               "id": 1282,
               "name": "가루다의 깃털",
               "prob": 33,
-              "god": false
-            },
-            {
-              "id": 7,
-              "name": "풀힐링포션 세트",
-              "prob": 22,
               "god": false
             }
           ],
