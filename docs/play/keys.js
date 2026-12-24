@@ -1,7 +1,7 @@
 // 키 설정 (운영 지시 #100). 기본 키(방향키·Z·X 등)는 그대로 두고, 동작마다 키 하나를 더 정할 수 있다.
 // 정한 키는 엔진에 가지 않고, 런처가 그 동작의 기본 키로 바꿔 보낸다 (방향은 방향키, 결정은 Enter …).
 // 2배속·5배속은 엔진 키가 아니라 런처의 그 버튼을 누른 것과 같다 (켜기·끄기, 운영 지시 #252).
-// 값은 이 기기(localStorage)에 저장한다. 읽기·쓰기가 안 되면 기본값(2배속 F, 5배속 G, 상태창 P, 지도 M)으로 쓴다.
+// 값은 이 기기(localStorage)에 저장한다. 읽기·쓰기가 안 되면 기본값(2배속 F, 5배속 G, 상태창 P, 지도 M, 빠른저장 Q)으로 쓴다.
 // 예전(1→2→5배 한 키) 때 저장한 "speed" 키는 2배속 키가 된다.
 
 const STORE = "lostsaga-keys";
@@ -18,9 +18,10 @@ export const ACTIONS = [
   { id: "speed5", label: "5배속", send: null, base: "", speed: 5 },
   { id: "status", label: "상태창", send: null, base: "", status: true },
   { id: "map", label: "지도", send: null, base: "", map: true },
+  { id: "save", label: "빠른저장", send: null, base: "", save: true },
 ];
-// 상태창(P, 운영 지시 #689)·지도(M)처럼 나중에 더한 동작의 기본 키는, 이미 다른 동작에 정해 둔 키면 load() 가 비운다.
-const DEFAULT = { speed: "KeyF", speed5: "KeyG", status: "KeyP", map: "KeyM" };
+// 상태창(P, 운영 지시 #689)·지도(M)·빠른저장(Q, 운영 지시 #920)처럼 나중에 더한 동작의 기본 키는, 이미 다른 동작에 정해 둔 키면 load() 가 비운다.
+const DEFAULT = { speed: "KeyF", speed5: "KeyG", status: "KeyP", map: "KeyM", save: "KeyQ" };
 
 // 정할 수 없는 키: 기본 키(겹치면 원래 동작이 사라진다), 타이틀로(F12), 조합 키.
 const RESERVED = new Set([

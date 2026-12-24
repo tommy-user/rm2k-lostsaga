@@ -536,6 +536,11 @@ body.test-play .keys .test-keys { display: flex !important; }
 .screen { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
 #canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; outline: none; }
 #status { position: absolute; color: var(--muted); font-size: 15px; }
+/* 빠른저장 결과. 게임 화면 위쪽 가운데에 잠깐 (운영 지시 #920) */
+#qs-note { position: absolute; z-index: 6; top: 12px; left: 50%; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px;
+  background: rgba(13, 15, 20, 0.88); border: 1px solid var(--line-gold); font-size: 14px; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity 0.15s; }
+#qs-note.on { opacity: 1; }
 .keys { display: flex; flex-direction: column; gap: 16px; align-self: start; }
 .keys section { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 14px; background: rgba(13, 15, 20, 0.78);
   border: 1px solid var(--line); }
@@ -581,6 +586,11 @@ body:not(.touch) .keys { max-height: 100%; overflow-y: auto; scrollbar-width: th
 .pill { min-width: 88px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(239, 230, 210, 0.25);
   background: rgba(13, 15, 20, 0.7); font-size: 14px; touch-action: none; }
 .pill.on { background: rgba(217, 168, 78, 0.35); }
+/* 저장 버튼(세로)은 Shift 왼쪽에 자리를 차지하지 않게 띄운다. 배치 편집값은 원래 자리 기준이라, 줄에 끼우면 옮겨 둔 버튼이 밀린다 (운영 지시 #920) */
+.shift-row { position: relative; }
+.shift-row [data-act="save"] { position: absolute; right: calc(100% + 8px); top: 0; min-width: 60px; padding: 0 12px; }
+.shift-row [data-act="save"] small { display: none; }
+@media (orientation: landscape) { .shift-row [data-act="save"] { display: none; } }
 
 /* 세로: 화면 아래에 버튼 */
 @media (orientation: portrait) {
@@ -774,6 +784,8 @@ body:not(.touch) #play.spp-on .keys { visibility: hidden; }
   .touch .pad-top .qbtn { height: 44px; gap: 4px; padding: 0 10px; font-size: 13px; }
   .touch .pad-top .qbtn svg { width: 16px; height: 16px; }
   .touch .pad-left .pad-top .qbtn { flex: 1 1 auto; justify-content: center; }
+  /* 상태·저장은 한 줄에 */
+  .touch .pad-left .pad-top :is([data-act="status"], [data-act="save"]) small, .touch .pad-left .pad-top [data-act="save"] svg { display: none; }
   .touch .pad-top .icon-btn { width: 40px; }
   /* 백업 상태는 버튼 줄 아래에 띄워, 결정·취소 자리가 밀리지 않게 한다 */
   .touch .pad-right .pad-top { position: relative; }
@@ -1150,6 +1162,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
     <div class="sync" data-state="busy" role="status"><span>연결 중</span></div>
     <div class="head-quick">
       <button type="button" class="qbtn" data-act="options">옵션</button>
+      <button type="button" class="qbtn" data-act="save"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4"></path><path d="M8 20v-6h8v6"></path></svg>저장<small>Q</small></button>
       <button type="button" class="qbtn" data-act="speed" data-speed="2" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6z"></path><path d="M13 6l7 6-7 6z"></path></svg>2배속<small>F</small></button>
       <button type="button" class="qbtn" data-act="speed" data-speed="5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
       <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
@@ -1174,6 +1187,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
         <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
         <button type="button" class="qbtn" data-act="map" aria-pressed="false" data-pad="map"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도<small>M</small></button>
         <button type="button" class="qbtn" data-act="status" aria-pressed="false" data-pad="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
+        <button type="button" class="qbtn" data-act="save" data-pad="save"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4"></path><path d="M8 20v-6h8v6"></path></svg>저장<small>Q</small></button>
       </div>
       <div class="dpad" id="dpad" data-pad="dpad" role="group" aria-label="방향">
         <i class="up" data-key="ArrowUp"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7l6 9H6z"></path></svg></i>
@@ -1186,6 +1200,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
     <div class="screen">
       <canvas id="canvas" tabindex="-1" aria-label="게임 화면"></canvas>
       <div id="status"></div>
+      <div id="qs-note" role="status"></div>
     </div>
     <div class="quick">
       <button type="button" class="qbtn" data-act="options">옵션</button>
@@ -1212,7 +1227,10 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
         <button type="button" class="ok" data-key="Enter" data-pad="ok">결정</button>
         <button type="button" class="cancel" data-key="Escape" data-pad="cancel">취소</button>
       </div>
-      <button type="button" class="pill" data-key="ShiftLeft" data-pad="shift">Shift</button>
+      <div class="shift-row">
+        <button type="button" class="pill" data-act="save" data-pad="save">저장</button>
+        <button type="button" class="pill" data-key="ShiftLeft" data-pad="shift">Shift</button>
+      </div>
       <div class="test-keys"><button type="button" class="pill" data-key="F9">F9 디버그</button><button type="button" class="pill" data-key="ControlLeft" data-toggle>벽 통과</button></div>
     </div>
     <aside class="keys">
@@ -1220,6 +1238,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
         <h2>빠른 버튼</h2>
         <div class="quick-keys">
           <button type="button" class="qbtn" data-act="options">옵션</button>
+          <button type="button" class="qbtn" data-act="save"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"></path><path d="M8 4v5h7V4"></path><path d="M8 20v-6h8v6"></path></svg>저장<small>Q</small></button>
           <button type="button" class="qbtn" data-act="speed" data-speed="2" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6z"></path><path d="M13 6l7 6-7 6z"></path></svg>2배속<small>F</small></button>
           <button type="button" class="qbtn" data-act="speed" data-speed="5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
           <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
@@ -1240,6 +1259,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
           <dt>5배속 (켜기·끄기)</dt><dd id="ctl-speed5">G</dd>
           <dt>상태창 (켜기·끄기)</dt><dd id="ctl-status">P</dd>
           <dt>지도 (켜기·끄기)</dt><dd id="ctl-map">M</dd>
+          <dt>빠른저장</dt><dd id="ctl-save">Q</dd>
         </dl>
         <button type="button" class="btn keys-open" data-act="keys">키 바꾸기</button>
       </section>
@@ -1284,6 +1304,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
           <label><input type="checkbox" data-show="speed5">5배속</label>
           <label><input type="checkbox" data-show="title">타이틀로</label>
           <label><input type="checkbox" data-show="map">지도</label>
+          <label><input type="checkbox" data-show="save">저장</label>
           <label><input type="checkbox" data-show="shift">Shift</label>
         </div>
       </div>
