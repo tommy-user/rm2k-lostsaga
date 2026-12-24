@@ -578,3 +578,15 @@ button.fx:hover, button.fx:focus-visible { filter: brightness(1.25); outline: 1p
   .item-modes { margin-right: 0; flex-wrap: wrap; overflow: visible; }
 }
 .sim-bonus { margin: 0 0 6px; font-size: .85rem; }
+
+/* ── 직업별 성장 (mastery.html, scripts/site/build_mastery.py) ── */
+.mst .sys { scroll-margin-top: 80px; }
+.mst__box { margin-top: 20px; min-width: 0; }
+.grid > .mst__box { margin-top: 0; }
+.mst__who { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; }
+.mst__who a { display: inline-flex; align-items: center; gap: 8px; font-family: var(--pixel); font-size: .9rem; }
+.mst__list { margin: 0; padding-left: 1.1em; font-size: var(--step--1); line-height: 1.8; }
+.mst__box p { font-size: var(--step--1); }
+.mst__note { margin: 12px 0 0; }
+.mst .table td { min-width: 4.5em; }
+.mst .table td:last-child { min-width: 13em; }

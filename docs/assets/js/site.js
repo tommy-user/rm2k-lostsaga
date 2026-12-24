@@ -6,6 +6,7 @@
     ["synopsis.html", "시놉시스"],
     ["system.html", "시스템"],
     ["characters.html", "캐릭터"],
+    ["mastery.html", "직업별 성장"],
     ["guardians.html", "가디언"],
     ["items.html", "아이템"],
     ["monsters.html", "몬스터 및 던전"],
