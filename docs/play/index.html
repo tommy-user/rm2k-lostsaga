@@ -948,7 +948,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
               <div><dt>모험</dt><dd id="pf-rank-adventure"></dd></div>
               <div><dt>무한대전</dt><dd id="pf-rank-wave"></dd></div>
               <div class="wide" id="pf-invite-row"><dt>다른 사람 파티에서 싸운 횟수</dt><dd id="pf-invite">…</dd></div>
-              <div><dt>레이드</dt><dd class="raid"><span id="pf-rank-urd"></span><span id="pf-rank-dudael"></span><span id="pf-rank-madness"></span><span id="pf-rank-kraken"></span></dd></div>
+              <div><dt>레이드</dt><dd class="raid"><span id="pf-rank-talos"></span><span id="pf-rank-urd"></span><span id="pf-rank-dudael"></span><span id="pf-rank-madness"></span><span id="pf-rank-kraken"></span></dd></div>
             </dl>
             <span id="pf-note"></span>
             <div class="pf-actions">
@@ -997,6 +997,11 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
     </div>
     <div id="rank-detail" hidden>
       <div class="rank-top"><button class="rank-back" id="rank-back" type="button">‹ 랭킹</button><h2 id="rank-title"></h2></div>
+      <div class="chips rank-diff" data-raid="talos" role="group" aria-label="탈로스의 배양실 난이도" hidden>
+        <button type="button" data-diff="talos_normal">노멀</button>
+        <button type="button" data-diff="talos_hard">하드</button>
+        <button type="button" data-diff="talos_veryhard">베리하드</button>
+      </div>
       <div class="chips rank-diff" data-raid="urd" role="group" aria-label="우르드의 샘 난이도" hidden>
         <button type="button" data-diff="urd_normal">노멀</button>
         <button type="button" data-diff="urd_hard">하드</button>

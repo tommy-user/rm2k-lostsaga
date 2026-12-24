@@ -86,6 +86,8 @@ const VAR_MADNESS_HARD_BEST = [10502, 10504];   // 꿈의 심연 하드·베리�
 const VAR_MADNESS_HARD_KILLS = [10503, 10505];  // 꿈의 심연 하드·베리하드 처치 횟수
 const VAR_DUDAEL_HARD_BEST = [15553, 15555];   // 두다엘 하드·베리하드 최고 기록(초, 0 = 아직 못 깸). 노멀은 3087·3088 그대로
 const VAR_DUDAEL_HARD_KILLS = [15554, 15556];  // 두다엘 하드·베리하드 처치 횟수
+const VAR_TALOS_BEST = [15877, 15878, 15879];   // 탈로스의 배양실(다섯 번째 레이드) 노멀·하드·베리하드 최고 기록(초, 0 = 아직 못 깸)
+const VAR_TALOS_KILLS = [15880, 15881, 15882];  // 탈로스의 배양실 난이도별 처치 횟수
 
 export function parseLsd(b) {
   let [n, i] = ber(b, 0);
@@ -169,6 +171,8 @@ export function parseLsd(b) {
     madness_hard_kills: VAR_MADNESS_HARD_KILLS.map((n) => Math.max(0, v(n))),
     dudael_hard_best: VAR_DUDAEL_HARD_BEST.map((n) => Math.max(0, v(n))),
     dudael_hard_kills: VAR_DUDAEL_HARD_KILLS.map((n) => Math.max(0, v(n))),
+    talos_best: VAR_TALOS_BEST.map((n) => Math.max(0, v(n))),
+    talos_kills: VAR_TALOS_KILLS.map((n) => Math.max(0, v(n))),
   };
 }
 

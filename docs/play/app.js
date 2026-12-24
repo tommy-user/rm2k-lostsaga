@@ -18,10 +18,11 @@ const URDS = ["urd_normal", "urd_hard", "urd_veryhard"];
 const KRAKENS = ["kraken", "kraken_hard", "kraken_veryhard"];
 const MADNESSES = ["madness", "madness_hard", "madness_veryhard"];   // 꿈의 심연 (운영 지시 #580). 노멀 칭호는 madness 에만
 const DUDAELS = ["dudael", "dudael_hard", "dudael_veryhard"];   // 두다엘 노멀은 원래 종류 이름 "dudael" 그대로
-const DIFF_KINDS = { urd: URDS, madness: MADNESSES, kraken: KRAKENS, dudael: DUDAELS };
+const TALOSES = ["talos_normal", "talos_hard", "talos_veryhard"];   // 탈로스의 배양실 (운영 지시 #921)
+const DIFF_KINDS = { talos: TALOSES, urd: URDS, madness: MADNESSES, kraken: KRAKENS, dudael: DUDAELS };
 const DIFF_NAME = Object.fromEntries(Object.values(DIFF_KINDS).flatMap((ks) => ks.map((k, i) => [k, ["노멀", "하드", "베리하드"][i]])));
 const raidOf = (kind) => Object.keys(DIFF_KINDS).find((r) => DIFF_KINDS[r].includes(kind)) ?? kind;
-const RAIDS = [...URDS, ...DUDAELS, ...MADNESSES, ...KRAKENS];
+const RAIDS = [...TALOSES, ...URDS, ...DUDAELS, ...MADNESSES, ...KRAKENS];
 const RAID_SHORT = {};
 
 const $ = (s) => document.querySelector(s);
@@ -516,7 +517,7 @@ async function renderProfile() {
   $("#pf-invite-row").hidden = !inviteOn();
   if (inviteOn()) sync.inviteFights().then((n) => { $("#pf-invite").textContent = `${n}번`; }).catch(() => { $("#pf-invite").textContent = "—"; });
   // 난이도가 있는 레이드는 기록이 있는 가장 높은 난이도 한 줄
-  for (const [raid, short] of [["urd", "샘"], ["dudael", "두다엘"], ["madness", "심연"], ["kraken", "크라켄"]]) {
+  for (const [raid, short] of [["talos", "탈로스"], ["urd", "샘"], ["dudael", "두다엘"], ["madness", "심연"], ["kraken", "크라켄"]]) {
     const dd = $(`#pf-rank-${raid}`), kinds = [...DIFF_KINDS[raid]].reverse();
     dd.textContent = `${short} …`;
     Promise.all(kinds.map((k) => sync.ranking(k, null, 1).then((rows) => rows.find((r) => r.me)).catch(() => null)))
@@ -936,6 +937,7 @@ const RANKS = {
   wave: "무한대전에서 막아 낸 웨이브가 많은 순입니다. 같으면 걸린 시간이 짧은 순입니다.",
   ...Object.fromEntries(KRAKENS.map((k) => [k, `크라켄 ${DIFF_NAME[k]} 난이도를 가장 빨리 잡은 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   ...Object.fromEntries(DUDAELS.map((k) => [k, `두다엘 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
+  ...Object.fromEntries(TALOSES.map((k) => [k, `탈로스의 배양실 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   ...Object.fromEntries(URDS.map((k) => [k, `우르드의 샘 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   ...Object.fromEntries(MADNESSES.slice(1).map((k) => [k, `꿈의 심연 ${DIFF_NAME[k]} 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다.`])),
   madness: "꿈의 심연 노멀 난이도를 가장 빨리 깬 순입니다. 같으면 먼저 기록을 세운 순입니다. 칭호: 꿈에서 깬 자(첫 처치) · 꿈으로 돌아가는 자(10번) · 각인을 새긴 자(각인 16개) · 심연에 잠긴 자(모두 3단계) · 맨정신으로 깬 자(유혹 없이 처치)",
@@ -1019,10 +1021,10 @@ function rankRow(tpl, r, l) {
   return li;
 }
 
-const RAID_NAME = { urd: "우르드의 샘", madness: "꿈의 심연", kraken: "크라켄", dudael: "두다엘" };
+const RAID_NAME = { talos: "탈로스의 배양실", urd: "우르드의 샘", madness: "꿈의 심연", kraken: "크라켄", dudael: "두다엘" };
 const PLAIN_RANKS = [["growth", "성장", "승급 · 돌파 · 레벨"], ["adventure", "모험", "메인 시나리오 진행"], ["wave", "무한대전", "막아 낸 웨이브"]];
 // 레이드 판 순서와 색
-const RAID_BOARD = [["urd", "108,196,160", URDS], ["madness", "160,112,220", MADNESSES], ["kraken", "86,150,220", KRAKENS], ["dudael", "232,206,140", DUDAELS]];
+const RAID_BOARD = [["talos", "214,132,84", TALOSES], ["urd", "108,196,160", URDS], ["madness", "160,112,220", MADNESSES], ["kraken", "86,150,220", KRAKENS], ["dudael", "232,206,140", DUDAELS]];
 const BOARD_KINDS = [...PLAIN_RANKS.map((p) => p[0]), ...RAID_BOARD.flatMap((r) => r[2])];
 const rankTitle = (kind) => PLAIN_RANKS.find((p) => p[0] === kind)?.[1] ?? RAID_NAME[raidOf(kind)];
 
@@ -1158,6 +1160,7 @@ async function showRanking() {
       : KRAKENS.includes(rankKind) ? `아직 기록이 없습니다. 외항선을 타고 크라켄 해역(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.`
       : MADNESSES.includes(rankKind) ? `아직 기록이 없습니다. 마스터 승급 뒤 광기의 던전(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.`
       : DUDAELS.includes(rankKind) ? `아직 기록이 없습니다. 테바가 쉼터에 내려앉는 날, 에녹에서 기록을 세울 수 있습니다(${DIFF_NAME[rankKind]}).`
+      : TALOSES.includes(rankKind) ? `아직 기록이 없습니다. 이계의 틈에서 이어지는 탈로스의 배양실(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.`
       : URDS.includes(rankKind) ? `아직 기록이 없습니다. 되크 마을의 뿌리 문 너머 우르드의 샘(${DIFF_NAME[rankKind]})에서 기록을 세울 수 있습니다.` : "아직 기록이 없습니다.";
     return;
   }
