@@ -546,6 +546,10 @@ body.test-play .keys .test-keys { display: flex !important; }
 .keys p { margin: 0; font-size: 12px; color: var(--faint); }
 .keys p a { color: var(--muted); }
 .pad { display: none; }
+/* 창이 낮아도 게임 화면이 아래로 잘리지 않게: 줄 높이를 창에 맞추고, 오른쪽 안내 칸이 넘치면 그 안에서 스크롤한다 (운영 지시 #912) */
+body:not(.touch) .stage { grid-template-rows: minmax(0, 1fr); }
+body:not(.touch) .keys { max-height: 100%; overflow-y: auto; scrollbar-width: thin; }
+.keys section { flex: none; }
 
 @media (max-width: 1100px) {
   .stage { grid-template-columns: minmax(0, 1fr); padding: 16px; }
@@ -625,34 +629,25 @@ body:not(.touch) #play.spp-on .keys { visibility: hidden; }
     border-radius: 16px 16px 0 0; box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.55); padding-top: 0; padding-bottom: env(safe-area-inset-bottom); }
 }
 
-/* 지도 오버레이: 게임 화면 구석에 뜨는 작은 창. DOM 으로 만들어 키보드는 가로채지 않는다 (minimap.js) */
-.minimap { position: absolute; z-index: 5; top: 8px; left: 8px; max-width: 60%; display: flex; flex-direction: column; gap: 4px;
+/* 지도 오버레이: 게임 화면 위나 옆에 띄우는 작은 창. 끌어서 옮기고 모서리로 크기를 바꾼다 (minimap.js) */
+.minimap { position: absolute; z-index: 5; width: max-content; display: flex; flex-direction: column; gap: 4px;
   padding: 8px 10px 10px; border-radius: 10px; background: rgba(10, 12, 17, 0.82); border: 1px solid rgba(239, 230, 210, 0.2);
-  color: #efe6d2; font-size: 12px; }
+  color: #efe6d2; font-size: 12px; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+.minimap.dragging { cursor: grabbing; }
 .minimap[hidden] { display: none; }
 #play.sov-battle .minimap { display: none; }  /* 전투 중엔 지도 대신 상태창 자리 */
 .minimap-name { padding-right: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.minimap-map { position: relative; display: block; line-height: 0; }
-.minimap-cvs { image-rendering: pixelated; max-width: 100%; height: auto; }
+.minimap-map { position: relative; display: block; flex: none; align-self: flex-start; line-height: 0; }
+.minimap-cvs { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.minimap-map.shrunk .minimap-cvs { image-rendering: auto; }
 .minimap-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #e8643a;
   box-shadow: 0 0 0 1.5px rgba(10, 12, 17, 0.9); transform: translate(-50%, -50%); }
 .minimap-close { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px;
   background: transparent; color: inherit; font-size: 12px; line-height: 1; cursor: pointer; }
 .minimap-close:hover { background: rgba(239, 230, 210, 0.15); }
-
-/* 지도 오버레이: 게임 화면 구석에 뜨는 작은 창. DOM 으로 만들어 키보드는 가로채지 않는다 (minimap.js) */
-.minimap { position: absolute; z-index: 5; top: 8px; left: 8px; max-width: 60%; display: flex; flex-direction: column; gap: 4px;
-  padding: 8px 10px 10px; border-radius: 10px; background: rgba(10, 12, 17, 0.82); border: 1px solid rgba(239, 230, 210, 0.2);
-  color: #efe6d2; font-size: 12px; }
-.minimap[hidden] { display: none; }
-.minimap-name { padding-right: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.minimap-map { position: relative; display: block; line-height: 0; }
-.minimap-cvs { image-rendering: pixelated; max-width: 100%; height: auto; }
-.minimap-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #e8643a;
-  box-shadow: 0 0 0 1.5px rgba(10, 12, 17, 0.9); transform: translate(-50%, -50%); }
-.minimap-close { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px;
-  background: transparent; color: inherit; font-size: 12px; line-height: 1; cursor: pointer; }
-.minimap-close:hover { background: rgba(239, 230, 210, 0.15); }
+.minimap-size { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; cursor: nwse-resize; touch-action: none; }
+.minimap-size::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 9px; height: 9px;
+  border: solid var(--gold-hi); border-width: 0 2px 2px 0; border-radius: 0 0 6px 0; }
 
 @media (orientation: portrait) and (max-width: 420px) { .touch .quick .qbtn svg { display: none; } }
 
@@ -1153,7 +1148,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
       <button type="button" class="qbtn" data-act="speed" data-speed="2" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6z"></path><path d="M13 6l7 6-7 6z"></path></svg>2배속<small>F</small></button>
       <button type="button" class="qbtn" data-act="speed" data-speed="5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
       <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
-      <button type="button" class="qbtn" data-act="map" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도</button>
+      <button type="button" class="qbtn" data-act="map" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도<small>M</small></button>
       <button type="button" class="qbtn" data-act="status" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
       <button type="button" class="qbtn" data-act="title"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>타이틀로<small>F12</small></button>
       <button type="button" class="icon-btn" data-act="sound" aria-label="소리 크기"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8.5 8.5 0 0 1 0 12"></path></svg></button>
@@ -1172,7 +1167,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
         <button type="button" class="qbtn" data-act="speed" data-speed="2" data-pad="speed" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6z"></path><path d="M13 6l7 6-7 6z"></path></svg>2배속<small>F</small></button>
         <button type="button" class="qbtn" data-act="speed" data-speed="5" data-pad="speed5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
         <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
-        <button type="button" class="qbtn" data-act="map" aria-pressed="false" data-pad="map"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도</button>
+        <button type="button" class="qbtn" data-act="map" aria-pressed="false" data-pad="map"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도<small>M</small></button>
         <button type="button" class="qbtn" data-act="status" aria-pressed="false" data-pad="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
       </div>
       <div class="dpad" id="dpad" data-pad="dpad" role="group" aria-label="방향">
@@ -1192,7 +1187,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
       <button type="button" class="qbtn" data-act="speed" data-speed="2" data-pad="speed" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6z"></path><path d="M13 6l7 6-7 6z"></path></svg>2배속<small>F</small></button>
       <button type="button" class="qbtn" data-act="speed" data-speed="5" data-pad="speed5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
       <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
-      <button type="button" class="qbtn" data-act="map" aria-pressed="false" data-pad="map"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도</button>
+      <button type="button" class="qbtn" data-act="map" aria-pressed="false" data-pad="map"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도<small>M</small></button>
       <button type="button" class="qbtn" data-act="status" aria-pressed="false" data-pad="status"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
       <button type="button" class="qbtn" data-act="title" data-pad="title"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>타이틀로<small>F12</small></button>
       <span class="test-keys"><button type="button" class="qbtn" data-key="F9">F9</button><button type="button" class="qbtn" data-key="ControlLeft" data-toggle>벽 통과</button></span>
@@ -1223,7 +1218,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
           <button type="button" class="qbtn" data-act="speed" data-speed="2" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l7 6-7 6z"></path><path d="M13 6l7 6-7 6z"></path></svg>2배속<small>F</small></button>
           <button type="button" class="qbtn" data-act="speed" data-speed="5" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l6 6-6 6z"></path><path d="M9 6l6 6-6 6z"></path><path d="M16 6l6 6-6 6z"></path></svg>5배속<small>G</small></button>
           <button type="button" class="qbtn" data-act="spawns" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>몬스터 찾기</button>
-          <button type="button" class="qbtn" data-act="map" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도</button>
+          <button type="button" class="qbtn" data-act="map" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14"></path><path d="M15 6v14"></path></svg>지도<small>M</small></button>
           <button type="button" class="qbtn" data-act="status" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg>상태<small>P</small></button>
           <button type="button" class="qbtn" data-act="title"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>타이틀로<small>F12</small></button>
           <button type="button" class="qbtn" data-act="sound"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 6a8.5 8.5 0 0 1 0 12"></path></svg>소리</button>
@@ -1239,6 +1234,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
           <dt>2배속 (켜기·끄기)</dt><dd id="ctl-speed">F</dd>
           <dt>5배속 (켜기·끄기)</dt><dd id="ctl-speed5">G</dd>
           <dt>상태창 (켜기·끄기)</dt><dd id="ctl-status">P</dd>
+          <dt>지도 (켜기·끄기)</dt><dd id="ctl-map">M</dd>
         </dl>
         <button type="button" class="btn keys-open" data-act="keys">키 바꾸기</button>
       </section>

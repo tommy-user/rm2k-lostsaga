@@ -1,18 +1,26 @@
-// 지도 오버레이: 게임 화면 위에 현재 맵의 미니맵과 주인공 위치 점을 띄운다.
+// 지도 오버레이: 현재 맵의 미니맵과 주인공 위치 점을 띄운다. 창을 끌어 옮기고 모서리로 크기를 바꾼다.
 // 위치는 엔진 api.getLocation() 이 있으면 그 값을 쓰고, 없는 옛 엔진에서는 wasm 힙(HEAPU32)에서 [map_id, position_x, position_y] 연속 3워드(=rpg::SaveLocation 꼴)를
 // 스캔해 읽는다. 실행마다 주소가 바뀌고, 같은 꼴이 NPC·정적 데이터에도 많으므로:
 //   1) 힌트(expect: 세이브·새 게임의 시작 위치)가 있으면 그 값과 같은 꼴부터 찾는다
 //   2) 후보가 여럿이면 방향키와 함께 움직이는 쪽(주인공)을 가린다. NPC는 키가 없어도 제멋대로 움직인다
 //   3) 힌트가 없으면(타이틀에서 바로 시작) 전체 스캔으로 2) 만으로 가린다
 // 가린 인덱스는 맵 크기 범위를 벗어날 때만 다시 스캔한다. 타이틀 화면에선 구조체가 해제돼 garbage 가
-// 읽히니 범위 검사로만 가려진다. 키보드는 가로채지 않는다 — 방향키는 눌림만 읽고, Esc 닫기만 본다.
+// 읽히니 범위 검사로만 가려진다. 키보드는 가로채지 않는다 — 방향키는 눌림만 읽고, Esc 는 게임 그림과 겹칠 때만 닫는다.
 
 const CELL = 3;          // 미니맵 칸 하나의 그림 크기(px)
 const TICK = 200;        // 위치 읽기 간격(ms)
 const LOCK_SCORE = 4;    // 이 만큼 방향과 함께 움직인 후보만 주인공으로 믿는다
 const GRACE_TICKS = 15;  // 게임이 맵을 읽을 때까지 기다리는 동안(이 횟수 전엔) 힌트를 버리지 않는다
 const DIR = { ArrowUp: 8, ArrowDown: 2, ArrowLeft: 4, ArrowRight: 6 };  // RM2K 방향 번호
-let host = null, box = null, cvs = null, dot = null, nameEl = null, ctx = null;
+const STORE = "lostsaga-minimap";
+const EDGE = 4;          // .stage 가장자리에서 띄우는 거리(px)
+const INSET = 8;         // 저장한 자리가 없을 때 게임 화면 왼쪽 위에서 띄우는 거리(px)
+const RATIO = 0.6;       // 기본 한도: 게임 화면 너비·높이의 60%
+const SIZE_MIN = 80;     // 크기 손잡이로 줄일 수 있는 맵 긴 변의 최소(px)
+const SIZE_MAX = 1200;   // 크기 손잡이로 늘릴 수 있는 맵 긴 변의 최대(px)
+let host = null, screenEl = null, box = null, mapEl = null, cvs = null, dot = null, nameEl = null, sizeEl = null, ctx = null;
+let chart = { portrait: {}, landscape: {} };  // { portrait: {x, y, s}, landscape: {x, y, s} }
+let drag = null, resize = null;  // 끄는 중·크기 바꾸는 중인 포인터
 let player = null;       // EasyRPG 플레이어 모듈 (setPlayer 로 나중에 넣는다)
 let data = null;         // minimap.json { "<맵id>": {n, w, h, d}, start: [map, x, y] }
 let loadingData = false;
@@ -27,23 +35,205 @@ let shown = { map: 0, x: 0, y: 0 };
 let timer = 0;
 let open = false;
 
-function mount(h) {
-  host = h;
+// 방향은 pad.js 와 같이 지금 화면 방향(matchMedia)으로 나눈다
+const orient = () => (matchMedia("(orientation: portrait)").matches ? "portrait" : "landscape");
+const inRange = (v, lo, hi) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
+
+function readStore() {
+  try {
+    const v = JSON.parse(localStorage.getItem(STORE));
+    if (!v || typeof v !== "object" || Array.isArray(v)) return { portrait: {}, landscape: {} };
+    return v;
+  } catch {
+    return { portrait: {}, landscape: {} };
+  }
+}
+// 저장한 방향 칸을 검사한다: 숫자·범위가 맞는 값만 쓴다
+function saved(o) {
+  const e = chart?.[o];
+  if (!e || typeof e !== "object" || Array.isArray(e)) return { x: null, y: null, s: null };
+  return {
+    x: inRange(e.x, 0, 1) ? e.x : null,
+    y: inRange(e.y, 0, 1) ? e.y : null,
+    s: inRange(e.s, SIZE_MIN, SIZE_MAX) ? e.s : null,
+  };
+}
+// 지금 자리를 비율(x,y)과 크기 한도(s)로 이 방향 칸에 저장한다. s 를 안 주면 저장해 둔 s 를 남긴다
+function save(sValue) {
+  if (!host || !box) return;
+  const sr = host.getBoundingClientRect(), br = box.getBoundingClientRect();
+  const rangeX = host.clientWidth - box.offsetWidth - EDGE * 2;
+  const rangeY = host.clientHeight - box.offsetHeight - EDGE * 2;
+  const x = rangeX > 0 ? Math.min(1, Math.max(0, (br.left - sr.left - EDGE) / rangeX)) : 0;
+  const y = rangeY > 0 ? Math.min(1, Math.max(0, (br.top - sr.top - EDGE) / rangeY)) : 0;
+  const o = orient();
+  const prev = saved(o);
+  const e = { x, y };
+  const s = sValue === undefined ? prev.s : inRange(sValue, SIZE_MIN, SIZE_MAX) ? sValue : null;
+  if (s !== null) e.s = s;
+  chart = { ...(chart && typeof chart === "object" ? chart : {}), [o]: e };
+  try {
+    localStorage.setItem(STORE, JSON.stringify(chart));
+  } catch {}
+}
+
+// 크기와 자리를 정한다. 창 열기·맵/이름 바뀜·stage/screen 크기 바뀜·끄는 중에 부른다
+function place() {
+  if (!host || !box?.offsetWidth) return;  // 닫혔거나 전투 중이라 숨었으면 잴 수 없다
+  const stageW = host.clientWidth, stageH = host.clientHeight;
+  if (!stageW || !stageH) return;
+  const d = data?.[shown.map];
+  if (d) {
+    const imgW = d.w * CELL, imgH = d.h * CELL;
+    const longSide = Math.max(imgW, imgH);
+    const o = saved(orient());
+    const sLimit = resize ? resize.s : o.s;
+    const sw = screenEl?.clientWidth || stageW, sh = screenEl?.clientHeight || stageH;
+    let scale = sLimit !== null ? sLimit / longSide : Math.min(sw * RATIO / imgW, sh * RATIO / imgH);
+    scale = Math.min(1, scale);
+    const chromeH = 8 + 10 + 2 + 4 + (nameEl.offsetHeight || 16);  // 위·아래 여백 + 테두리 + 줄 간격 + 이름 줄
+    let availW = stageW - EDGE * 2 - 22;  // 좌우 여백 + 테두리
+    let availH = stageH - EDGE * 2 - chromeH;
+    if (resize) {
+      availW = stageW - resize.left - EDGE - 22;  // 크기를 바꾸는 동안 왼쪽 위 자리는 그대로 둔다
+      availH = stageH - resize.top - EDGE - chromeH;
+    }
+    if (availW > 0) scale = Math.min(scale, availW / imgW);
+    if (availH > 0) scale = Math.min(scale, availH / imgH);
+    const w = Math.max(0, imgW * scale), h = Math.max(0, imgH * scale);
+    mapEl.style.width = `${w}px`;
+    mapEl.style.height = `${h}px`;
+    nameEl.style.maxWidth = `${Math.max(w, 150)}px`;
+    mapEl.classList.toggle("shrunk", scale < 1);
+    sizeEl.hidden = longSide <= SIZE_MIN;
+  }
+  const bw = box.offsetWidth, bh = box.offsetHeight;
+  const maxX = Math.max(EDGE, stageW - bw - EDGE);
+  const maxY = Math.max(EDGE, stageH - bh - EDGE);
+  let left, top;
+  if (drag) {
+    left = Math.min(maxX, Math.max(EDGE, drag.x));
+    top = Math.min(maxY, Math.max(EDGE, drag.y));
+  } else if (resize) {
+    left = Math.min(maxX, Math.max(EDGE, resize.left));
+    top = Math.min(maxY, Math.max(EDGE, resize.top));
+  } else {
+    const o = saved(orient());
+    if (o.x !== null && o.y !== null) {
+      const rangeX = Math.max(0, stageW - bw - EDGE * 2);
+      const rangeY = Math.max(0, stageH - bh - EDGE * 2);
+      left = EDGE + o.x * rangeX;
+      top = EDGE + o.y * rangeY;
+    } else {
+      const sr = host.getBoundingClientRect(), gr = screenEl.getBoundingClientRect();
+      left = gr.left - sr.left + INSET;
+      top = gr.top - sr.top + INSET;
+    }
+    left = Math.min(maxX, Math.max(EDGE, left));
+    top = Math.min(maxY, Math.max(EDGE, top));
+  }
+  box.style.left = `${left}px`;
+  box.style.top = `${top}px`;
+}
+
+// Esc 로 닫을지: 지도 창이 실제 게임 그림(canvas 안 가운데 4:3)과 겹칠 때만 닫는다
+function overGame() {
+  if (!box || box.hidden || !screenEl) return false;
+  const c = screenEl.querySelector("canvas");
+  if (!c) return false;
+  const r = c.getBoundingClientRect();
+  if (!r.width || !r.height) return false;
+  const w = Math.min(r.width, r.height * 4 / 3), h = w * 3 / 4;
+  const l = r.left + (r.width - w) / 2, t = r.top + (r.height - h) / 2;
+  const b = box.getBoundingClientRect();
+  return b.right > l && b.left < l + w && b.bottom > t && b.top < t + h;
+}
+
+function mount(stage, screen) {
+  host = stage;
+  screenEl = screen;
+  chart = readStore();
   box = document.createElement("div");
   box.className = "minimap";
   box.hidden = true;
   box.innerHTML = `<button type="button" class="minimap-close" aria-label="지도 닫기">✕</button>
     <span class="minimap-name"></span>
-    <span class="minimap-map"><canvas class="minimap-cvs"></canvas><i class="minimap-dot"></i></span>`;
+    <span class="minimap-map"><canvas class="minimap-cvs"></canvas><i class="minimap-dot"></i></span>
+    <i class="minimap-size" aria-hidden="true"></i>`;
   host.append(box);
   nameEl = box.querySelector(".minimap-name");
   dot = box.querySelector(".minimap-dot");
+  mapEl = box.querySelector(".minimap-map");
   cvs = box.querySelector(".minimap-cvs");
+  sizeEl = box.querySelector(".minimap-size");
   ctx = cvs.getContext("2d");
   box.querySelector(".minimap-close").onclick = () => {
     hide();
-    host.querySelector("canvas")?.focus();  // 닫기 버튼에 남은 포커스로 스페이스가 게임에 가지 않게
+    screenEl?.querySelector("canvas")?.focus();  // 닫기 버튼에 남은 포커스로 스페이스가 게임에 가지 않게
   };
+  // 창을 끌거나 모서리로 크기를 바꾼다. 주 버튼·첫 포인터만, 닫기 버튼은 뺀다
+  box.addEventListener("mousedown", (e) => e.preventDefault());  // 캔버스 포커스를 잃지 않게
+  box.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.isPrimary === false || drag || resize) return;
+    if (e.target.closest(".minimap-close")) return;
+    const br = box.getBoundingClientRect();
+    if (e.target.closest(".minimap-size")) {
+      const d = data?.[shown.map];
+      if (!d) return;
+      const imgW = d.w * CELL, imgH = d.h * CELL, longSide = Math.max(imgW, imgH);
+      const w = mapEl.offsetWidth, h = mapEl.offsetHeight;
+      if (longSide <= SIZE_MIN || !w || !h) return;
+      const sr = host.getBoundingClientRect();
+      const startS = Math.max(w, h);
+      resize = {
+        id: e.pointerId, startX: e.clientX, startY: e.clientY, left: br.left - sr.left, top: br.top - sr.top,
+        w, h, longSide, startS, s: startS, moved: false,
+      };
+    } else {
+      const sr = host.getBoundingClientRect();
+      drag = { id: e.pointerId, offX: e.clientX - br.left, offY: e.clientY - br.top,
+        x: br.left - sr.left, y: br.top - sr.top, moved: false };
+      box.classList.add("dragging");
+    }
+    try { box.setPointerCapture(e.pointerId); } catch {}
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (drag && e.pointerId === drag.id) {
+      const sr = host.getBoundingClientRect();
+      const x = e.clientX - sr.left - drag.offX, y = e.clientY - sr.top - drag.offY;
+      if (x !== drag.x || y !== drag.y) drag.moved = true;
+      drag.x = x;
+      drag.y = y;
+      place();
+    } else if (resize && e.pointerId === resize.id) {
+      const dx = e.clientX - resize.startX, dy = e.clientY - resize.startY;
+      if (dx || dy) resize.moved = true;
+      const denom = resize.w * resize.w + resize.h * resize.h;
+      const factor = 1 + (dx * resize.w + dy * resize.h) / denom;
+      const hi = Math.min(SIZE_MAX, resize.longSide);
+      const s = Math.round(Math.min(hi, Math.max(SIZE_MIN, resize.startS * factor)));
+      if (s !== resize.s) resize.s = s;
+      place();
+    }
+  });
+  const end = (e, cancelled) => {
+    if (drag && e.pointerId === drag.id) {
+      const d = drag;
+      drag = null;
+      box.classList.remove("dragging");
+      try { box.releasePointerCapture(e.pointerId); } catch {}
+      if (d.moved && !cancelled) save();
+      place();
+    } else if (resize && e.pointerId === resize.id) {
+      const r = resize;
+      resize = null;
+      try { box.releasePointerCapture(e.pointerId); } catch {}
+      if (r.moved && !cancelled) save(r.s);
+      place();
+    }
+  };
+  window.addEventListener("pointerup", (e) => end(e, false));
+  window.addEventListener("pointercancel", (e) => end(e, true));
   // 방향키 눌림은 게임 입력을 건드리지 않고 읽어서 주인공 가리기에 쓴다
   for (const type of ["keydown", "keyup"]) {
     document.addEventListener(type, (e) => {
@@ -52,10 +242,12 @@ function mount(h) {
       heldDir = type === "keydown" ? d : 0;
     });
   }
-  // Esc 로 닫는다. 게임(취소 키)에는 그대로 두고 여기서만 같이 닫는다.
+  // Esc 는 게임 그림과 겹칠 때만 닫는다 (게임 메뉴 키라 화면 밖에 둔 지도는 열어 둔다)
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && open) hide();
+    if (e.key === "Escape" && open && overGame()) hide();
   });
+  new ResizeObserver(place).observe(host);
+  if (screenEl) new ResizeObserver(place).observe(screenEl);
 }
 
 function setPlayer(p) { player = p; }
@@ -170,6 +362,7 @@ function set(map, x, y) {
   dot.style.left = `${(x + 0.5) / d.w * 100}%`;
   dot.style.top = `${(y + 0.5) / d.h * 100}%`;
   nameEl.textContent = `${d.n} (${x}, ${y})`;
+  place();  // 이름 폭으로 창 폭이 달라질 수 있다
 }
 
 // 맵이 바뀔 때만 미니맵 전체를 다시 그린다. 걸을 수 있는 칸은 밝게, 벽은 어둡게.
@@ -193,7 +386,8 @@ function show() {
   if (!box) return;
   open = true;
   box.hidden = false;
-  ensureData().then(locate);
+  place();
+  ensureData().then(() => { locate(); place(); });
   clearInterval(timer);
   timer = setInterval(locate, TICK);
   onchange?.(true);

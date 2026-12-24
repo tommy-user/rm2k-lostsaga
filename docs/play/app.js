@@ -1474,6 +1474,7 @@ for (const type of ["keydown", "keyup"]) {
       } else if (!e.repeat && started) {
         if (act.speed) toggleSpeed(act.speed);
         else if (act.status) Status.toggle();
+        else if (act.map) Minimap.toggle();
         else { heldMapped.set(e.code, act.send); key("keydown", act.send); }
       }
       return;
@@ -1620,7 +1621,7 @@ for (const b of document.querySelectorAll('[data-act="title"]')) b.onclick = ope
 
 // ---- 지도 ----
 // 게임 화면 위에 현재 맵 미니맵과 주인공 위치 점을 띄운다 (minimap.js). 게임은 그대로 돌고 키보드는 가로채지 않는다.
-Minimap.mount($("#play").querySelector(".screen"));
+Minimap.mount($("#play").querySelector(".stage"), $("#play").querySelector(".screen"));
 Minimap.onchange = (on) => {
   for (const b of document.querySelectorAll('[data-act="map"]')) b.setAttribute("aria-pressed", String(on));
 };
@@ -1796,6 +1797,14 @@ function showKeys() {
   $("#ctl-status").textContent = keyName(keys.keyOf("status")) || "없음";
   for (const b of document.querySelectorAll('[data-act="status"]')) {
     const k = keyName(keys.keyOf("status"));
+    let s = b.querySelector("small");
+    if (!s) b.append((s = document.createElement("small")));
+    s.textContent = k;
+    s.hidden = !k;
+  }
+  $("#ctl-map").textContent = keyName(keys.keyOf("map")) || "없음";
+  for (const b of document.querySelectorAll('[data-act="map"]')) {
+    const k = keyName(keys.keyOf("map"));
     let s = b.querySelector("small");
     if (!s) b.append((s = document.createElement("small")));
     s.textContent = k;
