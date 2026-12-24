@@ -115,6 +115,13 @@
     if (b) renderLearn(current, b.dataset.l);
   });
 
+  // 직업별 성장 쪽(mastery.html)의 절 (운영 지시 #915). 아린만 신앙 서약과 기도 둘이라 새로 생긴 기도로 보낸다
+  var GROWTH = {
+    warrior: ["weapon", "웨폰 마스터리"], cleric: ["vow", "신앙 서약"], priest: ["vow", "신앙 서약"], priest_f: ["prayer", "기도"],
+    necro: ["summon", "소환 숙련"], anti: ["inquisition", "이단 심문록"], elf: ["worldtree", "세계수의 나무"],
+    thief: ["charm", "뼈부적과 도구"], fighter: ["sect", "문파와 내공"], wizard: ["union", "정령 합일"], lord: ["knights", "근위기사단"]
+  };
+
   function show(id, push) {
     var x = people.filter(function (y) { return y.p.id === id; })[0] || people[0];
     var c = x.c, p = x.p;
@@ -155,6 +162,12 @@
       return "<div><dt class=\"pixel\">" + STAT_NAMES[i] + "</dt><dd><span class=\"bar\" style=\"--v:" +
         Math.min(1, v / max[i]).toFixed(3) + "\"></span><span class=\"pixel\">" + v + "</span></dd></div>";
     }).join("");
+    var g = GROWTH[p.id] || GROWTH[p.id.split("_")[0]];
+    $("c-growth").hidden = !g;
+    if (g) {
+      $("c-growth").firstChild.href = "mastery.html#" + g[0];
+      $("c-growth").firstChild.textContent = g[1] + " 보기";
+    }
     $("evo").hidden = p.id !== "monster";
     renderLearn(p.id);
     if (push) history.replaceState(null, "", "#" + p.id);
