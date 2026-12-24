@@ -1400,6 +1400,7 @@ async function launch(args, title, save = null, clicked = performance.now()) {
     // encoding: RPG_RT.ini 에 없으면 엔진이 인코딩을 추측하려고 DB(31MB)를 한 번 더 읽는다(휴대폰에서 수십 초, 운영 지시 #694).
     // 값은 추측 결과와 같은 이름(Detected encoding: windows-949-2000).
     history.replaceState(null, "", `?game=${GAME}&engine=rpg2kv150&encoding=windows-949-2000&config-path=${CONFIG_DIR}${args}${dev}`);
+    await reloadEngineScript();
     player = await createEasyRpgPlayer({
       game: GAME,
       // 엔진의 main 이 돌기 직전에 불린다 (this = 플레이어 모듈).
@@ -1475,6 +1476,7 @@ for (const type of ["keydown", "keyup"]) {
         if (act.speed) toggleSpeed(act.speed);
         else if (act.status) Status.toggle();
         else if (act.map) Minimap.toggle();
+        else if (act.save) quickSave();
         else { heldMapped.set(e.code, act.send); key("keydown", act.send); }
       }
       return;
@@ -1634,6 +1636,48 @@ for (const b of document.querySelectorAll('[data-act="map"]')) {
 Status.mount($("#play").querySelector(".screen"));
 for (const b of document.querySelectorAll('[data-act="status"]')) {
   b.onclick = () => { Status.toggle(); canvas.focus(); };
+}
+
+// 페이지가 열릴 때의 player/index.js 는 저장소에 있던 옛 판일 수 있다. 엔진이 바뀐 배포를 처음 여는 유저는 그 뒤에
+// index.wasm 만 새것을 받아 짝이 어긋나고 게임이 켜지지 않는다. 파일을 다 받은 뒤, 켜기 직전에 한 번 더 읽어 짝을 맞춘다.
+function reloadEngineScript() {
+  return new Promise((done) => {
+    const el = document.createElement("script");
+    el.src = "player/index.js";
+    el.onload = el.onerror = () => { el.remove(); done(); };
+    document.head.append(el);
+  });
+}
+
+// ---- 빠른저장 (운영 지시 #920) ----
+// 메뉴를 열지 않고 지금 쓰는 슬롯(불러온 곳이나 마지막으로 저장한 곳)에 저장한다. 엔진의 api.quickSave() 가 게임의 저장 창과 같은
+// 함수로 쓰므로 백업·기록도 똑같이 된다. 저장 금지 구역, 대화·이벤트·전투 중, 메뉴가 떠 있는 동안에는 엔진이 저장하지 않는다.
+// 게임이 ESC 메뉴를 막아 둔 때(스위치 925·926 이 모두 꺼짐: 레이드, 가방·제작 화면 등)도 저장하지 않는다.
+const MENU_SWITCHES = "s925,s926";
+const QUICK_SAVE_GAP = 3000;  // 연달아 누르면 직전 백업까지 같은 내용이 되므로 간격을 둔다
+let quickSavedAt = -Infinity, qsTimer = 0;
+function qsNote(text) {  // #toast 는 #play 밖이라 전체 화면에서 안 보인다
+  const el = $("#qs-note");
+  el.textContent = text;
+  el.classList.add("on");
+  clearTimeout(qsTimer);
+  qsTimer = setTimeout(() => el.classList.remove("on"), 2000);
+}
+function quickSave() {
+  const api = window.easyrpgPlayer?.api;
+  if (!api?.quickSave || modal()) return;
+  if (performance.now() - quickSavedAt < QUICK_SAVE_GAP) return qsNote("방금 저장했습니다");
+  const menuOn = String(api.readVars(MENU_SWITCHES)).split(",").some((v) => Number(v) > 0);
+  const r = menuOn ? api.quickSave() : -1;
+  if (r > 0) {
+    quickSavedAt = performance.now();
+    qsNote(`슬롯 ${r} 저장`);
+  } else if (r === 0) qsNote("저장할 슬롯을 고르세요");  // 새 게임: 게임의 저장 창이 열린다
+  else if (r === -3) qsNote("저장하지 못했습니다");
+  else qsNote(r === -2 ? "여기서는 저장할 수 없습니다" : "지금은 저장할 수 없습니다");
+}
+for (const b of document.querySelectorAll('[data-act="save"]')) {
+  b.onclick = () => { quickSave(); canvas.focus(); };
 }
 
 // ---- 몬스터 찾기 ----
@@ -1802,13 +1846,15 @@ function showKeys() {
     s.textContent = k;
     s.hidden = !k;
   }
-  $("#ctl-map").textContent = keyName(keys.keyOf("map")) || "없음";
-  for (const b of document.querySelectorAll('[data-act="map"]')) {
-    const k = keyName(keys.keyOf("map"));
-    let s = b.querySelector("small");
-    if (!s) b.append((s = document.createElement("small")));
-    s.textContent = k;
-    s.hidden = !k;
+  for (const id of ["map", "save"]) {
+    const k = keyName(keys.keyOf(id));
+    $(`#ctl-${id}`).textContent = k || "없음";
+    for (const b of document.querySelectorAll(`[data-act="${id}"]`)) {
+      let s = b.querySelector("small");
+      if (!s) b.append((s = document.createElement("small")));
+      s.textContent = k;
+      s.hidden = !k;
+    }
   }
 }
 const keys = createKeys({ onOpen: releasePad, onClose: () => canvas.focus(), onChange: showKeys });

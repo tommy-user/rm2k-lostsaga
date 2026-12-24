@@ -1,8 +1,8 @@
 diff --git a/src/platform/emscripten/interface.cpp b/src/platform/emscripten/interface.cpp
-index e122f62..e4da7c0 100644
+index e122f62..aa0d361 100644
 --- a/src/platform/emscripten/interface.cpp
 +++ b/src/platform/emscripten/interface.cpp
-@@ -30,6 +30,18 @@
+@@ -30,6 +30,22 @@
  #include "player.h"
  #include "scene_save.h"
  #include "output.h"
@@ -16,12 +16,16 @@ index e122f62..e4da7c0 100644
 +#include "game_switches.h"
 +#include "game_variables.h"
 +#include "game_player.h"
++#include "game_map.h"
++#include "game_message.h"
++#include "game_system.h"
++#include "game_interpreter_map.h"
 +#include <lcf/data.h>
 +#include <lcf/reader_util.h>
  
  void Emscripten_Interface::Reset() {
  	Player::reset_flag = true;
-@@ -171,6 +183,138 @@ bool Emscripten_Interface::ResetCanvas() {
+@@ -171,6 +187,166 @@ bool Emscripten_Interface::ResetCanvas() {
  	return DisplayUi != nullptr;
  }
  
@@ -157,24 +161,53 @@ index e122f62..e4da7c0 100644
 +	return o.str();
 +}
 +
++int Emscripten_Interface::QuickSave() {
++	// > 0: saved to that slot, 0: no slot yet (the save screen opens),
++	// -1: not now (not on the map, event / message / transition running), -2: saving is forbidden, -3: write failed.
++	// Called by JavaScript between two frames, so the map is in the same state as when a menu opens on top of it.
++	auto scene = Scene::instance;
++	if (!scene || scene->type != Scene::Map || Scene::IsAsyncPending() || scene->HasRequestedScene()
++		|| Game_Battle::IsBattleRunning() || Game_Message::IsMessageActive()
++		|| Game_Map::GetInterpreter().IsRunning() || Game_Map::IsAnyEventStarting()
++		|| Main_Data::game_player->IsPendingTeleport()) {
++		return -1;
++	}
++	if (!Main_Data::game_system->GetAllowSave()) {
++		return -2;
++	}
++
++	const int slot = Scene_Save::session_slot;
++	if (slot <= 0) {
++		scene->SetRequestedScene(std::make_shared<Scene_Save>());
++		return 0;
++	}
++
++	// The save records which scene wrote it. Write the same value as the save screen does.
++	scene->type = Scene::Save;
++	const bool ok = Scene_Save::Save(FileFinder::Save(), slot);
++	scene->type = Scene::Map;
++	return ok ? slot : -3;
++}
++
  // Binding code
  EMSCRIPTEN_BINDINGS(player_interface) {
  	emscripten::class_<Emscripten_Interface>("api")
-@@ -186,6 +330,9 @@ EMSCRIPTEN_BINDINGS(player_interface) {
+@@ -186,6 +362,10 @@ EMSCRIPTEN_BINDINGS(player_interface) {
  		.class_function("refreshScene", &Emscripten_Interface::RefreshScene)
  		.class_function("takeScreenshot", &Emscripten_Interface::TakeScreenshot)
  		.class_function("resetCanvas", &Emscripten_Interface::ResetCanvas)
 +		.class_function("getStatus", &Emscripten_Interface::GetStatus)
 +		.class_function("readVars", &Emscripten_Interface::ReadVars)
 +		.class_function("getLocation", &Emscripten_Interface::GetLocation)
++		.class_function("quickSave", &Emscripten_Interface::QuickSave)
  	;
  
  	emscripten::class_<Emscripten_Interface_Private>("api_private")
 diff --git a/src/platform/emscripten/interface.h b/src/platform/emscripten/interface.h
-index cdff3b1..bc26ff8 100644
+index cdff3b1..9640435 100644
 --- a/src/platform/emscripten/interface.h
 +++ b/src/platform/emscripten/interface.h
-@@ -30,6 +30,10 @@ public:
+@@ -30,6 +30,12 @@ public:
  	static void TakeScreenshot(bool is_auto_screenshot = false);
  	static void Reset();
  	static bool ResetCanvas();
@@ -182,6 +215,77 @@ index cdff3b1..bc26ff8 100644
 +	static std::string GetStatus();
 +	static std::string ReadVars(std::string ids);
 +	static std::string GetLocation();
++	// Lost Saga web launcher: save to the current slot without opening the menu
++	static int QuickSave();
  };
  
  class Emscripten_Interface_Private {
+diff --git a/src/player.cpp b/src/player.cpp
+index 8a209c6..84bab6f 100644
+--- a/src/player.cpp
++++ b/src/player.cpp
+@@ -72,6 +72,7 @@
+ #include "scene_battle.h"
+ #include "scene_logo.h"
+ #include "scene_map.h"
++#include "scene_save.h"
+ #include "utils.h"
+ #include "version.h"
+ #include "game_quit.h"
+@@ -1204,6 +1205,7 @@ void Player::LoadSavegame(const std::string& save_name, int save_id) {
+ 	Main_Data::game_variables->SetData(std::move(save->system.variables));
+ 	Main_Data::game_strings->SetData(std::move(save->system.maniac_strings));
+ 	Main_Data::game_system->SetupFromSave(std::move(save->system));
++	Scene_Save::session_slot = save_id;
+ 	Main_Data::game_actors->SetSaveData(std::move(save->actors));
+ 	Main_Data::game_party->SetupFromSave(std::move(save->inventory));
+ 	Main_Data::game_screen->SetSaveData(std::move(save->screen));
+@@ -1256,6 +1258,7 @@ static void OnMapFileReady(FileRequestResult*) {
+ }
+ 
+ void Player::SetupNewGame() {
++	Scene_Save::session_slot = 0;
+ 	Main_Data::game_system->BgmFade(800, true);
+ 	Main_Data::game_system->ResetFrameCounter();
+ 	auto title = Scene::Find(Scene::Title);
+diff --git a/src/scene_save.cpp b/src/scene_save.cpp
+index c802b10..b9f0bb8 100644
+--- a/src/scene_save.cpp
++++ b/src/scene_save.cpp
+@@ -65,6 +65,8 @@ void Scene_Save::Action(int index) {
+ 	Scene::Pop();
+ }
+ 
++int Scene_Save::session_slot = 0;
++
+ std::string Scene_Save::GetSaveFilename(const FilesystemView& fs, int slot_id) {
+ 	const auto save_file = fmt::format("Save{:02d}.lsd", slot_id);
+ 
+@@ -87,7 +89,11 @@ bool Scene_Save::Save(const FilesystemView& fs, int slot_id, bool prepare_save)
+ 		return false;
+ 	}
+ 
+-	return Save(save_stream, slot_id, prepare_save);
++	const bool res = Save(save_stream, slot_id, prepare_save);
++	if (res) {
++		session_slot = slot_id;
++	}
++	return res;
+ }
+ 
+ bool Scene_Save::Save(std::ostream& os, int slot_id, bool prepare_save) {
+diff --git a/src/scene_save.h b/src/scene_save.h
+index 9fa5b2a..485ac3d 100644
+--- a/src/scene_save.h
++++ b/src/scene_save.h
+@@ -40,6 +40,10 @@ public:
+ 	bool IsSlotValid(int index) override;
+ 
+ 	static std::string GetSaveFilename(const FilesystemView& tree, int slot_id);
++	// Lost Saga web launcher: slot this play was loaded from / last saved to (0: new game, never saved).
++	// SaveSystem::save_slot is not usable: it defaults to 1 and keeps the old number when a save file is moved.
++	static int session_slot;
++
+ 	static bool Save(const FilesystemView& tree, int slot_id, bool prepare_save = true);
+ 	static bool Save(std::ostream& os, int slot_id, bool prepare_save = true);
+ };
