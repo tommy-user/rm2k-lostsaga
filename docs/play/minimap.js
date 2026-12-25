@@ -18,11 +18,15 @@ const INSET = 8;         // 저장한 자리가 없을 때 게임 화면 왼쪽 
 const RATIO = 0.6;       // 기본 한도: 게임 화면 너비·높이의 60%
 const SIZE_MIN = 80;     // 크기 손잡이로 줄일 수 있는 맵 긴 변의 최소(px)
 const SIZE_MAX = 1200;   // 크기 손잡이로 늘릴 수 있는 맵 긴 변의 최대(px)
+const NEAR = 12;         // 이 칸 안에서 가장 가까운 장소는 이름을 먼저 적는다
+const LABEL_H = 12;      // 장소 이름 한 줄 높이(px)
+const LABEL_GAP = 4;     // 장소 표시와 이름 사이(px)
 let host = null, screenEl = null, box = null, mapEl = null, cvs = null, dot = null, nameEl = null, sizeEl = null, ctx = null;
+let placesEl = null, labelKey = "";  // 장소 이름 층, 마지막으로 놓은 상태(맵·크기·가까운 곳)
 let chart = { portrait: {}, landscape: {} };  // { portrait: {x, y, s}, landscape: {x, y, s} }
 let drag = null, resize = null;  // 끄는 중·크기 바꾸는 중인 포인터
 let player = null;       // EasyRPG 플레이어 모듈 (setPlayer 로 나중에 넣는다)
-let data = null;         // minimap.json { "<맵id>": {n, w, h, d}, start: [map, x, y] }
+let data = null;         // minimap.json { "<맵id>": {n, w, h, d, p?: [[x, y, 이름, 종류]]}, start: [map, x, y] }
 let loadingData = false;
 let idx = -1;            // 캐시한 힙 인덱스 (주인공의 map_id 칸)
 let hint = null;         // 시작 위치 힌트 [map, x, y]
@@ -105,6 +109,7 @@ function place() {
     mapEl.style.height = `${h}px`;
     nameEl.style.maxWidth = `${Math.max(w, 150)}px`;
     mapEl.classList.toggle("shrunk", scale < 1);
+    drawPlaces(d, w, h);
     sizeEl.hidden = longSide <= SIZE_MIN;
   }
   const bw = box.offsetWidth, bh = box.offsetHeight;
@@ -158,13 +163,14 @@ function mount(stage, screen) {
   box.hidden = true;
   box.innerHTML = `<button type="button" class="minimap-close" aria-label="지도 닫기">✕</button>
     <span class="minimap-name"></span>
-    <span class="minimap-map"><canvas class="minimap-cvs"></canvas><i class="minimap-dot"></i></span>
+    <span class="minimap-map"><canvas class="minimap-cvs"></canvas><span class="minimap-places"></span><i class="minimap-dot"></i></span>
     <i class="minimap-size" aria-hidden="true"></i>`;
   host.append(box);
   nameEl = box.querySelector(".minimap-name");
   dot = box.querySelector(".minimap-dot");
   mapEl = box.querySelector(".minimap-map");
   cvs = box.querySelector(".minimap-cvs");
+  placesEl = box.querySelector(".minimap-places");
   sizeEl = box.querySelector(".minimap-size");
   ctx = cvs.getContext("2d");
   box.querySelector(".minimap-close").onclick = () => {
@@ -380,6 +386,60 @@ function drawMap(map) {
       ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
     }
   }
+}
+
+// 장소 표시와 이름을 놓는다. 이름끼리 겹치면 뒤의 것은 표시만 남고, 창을 키우면 더 나온다.
+// 놓는 순서: 가장 가까운 곳 → 나가는 길·건물 → 상점. 종류 0 건물, 1 나가는 길, 2 상점 (스튜디오 places.py)
+function drawPlaces(d, w, h) {
+  const list = d.p ?? [];
+  let near = -1, best = NEAR;
+  list.forEach(([x, y], i) => {
+    const far = Math.hypot(x - shown.x, y - shown.y);
+    if (far <= best) { best = far; near = i; }
+  });
+  const key = `${shown.map}|${Math.round(w)}|${Math.round(h)}|${near}`;
+  if (key === labelKey) return;
+  labelKey = key;
+  const order = list.map((_, i) => i).sort((a, b) => (b === near) - (a === near) || (list[a][3] === 2) - (list[b][3] === 2) || a - b);
+  const nodes = [], used = [];
+  const at = (x, y) => [(x + 0.5) / d.w * w, (y + 0.5) / d.h * h];
+  const dots = [...list, [shown.x, shown.y]].map(([x, y]) => at(x, y));
+  for (const i of order) {
+    const [, , name, kind] = list[i];
+    const [x, y] = dots[i];
+    const cls = ["", " exit", " shop"][kind] + (i === near ? " near" : "");
+    const mark = document.createElement("i");
+    mark.className = `minimap-mark${cls}`;
+    mark.style.left = `${x}px`;
+    mark.style.top = `${y}px`;
+    nodes.push(mark);
+    const tw = textWidth(name), cx = Math.min(w - tw, Math.max(0, x - tw / 2)), cy = y - LABEL_H / 2;
+    const free = [[cx, y - LABEL_GAP - LABEL_H], [cx, y + LABEL_GAP], [x + LABEL_GAP, cy], [x - LABEL_GAP - tw, cy]].filter(([l, t]) =>
+      l >= 0 && t >= 0 && l + tw <= w && t + LABEL_H <= h
+      && !used.some((u) => l < u[0] + u[2] + 2 && u[0] < l + tw + 2 && t < u[1] + LABEL_H && u[1] < t + LABEL_H));
+    // 다른 표시와 주인공 점을 안 가리는 자리부터
+    const covers = ([l, t]) => dots.filter(([mx, my]) => mx > l - 2 && mx < l + tw + 2 && my > t - 1 && my < t + LABEL_H + 1).length;
+    const spot = free.sort((a, b) => covers(a) - covers(b))[0];
+    if (!spot) continue;
+    used.push([...spot, tw]);
+    const el = document.createElement("span");
+    el.className = `minimap-label${cls}`;
+    el.textContent = name;
+    el.style.left = `${spot[0]}px`;
+    el.style.top = `${spot[1]}px`;
+    nodes.push(el);
+  }
+  placesEl.replaceChildren(...nodes);
+}
+const widths = new Map();
+let measure = null;
+function textWidth(name) {
+  if (!widths.has(name)) {
+    measure ??= document.createElement("canvas").getContext("2d");
+    measure.font = `600 10px ${getComputedStyle(box).fontFamily}`;
+    widths.set(name, Math.ceil(measure.measureText(name).width) + 2);
+  }
+  return widths.get(name);
 }
 
 function show() {
