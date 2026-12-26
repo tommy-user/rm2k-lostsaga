@@ -279,7 +279,7 @@ export class SaveSync {
     return data;
   }
 
-  // 랭킹: kind = growth | adventure | wave. 위에서 limit 명과, 그 밖이면 내 줄(me)을 같이 받는다.
+  // 랭킹: kind = power | growth | adventure | wave. 위에서 limit 명과, 그 밖이면 내 줄(me)을 같이 받는다.
   async ranking(kind, job = null, limit = 100) {
     const { data, error } = await this.sb.rpc("ranking", { p_kind: kind, p_job: job, p_limit: limit });
     if (error) throw error;
