@@ -161,5 +161,11 @@ const one = prepareInvite({ id: 9, level: 3, owner_nickname: "곰", card: { acto
 check("보정 = 곡선(레벨) + 보정 − 1, 이름은 DB, 쌍수, 칭호는 카드 title·직업 (닉네임 아님, #415)", [one.mods, one.name, one.level, one.dual, one.title], [[120 + 7 - 1, 22 + 8 - 1, 7 + 9 - 1, 3 + 10 - 1, 4 + 11 - 1, 8 - 20 - 1], "켈", 3, true, ""]);
 check("곡선을 모르면 쓰지 않는다", prepareInvite({ id: 9, card: { actor: 17 } }, ["켈"], {}), null);
 
+// 몬스터 주인공(액터 95)도 초대할 수 있다 (운영 지시 #985). 내 주인공을 옮기거나 바꾸는 기술(날기·흑마·소환·귀환 등)만 빼고 준다.
+const monster = prepareInvite({ id: 10, level: 2, card: { actor: 95, job: "monster", level: 2, name: "댕", title: "하피", promotion: 0, mods: [1, 1, 1, 1, 1, 1], skills: [15, 268, 272, 273, 274, 275, 277, 279, 281, 290, 301, 3703, 3704, 4811], equips: [0, 0, 0, 0, 0] } },
+  entry, { sprite: "CY1_각성", spriteIndex: 5, face: "CY1_몬스터얼굴", faceIndex: 5 });
+check("몬스터: 주인공 전용 기술만 빠진다", [monster.actor, monster.title, monster.skills], [95, "하피", [15, 301, 4811]]);
+check("직업 캐릭터는 배운 기술 그대로", prepareInvite({ id: 11, level: 2, card: { actor: 17, job: "ninja", level: 2, mods: [0, 0, 0, 0, 0, 0], skills: [268, 272], equips: [0, 0, 0, 0, 0] } }, entry, {}).skills, [268, 272]);
+
 console.log(bad ? `FAILED ${bad}` : "ALL PASS");
 process.exit(bad ? 1 : 0);

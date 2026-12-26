@@ -71,9 +71,10 @@ function mapNames(file) {
 }
 // 랭킹·대표 캐릭터에 캐릭터를 그리려고 RPG_RT.ldb 에서 액터 id → [이름, 직함, 걷기 그림, 번호, 얼굴, 번호] 를 뽑는다.
 // 세이브에는 게임 중에 바뀐 값만 들어 있어서 나머지는 이 값을 쓴다.
-// 직업 주인공 액터(1–HERO_MAX)에는 유저 동료 초대에 쓰는 값을 더한다: [6] 쌍수 여부(0·1), [7] 능력치 곡선 6줄 [최대HP, 최대MP, 공격, 방어, 정신, 민첩] × 레벨 1…
+// 주인공 액터(직업 1–HERO_MAX, 몬스터 95)에는 유저 동료 초대에 쓰는 값을 더한다: [6] 쌍수 여부(0·1), [7] 능력치 곡선 6줄 [최대HP, 최대MP, 공격, 방어, 정신, 민첩] × 레벨 1…
 // 곡선은 앞 값에서 뺀 차이(첫 값은 그대로)로 적어 작게 만든다. 런처(invite.js)가 풀어 쓴다.
 const HERO_MAX = 75;
+const MONSTER_HERO = 95;
 function actorLooks(file) {
   const b = fs.readFileSync(file);
   let i = 0;
@@ -99,7 +100,7 @@ function actorLooks(file) {
     for (let n = ber(); n > 0; n--) {
       const actor = ber();
       const a = ["", "", "", 0, "", 0];
-      const hero = actor <= HERO_MAX;
+      const hero = actor <= HERO_MAX || actor === MONSTER_HERO;
       if (hero) a.push(0, null);
       for (let c = ber(); c !== 0; c = ber()) {
         const sz = ber();
