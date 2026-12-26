@@ -527,7 +527,7 @@ async function renderProfile() {
         dd.title = dd.textContent;   // 휴대폰 칸이 좁으면 말줄임
       });
   }
-  for (const kind of ["growth", "adventure", "wave"]) {
+  for (const kind of ["power", "growth", "adventure", "wave"]) {
     const dd = $(`#pf-rank-${kind}`);
     const pre = RAID_SHORT[kind] ? `${RAID_SHORT[kind]} ` : "";
     dd.textContent = `${pre}…`;
@@ -932,6 +932,7 @@ const STAGE_NAMES = [
   "에피소드3 대천사 처치", "에피소드3 문지기 처치", "에피소드3 카오스 처치", "에피소드3 엔딩",
 ];
 const RANKS = {
+  power: "모든 캐릭터 중 직업마다 가장 높은 캐릭터 하나씩, 전투력 점수가 높은 순입니다. 55레벨 기본 능력치의 평균이 1,000점입니다. 공격력과 정신력 중 높은 쪽 40%, HP 20%, 방어력 15%, 민첩성 15%, MP 5%, 공격력과 정신력 중 낮은 쪽 5%로 매깁니다. 장비와 각인은 들어가고, 시간이 지나면 풀리는 버프와 변신은 뺍니다.",
   growth: "모든 캐릭터 중 직업마다 가장 높은 캐릭터 하나씩, 승급, 돌파, 레벨이 높은 순입니다. 같으면 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
   adventure: "모든 캐릭터 중 직업마다 가장 앞선 캐릭터 하나씩, 메인 시나리오를 많이 진행한 순입니다. 같으면 그 단계를 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
   wave: "무한대전에서 막아 낸 웨이브가 많은 순입니다. 같으면 걸린 시간이 짧은 순입니다.",
@@ -961,6 +962,7 @@ $("#rank-jobs").replaceChildren(...[[null, "전체"], ...Object.entries(JOBS)].m
 }));
 
 function rankValue(kind, r, l) {
+  if (kind === "power") return `${r.value.toLocaleString()}점`;
   if (kind === "growth") return growthText(l);
   if (kind === "adventure") return STAGE_NAMES[r.value] ?? `단계 ${r.value}`;
   if (RAIDS.includes(kind)) return r.frames == null ? "—" : raidTime(r.frames);   // 레이드는 빠른 순이라 기록 시간이 큰 값
@@ -979,6 +981,7 @@ function minSec(frames) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 function rankTime(kind, r, l) {
+  if (kind === "power") return growthText(l);
   if (kind === "madness") return l.honor ?? `처치 ${r.value}번`;   // 꿈의 심연 칭호 (서버 madness_honor)
   if (RAIDS.includes(kind)) return `처치 ${r.value}번`;
   if (r.frames == null) return "";
@@ -1022,7 +1025,7 @@ function rankRow(tpl, r, l) {
 }
 
 const RAID_NAME = { talos: "탈로스의 배양실", urd: "우르드의 샘", madness: "꿈의 심연", kraken: "크라켄", dudael: "두다엘" };
-const PLAIN_RANKS = [["growth", "성장", "승급 · 돌파 · 레벨"], ["adventure", "모험", "메인 시나리오 진행"], ["wave", "무한대전", "막아 낸 웨이브"]];
+const PLAIN_RANKS = [["power", "전투력", "능력치로 매긴 점수"], ["growth", "성장", "승급 · 돌파 · 레벨"], ["adventure", "모험", "메인 시나리오 진행"], ["wave", "무한대전", "막아 낸 웨이브"]];
 // 레이드 판 순서와 색
 const RAID_BOARD = [["talos", "214,132,84", TALOSES], ["urd", "108,196,160", URDS], ["madness", "160,112,220", MADNESSES], ["kraken", "86,150,220", KRAKENS], ["dudael", "232,206,140", DUDAELS]];
 const BOARD_KINDS = [...PLAIN_RANKS.map((p) => p[0]), ...RAID_BOARD.flatMap((r) => r[2])];
@@ -1124,7 +1127,7 @@ async function showBoard() {
 async function showRanking() {
   const seq = ++rankSeq;
   const diffGroup = raidOf(rankKind);
-  const plainKind = rankKind === "growth" || rankKind === "adventure";
+  const plainKind = rankKind === "power" || rankKind === "growth" || rankKind === "adventure";
   $("#rank-title").textContent = rankTitle(rankKind);
   $("#ranking").classList.toggle("raid", RAIDS.includes(rankKind));
   for (const g of document.querySelectorAll(".rank-diff")) {

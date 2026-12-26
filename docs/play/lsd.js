@@ -422,7 +422,8 @@ export const INVITE = {
   OPEN: 1,          // 쓰는 칸 수. 운영 지시 #427 로 서버 유저는 한 명만 — 나머지 칸은 런처가 비운다
   ID_MAX: 9999999,
   BODY_ACTOR: 262,  // 한손 262+k, 쌍수 265+k
-  HERO_MAX: 75,     // 직업 주인공 액터 1–75 (95 몬스터 주인공은 초대 대상이 아니다)
+  HERO_MAX: 75,     // 직업 주인공 액터 1–75
+  MONSTER: 95,      // 몬스터 주인공 액터 (운영 지시 #985 부터 초대할 수 있다)
 };
 
 const sint = (d, k) => {
@@ -467,7 +468,7 @@ export function inviteOf(b) {
     .map((c) => ({ id: c.id, fights: Math.min(1_000_000, Math.max(0, c.fights)) }));
   let card = null;
   const a = array(top.get(0x6c) ?? new Uint8Array([0])).get(s.leader_actor);
-  if (s.leader_actor >= 1 && s.leader_actor <= INVITE.HERO_MAX && s.job && s.job !== "monster" && a) {
+  if (((s.leader_actor >= 1 && s.leader_actor <= INVITE.HERO_MAX) || s.leader_actor === INVITE.MONSTER) && s.job && a) {
     const eq = u16s(a.get(0x3d));
     card = {
       v: 1, actor: s.leader_actor, level: s.level, name: s.leader.name, title: s.leader.title,
