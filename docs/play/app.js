@@ -931,7 +931,6 @@ const STAGE_NAMES = [
   "우라노스 처치", "에피소드2 쉐도우 처치", "에피소드2 수호 골렘 처치", "에피소드2 카르도어 처치",
   "에피소드3 대천사 처치", "에피소드3 문지기 처치", "에피소드3 카오스 처치", "에피소드3 엔딩",
 ];
-const STAT_ROW = (l) => [["HP", 0], ["공", 2], ["방", 3], ["정", 4], ["민", 5]].map(([n, i]) => { const s = document.createElement("span"); s.textContent = `${n} ${l.stats[i].toLocaleString()}`; return s; });
 const RANKS = {
   power: "모든 캐릭터 중 직업마다 가장 높은 캐릭터 하나씩, 전투력 점수가 높은 순입니다. 55레벨 기본 능력치의 평균이 1,000점입니다. 공격력과 정신력 중 높은 쪽 40%, HP 20%, 방어력 15%, 민첩성 15%, MP 5%, 공격력과 정신력 중 낮은 쪽 5%로 매깁니다. 장비와 각인은 들어가고, 시간이 지나면 풀리는 버프와 변신은 뺍니다.",
   growth: "모든 캐릭터 중 직업마다 가장 높은 캐릭터 하나씩, 승급, 돌파, 레벨이 높은 순입니다. 같으면 더 짧은 플레이 시간에 달성한 순입니다. 달성 시간은 달성한 뒤 처음 저장한 세이브의 플레이 시간입니다.",
@@ -1003,12 +1002,6 @@ function rankRow(tpl, r, l) {
   nickLine(li.querySelector(".nick-line"), r);
   li.querySelector(".who-line").textContent = lookLine(l);
   li.querySelector(".val").textContent = rankValue(rankKind, r, l);
-  if (rankKind === "power" && l.stats) {
-    const st = document.createElement("span");
-    st.className = "stat-line";
-    st.append(...STAT_ROW(l));
-    li.querySelector(".who-line").after(st);
-  }
   li.querySelector(".time").textContent = rankTime(rankKind, r, l);
   if (rankKind === "madness" && l.honor_pure) {
     const pure = document.createElement("small");
