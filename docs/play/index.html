@@ -417,7 +417,9 @@ li .info { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; 
 #rank-board h2, #rank-detail h2 { margin: 0; }
 #rank-board h2 { font-size: 14px; font-weight: 500; color: var(--muted); margin: 8px 0 10px; }
 #rank-board h3 { margin: 0; font-family: var(--serif); font-size: 18px; }
-#rank-board .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#rank-board .g3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stat-line span { white-space: nowrap; }
+.stat-line { display: inline-flex; flex-wrap: wrap; gap: 0 10px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; }
 #rank-board .tap { display: block; width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; border-radius: 16px; border: 1px solid var(--line);
   background: linear-gradient(160deg, rgba(217,168,78,.10), transparent 60%), var(--panel); padding: 14px 14px 10px; transition: transform .15s, border-color .15s; }
 #rank-board .tap:hover { border-color: rgba(217,168,78,.5); transform: translateY(-2px); }
@@ -869,6 +871,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
 .install .text { flex: 1 1 100%; }
 .install .btn { min-height: 40px; padding: 0 14px; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; }
 .install .close { color: var(--muted); }
+@media (max-width:600px){.stat-line{display:inline-grid;grid-template-columns:auto auto;gap:0 10px;justify-content:start}.stat-line span:first-child{grid-column:1/-1}#rank-podium .stat-line{font-size:12px;justify-content:center;gap:0 6px}}
 </style>
 </head>
 <body>
@@ -953,6 +956,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
             <span id="pf-nick"></span>
             <span id="pf-rep"></span>
             <dl class="pf-ranks" id="pf-ranks" hidden>
+              <div><dt>전투력</dt><dd id="pf-rank-power"></dd></div>
               <div><dt>성장</dt><dd id="pf-rank-growth"></dd></div>
               <div><dt>모험</dt><dd id="pf-rank-adventure"></dd></div>
               <div><dt>무한대전</dt><dd id="pf-rank-wave"></dd></div>
@@ -999,7 +1003,7 @@ dialog.confirm::backdrop { background: rgba(5, 6, 9, 0.65); }
   </header>
   <main class="rank-main">
     <div id="rank-board" hidden>
-      <h2>성장 · 모험 · 무한대전</h2>
+      <h2>전투력 · 성장 · 모험 · 무한대전</h2>
       <div class="g3" id="rank-plain"></div>
       <h2>레이드</h2>
       <div id="rank-raidboard"></div>
