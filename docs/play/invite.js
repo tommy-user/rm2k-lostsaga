@@ -12,6 +12,12 @@ export function curveAt(rows, level) {
   });
 }
 
+// 몬스터 주인공(액터 95)의 기술 중 초대 동료에게 주지 않는 것 (운영 지시 #985). 필드에서 «내 주인공» 을 옮기거나 모습을 바꾸거나,
+// 원래 주인공 액터에게만 걸려 동료가 쓰면 MP 만 나가는 것: 언써몬 268, 높이·낮게 날기 272·273·3703·3704, 흑마 탑승·하차 274·275,
+// 아이언골렘 소환 277, 데빌귀환 279, 차원의문 281, 마족의 본성 290.
+const MONSTER_ACTOR = 95;
+const MONSTER_SELF_SKILLS = new Set([268, 272, 273, 274, 275, 277, 279, 281, 290, 3703, 3704]);
+
 // inv: 서버의 대기 초대 {id, card, level, owner_nickname}, entry: actors.json 의 그 주인공 액터 줄, look: resolveLook 한 모습.
 // 곡선을 모르면(옛 actors.json) null — 그 초대는 쓰지 않고 다음 기회로 미룬다.
 export function prepareInvite(inv, entry, look) {
@@ -33,7 +39,7 @@ export function prepareInvite(inv, entry, look) {
     face: look.face,
     faceIndex: look.faceIndex,
     mods: card.mods.map((m, k) => base[k] + m - 1),
-    skills: card.skills,
+    skills: Number(card.actor) === MONSTER_ACTOR ? card.skills.filter((s) => !MONSTER_SELF_SKILLS.has(s)) : card.skills,
     equips: card.equips,
     dual: !!entry[6],
   };
