@@ -1045,7 +1045,6 @@ const ILLUST_FACE = {
 };
 const ILLUST_F = new Set([2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 30, 31, 32, 33, 34, 36, 37, 75]);
 const illustOf = (l) => (l.job === "monster" ? "monster" : `${l.job}_${ILLUST_F.has(Number(l.actor)) ? "f" : "m"}`);
-const CROWN = '<svg viewBox="0 0 26 17" aria-hidden="true"><path d="M2 15 1 4l6.5 4.5L13 1l5.5 7.5L25 4l-1 11z" fill="#F0C764" stroke="#5a3d0c" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="11" r="1.7" fill="#B5342F"/></svg>';
 
 // 첫 화면 칸 하나: 1·2·3위. 내 순위는 showBoard 가 그 아래 작게 적는다
 function boardCell(kind, res) {
@@ -1077,8 +1076,7 @@ function boardCell(kind, res) {
   art.alt = "";
   drawFace(art, looks[0]);
   who.append(el("b", null, rows[0].nickname), el("span", "big", value(0)));
-  crest.innerHTML = CROWN;
-  crest.prepend(art);
+  crest.append(art, el("i", "medal", 1));
   if (id in ILLUST_FACE) {
     const back = el("span", "hero"), pic = el("img");
     pic.alt = "";
