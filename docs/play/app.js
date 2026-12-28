@@ -19,10 +19,11 @@ const KRAKENS = ["kraken", "kraken_hard", "kraken_veryhard"];
 const MADNESSES = ["madness", "madness_hard", "madness_veryhard"];   // 꿈의 심연 (운영 지시 #580). 노멀 칭호는 madness 에만
 const DUDAELS = ["dudael", "dudael_hard", "dudael_veryhard"];   // 두다엘 노멀은 원래 종류 이름 "dudael" 그대로
 const TALOSES = ["talos_normal", "talos_hard", "talos_veryhard"];   // 탈로스의 배양실 (운영 지시 #921)
-const DIFF_KINDS = { talos: TALOSES, urd: URDS, madness: MADNESSES, kraken: KRAKENS, dudael: DUDAELS };
+// 레이드 순서: 최근에 나온 것(= 센 것)부터. 새 레이드는 맨 앞에 (운영 지시 #1043)
+const DIFF_KINDS = { talos: TALOSES, urd: URDS, dudael: DUDAELS, madness: MADNESSES, kraken: KRAKENS };
 const DIFF_NAME = Object.fromEntries(Object.values(DIFF_KINDS).flatMap((ks) => ks.map((k, i) => [k, ["노멀", "하드", "베리하드"][i]])));
 const raidOf = (kind) => Object.keys(DIFF_KINDS).find((r) => DIFF_KINDS[r].includes(kind)) ?? kind;
-const RAIDS = [...TALOSES, ...URDS, ...DUDAELS, ...MADNESSES, ...KRAKENS];
+const RAIDS = Object.values(DIFF_KINDS).flat();
 const RAID_SHORT = {};
 
 const $ = (s) => document.querySelector(s);
@@ -1029,9 +1030,9 @@ function rankRow(tpl, r, l) {
 
 const RAID_NAME = { talos: "탈로스의 배양실", urd: "우르드의 샘", madness: "꿈의 심연", kraken: "크라켄", dudael: "두다엘" };
 const PLAIN_RANKS = [["power", "전투력", "능력치로 매긴 점수"], ["growth", "성장", "승급 · 돌파 · 레벨"], ["adventure", "모험", "메인 시나리오 진행"], ["wave", "무한대전", "막아 낸 웨이브"], ["invited", "파티 초대", "데려간 사람 수"]];
-// 레이드 판 순서와 색, 배경 그림(assets/img/raid/<id>.webp)에서 보일 높이(넓은 화면·휴대폰, %)
+// 레이드 판 순서(DIFF_KINDS 와 같게)와 색, 배경 그림(assets/img/raid/<id>.webp)에서 보일 높이(넓은 화면·휴대폰, %)
 const RAID_PIC_Y = { talos: [3, 5], urd: [84, 98], madness: [6, 5], kraken: [56, 67], dudael: [8, 9] };
-const RAID_BOARD = [["talos", "214,132,84", TALOSES], ["urd", "108,196,160", URDS], ["madness", "160,112,220", MADNESSES], ["kraken", "86,150,220", KRAKENS], ["dudael", "232,206,140", DUDAELS]];
+const RAID_BOARD = [["talos", "214,132,84", TALOSES], ["urd", "108,196,160", URDS], ["dudael", "232,206,140", DUDAELS], ["madness", "160,112,220", MADNESSES], ["kraken", "86,150,220", KRAKENS]];
 const BOARD_KINDS = [...PLAIN_RANKS.map((p) => p[0]), ...RAID_BOARD.flatMap((r) => r[2])];
 const rankTitle = (kind) => PLAIN_RANKS.find((p) => p[0] === kind)?.[1] ?? RAID_NAME[raidOf(kind)];
 
