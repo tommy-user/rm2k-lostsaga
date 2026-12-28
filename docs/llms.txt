@@ -1,0 +1,88 @@
+# 로스트사가 (LOST-SAGA Expansion Quest)
+
+> 히어로소프트가 RPG Maker 2000 으로 만든 한국어 싱글 판타지 RPG. 브라우저에서 바로 하거나 PC판을 받아 무료로 한다. 이 문서는 ChatGPT 같은 AI 가 유저의 질문에 답할 때 읽는 안내다. 기준 버전 v3.20.7 (2026-12-27).
+
+같은 이름의 온라인 대전 액션 게임 「로스트사가」와는 **다른 게임**이다. 그 게임의 영웅·장비·공략을 섞지 않는다.
+
+## AI 가 답할 때
+- 아래 "문서"에서 질문에 맞는 것을 열어 읽고 답한다. 한 문서에 없으면 다른 문서도 본다.
+- 문서에 없는 수치, 얻는 곳, 공략은 지어내지 않는다. "자료에 없다"고 말하고, 추천이나 추측이면 그렇다고 밝힌다.
+- `???` 와 "공개하지 않음"은 일부러 가린 내용이다. 짐작해서 채우지 않는다.
+- 지금 수치는 아이템·기술·몬스터 문서가 맞다. 패치 내역은 그때 바뀐 것만 적은 기록이라 예전 수치가 섞여 있다.
+- 이야기 뒷부분을 묻지 않았으면 먼저 말하지 않는다.
+- 장비를 추천할 때는 직업, 레벨, 승급 단계, 지금 장비를 먼저 묻는다. 착용할 수 있는 직업을 확인한다.
+- 문서를 열 수 없으면 열지 못했다고 말하고, 유저에게 그 문서의 주소를 직접 붙여 달라고 하거나 합본 파일을 올려 달라고 한다.
+- 유저가 쓴 말로 쉽게 답하고, 근거가 된 문서 주소를 붙인다.
+
+## 문서
+- [용어집](https://tommy-user.github.io/rm2k-lostsaga/ai/glossary.txt): 줄임말, 등급, 돈과 재료, 성장, 동료, 전투, 레이드, 인물 이름 풀이 (약 11KB)
+- [시작하기](https://tommy-user.github.io/rm2k-lostsaga/ai/start.txt): 웹판·PC판 실행, 업데이트, 세이브, 문의 (약 7KB)
+- [이야기와 시스템](https://tommy-user.github.io/rm2k-lostsaga/ai/system.txt): 줄거리, 승급, 전투, 상태이상, 동료, 아르바이트, 아지트, 이동, 무한대전 (약 10KB)
+- [직업: 워리어](https://tommy-user.github.io/rm2k-lostsaga/ai/class-warrior.txt): 카이져·피엘 승급과 기술 (약 8KB)
+- [직업: 클레릭](https://tommy-user.github.io/rm2k-lostsaga/ai/class-cleric.txt): 레인·루이체 승급과 기술 (약 10KB)
+- [직업: 프리스트](https://tommy-user.github.io/rm2k-lostsaga/ai/class-priest.txt): 아린·리안 승급과 기술 (약 14KB)
+- [직업: 테이머](https://tommy-user.github.io/rm2k-lostsaga/ai/class-tamer.txt): 크로노·루이 승급과 기술 (약 8KB)
+- [직업: 격투가](https://tommy-user.github.io/rm2k-lostsaga/ai/class-fighter.txt): 카론·메이 승급과 기술 (약 7KB)
+- [직업: 도적](https://tommy-user.github.io/rm2k-lostsaga/ai/class-thief.txt): 메테르·페이란 승급과 기술 (약 7KB)
+- [직업: 닌자](https://tommy-user.github.io/rm2k-lostsaga/ai/class-ninja.txt): 켈·은혜 승급과 기술 (약 9KB)
+- [직업: 위저드](https://tommy-user.github.io/rm2k-lostsaga/ai/class-wizard.txt): 로토·아이멜 승급과 기술 (약 34KB)
+- [직업: 요정](https://tommy-user.github.io/rm2k-lostsaga/ai/class-elf.txt): 에리나·린도르 승급과 기술 (약 19KB)
+- [직업: 군주](https://tommy-user.github.io/rm2k-lostsaga/ai/class-lord.txt): 카르온·제시나 승급과 기술 (약 9KB)
+- [직업: 네크로맨서](https://tommy-user.github.io/rm2k-lostsaga/ai/class-necro.txt): 테일즈·루나 승급과 기술 (약 7KB)
+- [직업: 안티프리스트](https://tommy-user.github.io/rm2k-lostsaga/ai/class-anti.txt): 하사드·로엔 승급과 기술 (약 10KB)
+- [직업: 몬스터](https://tommy-user.github.io/rm2k-lostsaga/ai/class-monster.txt): 헬케스트 진화와 기술 (약 12KB)
+- [직업별 성장](https://tommy-user.github.io/rm2k-lostsaga/ai/mastery.txt): 웨폰 마스터리, 신앙 서약, 기도, 소환 숙련, 문파 등 직업마다 다른 성장 (약 26KB)
+- [가디언과 맹약](https://tommy-user.github.io/rm2k-lostsaga/ai/guardians.txt): 가디언, 2인기, 베르츠, 몬스터 맹약 (약 66KB)
+- [무기 (노말·매직·레어)](https://tommy-user.github.io/rm2k-lostsaga/ai/weapons-basic.txt): 착용 직업, 능력치, 얻는 곳 (약 75KB)
+- [무기 (유니크·퀘스트)](https://tommy-user.github.io/rm2k-lostsaga/ai/weapons-special.txt): 착용 직업, 능력치, 특수 효과, 얻는 곳 (약 38KB)
+- [갑옷·방패·투구](https://tommy-user.github.io/rm2k-lostsaga/ai/armor.txt): 착용 직업, 능력치, 특수 효과, 얻는 곳 (약 68KB)
+- [장신구와 신급](https://tommy-user.github.io/rm2k-lostsaga/ai/accessories.txt): 착용 직업, 능력치, 특수 효과, 얻는 곳 (약 24KB)
+- [제작·마스터 장비](https://tommy-user.github.io/rm2k-lostsaga/ai/gear-craft-master.txt): 만드는 장비와 직업별 마스터 장비 (약 74KB)
+- [회복약·기술서·도구](https://tommy-user.github.io/rm2k-lostsaga/ai/consumables.txt): 효과와 얻는 곳 (약 64KB)
+- [재료와 기타 아이템](https://tommy-user.github.io/rm2k-lostsaga/ai/materials.txt): 쓰임과 얻는 곳 (약 54KB)
+- [각성·각인·세트·특수 효과](https://tommy-user.github.io/rm2k-lostsaga/ai/effects.txt): 각성 접두와 접미, 각인, 세트 효과, ◆ 효과 풀이 (약 39KB)
+- [제작법](https://tommy-user.github.io/rm2k-lostsaga/ai/recipes.txt): 만드는 사람별 재료 (약 18KB)
+- [몬스터와 던전](https://tommy-user.github.io/rm2k-lostsaga/ai/monsters.txt): 지역별 던전, 보스, 몬스터 능력치, 드롭, 나오는 맵 (약 76KB)
+- [패치 내역](https://tommy-user.github.io/rm2k-lostsaga/ai/patch.txt): 버전마다 바뀐 것 (약 98KB)
+- [합본](https://tommy-user.github.io/rm2k-lostsaga/llms-full.txt): 위 문서를 모두 이은 파일. 대화창에 올려서 쓸 때 받는다 (약 0.9MB)
+
+## 자주 쓰는 말
+- **이드**: 게임 돈. **캐쉬**: 무한대전·업적 보상으로 받는 점수 돈(실제 돈 아님).
+- **공 / 방 / 정 / 민**: 공격력 / 방어력 / 정신력 / 민첩. **MP 와 SP**는 같은 것.
+- **등급**: 표시 없음 노말, [Ｅ] 매직, [Ｒ] 레어, [Ｕ] 유니크, [Ｑ] 퀘스트, [Ｍ] 마스터, [Ｃ] 제작.
+- **◆이름**: 특수 효과. **+1~+4**: 강화 단계(재료는 니케의 수호, 장인은 나노무토·마나무토).
+- **승급**: Lv20에 1차, Lv30에 2차, 그 뒤 마스터. 레벨이 내려가는 대신 능력치와 기술을 얻는다.
+- **레벨 상한**: 보통 50, 마스터 주인공 55. 상한에서 **무한의 스크롤**로 레벨을 10 낮추고 스탯포인트를 더 모은다.
+- **각성**: 마스터 +4 장비에 패시브와 접두·접미를 붙이는 것. **각인**: 레이드 「꿈의 심연」 보상으로 주인공에게 붙는 효과.
+- **가디언**: 고용 동료. **2인기**: 가디언과 쓰는 합동 기술. **베르츠**: 영혼의 투구가 깨어난 동료. **맹약**: 몬스터를 동료로 삼는 기술.
+- **피로도**: 99가 되면 죽는다. 여관이나 아지트에서 쉬면 0이 된다.
+- **무한대전**: ESC 메뉴의 전투 모드 모음(Lv10부터). **레이드**: 노멀·하드·베리하드가 있는 큰 보스전 다섯 가지.
+
+## 직업과 주인공
+주인공을 고르면 직업이 정해진다. 화살표는 기본 → 1차 → 2차 → 마스터 이름이다.
+- **워리어**: 카이져 (워리어 → 브레이커 → 크러셔 → 히어로) / 피엘 (워리어 → 소드 스트라이커 → 블레이드 댄서 → 소드 마스터)
+- **클레릭**: 레인 (클레릭 → 팔라딘 → 홀리 나이트 → 크로스나이트) / 루이체 (클레릭 → 템플러 → 발키리 → 세라핌)
+- **프리스트**: 아린 (프리스트 → 하이 프리스트 → 인쿼지터 → 엔젤그라이언) / 리안 (프리스트 → 엑소시스트 → 퍼니셔 → 아크 저지)
+- **테이머**: 크로노 (테이머 → 비스트 헌터 → 휩 마스터 → 와일드 로드) / 루이 (테이머 → 테이밍 마스터 → 비스트킹 → 드루이드)
+- **격투가**: 카론 (격투가 → 권사 → 패권사 → 천권왕) / 메이 (격투가 → 유단자 → 몽크 마스터 → 파룡적왕)
+- **도적**: 메테르 (도적 → 레인저 → 시프마스터 → 블랙헌터) / 페이란 (도적 → 트릭스터 → 블레이드 스로어 → 나이트 스토커)
+- **닌자**: 켈 (닌자 → 일류닌자 → 쉐도우커츠 → 디스피어러) / 은혜 (닌자 → 쿠노이치 → 화영인 → 환월)
+- **위저드**: 로토 (위저드 → 하이 위저드 → 대마도사 → 매직 마스터) / 아이멜 (위저드 → 하이 위저드 → 대마도사 → 매직 마스터)
+- **요정**: 에리나 (요정 → 베인엘프 → 레딘엘프 → 하이엘프) / 린도르 (요정 → 베인엘프 → 레딘엘프 → 하이엘프)
+- **군주**: 카르온 (군주 → 리더 → 영주 → 크리엔드 황제) / 제시나 (군주 → 리더 → 영주 → 크리엔드 황제)
+- **네크로맨서**: 테일즈 (네크로맨서 → 본 콜러 → 리치 → 언데드 로드) / 루나 (네크로맨서 → 자밸러 → 다크마스터 → 헬마스터)
+- **안티프리스트**: 하사드 (안티프리스트 → 다크 프리스트 → 에이전트 → 데빌프리스트) / 로엔 (안티프리스트 → 사일런서 → 팬텀 → 나이트메어)
+- **몬스터**: 헬케스트 (슬라임 → 오크 → 쉐도우 → 다크나이트)
+
+## 이야기 순서
+1. 파트1: 태초의산에서 태어나 로그오브랜드에서 첫 의뢰를 해결하고 대륙으로 건너간다.
+2. 파트2: 크리엔드 토벌대에 들어가 반란군과 싸운다.
+3. 파트3: 로저스국 토너먼트를 거쳐 마왕들과 카오스에 맞선다.
+4. 파트4: 마스터의 시련을 넘고 크리엔드 궁성으로 간다.
+5. 파트5: 끊긴 기록 「로스트사가」를 찾는다. 에피소드1~3으로 이어진다.
+
+## 바로 가기
+- 웹판: https://tommy-user.github.io/rm2k-lostsaga/play/
+- PC판 받기: https://tommy-user.github.io/rm2k-lostsaga/download.html
+- 아이템 도감: https://tommy-user.github.io/rm2k-lostsaga/items.html
+- 버그 제보와 문의: https://tommy-user.github.io/rm2k-lostsaga/contact.html

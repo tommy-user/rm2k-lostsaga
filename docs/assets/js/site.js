@@ -10,7 +10,8 @@
     ["guardians.html", "가디언"],
     ["items.html", "아이템"],
     ["monsters.html", "몬스터 및 던전"],
-    ["spawns.html", "몬스터 찾기"]
+    ["spawns.html", "몬스터 찾기"],
+    ["ai.html", "AI에게 물어보기"]
   ];
   var here = location.pathname.split("/").pop() || "index.html";
   var inIntro = INTRO.some(function (p) { return p[0] === here; });
@@ -60,7 +61,7 @@
     foot.innerHTML =
       '<div class="foot__in">' +
       "<p>로스트사가 (LOST-SAGA Expansion Quest)<br>원작 히어로소프트. RPG Maker 2000.</p>" +
-      '<p><a href="download.html">다운로드</a> · <a href="' + CAFE + '" target="_blank" rel="noopener">게시판</a> · <a href="contact.html">문의</a> · <a href="privacy.html">개인정보처리방침</a></p></div>';
+      '<p><a href="download.html">다운로드</a> · <a href="' + CAFE + '" target="_blank" rel="noopener">게시판</a> · <a href="contact.html">문의</a> · <a href="ai.html">AI에게 물어보기</a> · <a href="privacy.html">개인정보처리방침</a></p></div>';
   }
 
   // 새 버전 알림: 다운로드 버튼을 누른 적 있는 방문자에게만, 그 뒤 정식 릴리즈가 나오면 머리 아래에 띄운다
