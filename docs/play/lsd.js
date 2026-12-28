@@ -65,6 +65,7 @@ const CLASSES = [
 ];
 const MONSTER = [959, 960];  // 진몬스터선택, 몬스터선택. 몬스터는 진화가 따로라 마스터(748)만 본다.
 const MASTER = 748;
+const MONSTER_LAST = 2120;  // 몬스터 마지막 진화 (초대 환산 레벨에서 2차와 같게 본다, 운영 지시 #1030)
 // 모험 단계: 이 스위치 가운데 가장 뒤의 것이 켜진 번째 (1부터). 이야기 순서다.
 export const STAGES = [367, 672, 732, 748, 1811, 1543, 1815, 1930, 1938, 1943, 2050, 2058, 2060, 2063];
 const VAR_BREAKTHROUGH = 44;  // 무한의 스크롤 돌파 횟수
@@ -150,6 +151,7 @@ export function parseLsd(b) {
       equips: eq ? Array.from({ length: Math.floor(eq.length / 2) }, (_, k) => eq[2 * k] | (eq[2 * k + 1] << 8)) : [],
     },
     job, promotion,
+    evolved: job === "monster" && on(MONSTER_LAST),
     breakthrough: Math.max(0, v(VAR_BREAKTHROUGH)),
     stage,
     wave: Math.max(0, v(VAR_WAVE)),
@@ -472,7 +474,7 @@ export function inviteOf(b) {
     const eq = u16s(a.get(0x3d));
     card = {
       v: 1, actor: s.leader_actor, level: s.level, name: s.leader.name, title: s.leader.title,
-      job: s.job, promotion: s.promotion,
+      job: s.job, promotion: s.promotion, evolved: s.evolved,
       sprite: s.leader.sprite, sprite_index: s.leader.sprite_index, face: s.leader.face, face_index: s.leader.face_index,
       mods: [0x21, 0x22, 0x29, 0x2a, 0x2b, 0x2c].map((k) => sint(a, k)),
       skills: u16s(a.get(0x34)),
