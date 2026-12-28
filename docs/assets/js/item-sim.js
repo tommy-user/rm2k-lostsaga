@@ -151,8 +151,8 @@
     // 세트: 같은 세트 장비를 낀 벌 수 (두 벌·세 벌은 합계, 한 벌짜리는 낀 것만으로)
     var sets = [], setSum = { hp: 0, mp: 0, atk: 0, def: 0, spi: 0, agi: 0 };
     sim.sets.forEach(function (st) {
-      var n = worn.filter(function (w) { return st.items.indexOf(w.gid) >= 0; }).length;
-      var b = st.one && n >= 1 ? st.one : n >= 3 && st.three ? st.three : n >= 2 && st.two ? st.two : null;
+      var n = worn.filter(function (w) { return st.items.indexOf(w.gid) >= 0 && !(w.slot === 1 && st.hand2 && st.hand2.indexOf(w.gid) < 0); }).length;   // 둘째 무기 칸의 세트 무기는 게임이 세지 않는다
+      var b = st.one && n >= 1 ? st.one : st.need && n >= st.need[1] ? st.three : st.need && n >= st.need[0] ? st.two : null;
       if (!n) return;
       sets.push({ st: st, n: n, b: b });
       if (b) Object.keys(b).forEach(function (k) { setSum[k] += b[k]; });
@@ -231,7 +231,7 @@
       var st = s.st, single = !!st.one;
       var b = s.b ? fmt(s.b) : "효과 없음";
       var label = single ? "장착" : s.n + "벌";
-      return '<li><b class="pixel">' + esc(st.name) + '</b> <span class="dim">' + label + ":</span> " + esc(b) + (single ? "" : ' <span class="dim small">(2벌 ' + esc(fmt(st.two)) + " / 3벌 " + esc(fmt(st.three)) + ")</span>") + "</li>";
+      return '<li><b class="pixel">' + esc(st.name) + '</b> <span class="dim">' + label + ":</span> " + esc(b) + (single ? "" : ' <span class="dim small">(' + st.need[0] + "벌 " + esc(fmt(st.two)) + " / " + st.need[1] + "벌 " + esc(fmt(st.three)) + ")</span>") + "</li>";
     });
     if (r.bow != null) setRows.push('<li><b class="pixel">' + esc(sim.bowSet.name) + '</b> <span class="dim">공격 +' + sim.bowSet.pct + "%:</span> 공격 +" + r.bow + "</li>");
     var specs = r.specs.map(function (s) {
