@@ -136,6 +136,7 @@ function request(main) {
       if (c.s) ids.add(`s${c.s}`);
       if (c.v) ids.add(`v${c.v[0]}`);
       if (c.vge) ids.add(`v${c.vge[0]}`);
+      if (c.vlt) ids.add(`v${c.vlt[0]}`);
     }
     for (const [, kind, n] of e.time ?? []) if (kind === "v") ids.add(`v${n}`);
   }
@@ -166,6 +167,7 @@ function active(e, main, party, V) {
     if (c.main) return c.main.includes(main);
     if (c.v) return V.get(`v${c.v[0]}`) === c.v[1];
     if (c.vge) return V.get(`v${c.vge[0]}`) >= c.vge[1];
+    if (c.vlt) return V.get(`v${c.vlt[0]}`) < c.vlt[1];
     if (c.equip) return party.some((a) => a.equip?.includes(c.equip));
     if (c.wear) return c.wear[1].includes(main) && !!party.find((a) => a.id === main)?.equip?.includes(c.wear[0]);
     if (c.set) {
