@@ -3,85 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI에게 물어보기 | 로스트사가</title>
-<meta name="description" content="ChatGPT 같은 AI에 링크를 붙여 넣고 로스트사가를 물어보는 방법.">
-<!-- seo -->
+<title>로스트사가 자료 목록</title>
+<meta name="description" content="로스트사가 용어, 직업, 아이템, 제작법, 몬스터, 패치 내역 글 자료.">
 <link rel="canonical" href="https://tommy-user.github.io/rm2k-lostsaga/ai.html">
-<meta name="robots" content="index,follow">
 <link rel="alternate" type="text/plain" title="AI용 안내 (llms.txt)" href="https://tommy-user.github.io/rm2k-lostsaga/llms.txt">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="로스트사가">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="AI에게 물어보기 | 로스트사가">
-<meta property="og:description" content="ChatGPT 같은 AI에 링크를 붙여 넣고 로스트사가를 물어보는 방법.">
-<meta property="og:url" content="https://tommy-user.github.io/rm2k-lostsaga/ai.html">
-<meta property="og:image" content="https://tommy-user.github.io/rm2k-lostsaga/assets/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI에게 물어보기 | 로스트사가">
-<meta name="twitter:description" content="ChatGPT 같은 AI에 링크를 붙여 넣고 로스트사가를 물어보는 방법.">
-<meta name="twitter:image" content="https://tommy-user.github.io/rm2k-lostsaga/assets/img/og.png">
-<!-- /seo -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" type="image/png" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/pages.css">
-<style>
-.ask { max-width: 760px; }
-.ask h2 { margin: 40px 0 12px; }
-.ask h2:first-child { margin-top: 0; }
-.ask__box { width: 100%; min-height: 13rem; resize: vertical; font: inherit; line-height: 1.7; color: var(--ink); background: rgba(9, 14, 40, .8); border: 1px solid var(--gold); border-radius: 3px; padding: 14px; }
-.ask__act { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
-.ask li { margin: .45em 0; }
-.ask li a { overflow-wrap: anywhere; }
-</style>
+<style>body { max-width: 760px; margin: 24px auto; padding: 0 16px; font: 16px/1.7 sans-serif; }</style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로</a>
-<header id="gnb"></header>
-
-<main id="main">
-  <section class="page-head">
-    <img class="page-head__bg px" src="assets/img/pic/rogers.png" alt="">
-    <div class="wrap">
-      <h1>AI에게 물어보기</h1>
-      <p>ChatGPT에 붙여 넣고 로스트사가를 물어본다.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap ask">
-      <h2>붙여 넣을 글</h2>
-      <textarea class="ask__box" rows="7" id="ask-text" aria-label="AI에 붙여 넣을 글">https://tommy-user.github.io/rm2k-lostsaga/ai.html
-이 링크를 먼저 읽고, 필요한 문서를 열어서 로스트사가 질문에 답해 줘.
-
-질문: </textarea>
-      <div class="ask__act">
-        <button class="btn btn--gold" type="button" id="ask-copy">복사</button>
-        <a class="btn" id="ask-open" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT에서 열기</a>
-        <span class="dim" id="ask-done" role="status"></span>
-      </div>
-      <p class="dim">질문까지 적고 누르면 된다. 웹 검색을 쓸 수 있는 AI여야 링크를 읽는다.</p>
-
-      <h2>이런 것을 물어볼 수 있다</h2>
-      <ul>
-        <li>워리어 Lv30인데 다음에 어떤 무기를 구하면 좋을까?</li>
-        <li>니케의 수호는 어디에 쓰고 어디서 얻어?</li>
-        <li>아이템 설명의 공, 방, 필중은 무슨 뜻이야?</li>
-        <li>크로스나이트는 어떤 기술을 배워?</li>
-      </ul>
-
-      <h2>링크를 못 읽을 때</h2>
-      <p><a href="llms-full.txt" download="lostsaga.txt">전체 자료 파일</a>을 받아 대화에 올린다. 아래에서 필요한 문서만 받아 올려도 된다.</p>
-
-      <h2>문서</h2>
-      <ul>
-        <li><a href="llms.txt">안내와 목차 (llms.txt)</a></li>
+<h1>로스트사가 자료 목록</h1>
+<p>AI가 읽는 글 자료다. 안내와 용어집을 먼저 읽고, 질문에 맞는 문서를 연다. <a href="./">로스트사가 홈</a></p>
+<ul>
+        <li><a href="llms.txt">안내와 목차</a></li>
 <!-- ai-docs -->
         <li><a href="ai/glossary.txt">용어집</a> <span class="dim">줄임말, 등급, 돈과 재료, 성장, 동료, 전투, 레이드, 인물 이름 풀이</span></li>
         <li><a href="ai/start.txt">시작하기</a> <span class="dim">웹판·PC판 실행, 업데이트, 세이브, 문의</span></li>
@@ -113,26 +46,7 @@
         <li><a href="ai/monsters.txt">몬스터와 던전</a> <span class="dim">지역별 던전, 보스, 몬스터 능력치, 드롭, 나오는 맵</span></li>
         <li><a href="ai/patch.txt">패치 내역</a> <span class="dim">버전마다 바뀐 것</span></li>
 <!-- /ai-docs -->
-      </ul>
-      <p class="dim">AI가 틀리게 답할 수도 있다. 정확한 수치는 <a href="items.html">아이템</a>, <a href="monsters.html">몬스터 및 던전</a>에서 본다.</p>
-    </div>
-  </section>
-</main>
-
-<footer id="foot"></footer>
-<script src="assets/js/site.js"></script>
-<script>
-(function () {
-  var box = document.getElementById("ask-text");
-  var done = document.getElementById("ask-done");
-  var open = document.getElementById("ask-open");
-  document.getElementById("ask-copy").addEventListener("click", function () {
-    function ok() { done.textContent = "복사했습니다"; }
-    function old() { box.focus(); box.select(); if (document.execCommand("copy")) ok(); else done.textContent = "글을 길게 눌러 복사해 주세요"; }
-    if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(ok, old); else old();
-  });
-  open.addEventListener("click", function () { open.href = "https://chatgpt.com/?q=" + encodeURIComponent(box.value); });
-})();
-</script>
+        <li><a href="llms-full.txt">전체를 합친 파일</a></li>
+</ul>
 </body>
 </html>
