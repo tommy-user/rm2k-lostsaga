@@ -2,7 +2,7 @@
 import { SaveSync, readLocalSaves, getVersionInfo } from "./sync.js";
 import { parseLsd, renameLeader, clearParallelCE, setVariable, forPc, VAR_TODAY, nameNormal, NAME_CHARS, NAME_MAX, inviteCells, writeInvites, canWriteInvites, INVITE } from "./lsd.js";
 import { prepareInvite } from "./invite.js";
-import { testPending, addTestInvite, canInviteLevel, INVITE_LEVEL_GAP } from "./test-invite.js";
+import { testPending, addTestInvite, canInviteLevel, inviteFrom, INVITE_LEVEL_GAP } from "./test-invite.js";
 import { registerWorker, prepareFiles, preloadGraphics, installPreload } from "./files.js";
 import { JOBS, PROMOTIONS, resolveLook, actorEntry, drawSprite, drawFace, clearArt, lookLine, growthText, playTime } from "./look.js";
 import { createPad } from "./pad.js";
@@ -639,7 +639,7 @@ const INVITE_ERRORS = {
   too_many: "오늘은 더 초대할 수 없습니다.",
   no_card: "초대할 수 없는 캐릭터입니다.",
   no_owner: "초대할 수 없는 캐릭터입니다.",
-  level_gap: `내 레벨 +${INVITE_LEVEL_GAP} 까지만 초대할 수 있습니다.`,
+  level_gap: `승급 단계까지 더해 내 레벨 +${INVITE_LEVEL_GAP} 까지만 초대할 수 있습니다.`,
 };
 
 const invitesBySlot = new Map();  // 슬롯 → 세이브 사본에 써 넣을 초대 (초대 번호 순, writeInvites 가 받는 모양)
@@ -790,10 +790,10 @@ async function openInvite(publicId, nickname) {
       const waiting = testId ? waitingTest.get(s.slot) ?? [] : pending.filter((p) => p.run_id === runs[i]);
       const fill = inviteFill(s.bytes, waiting);
       const writable = canWriteInvites(s.bytes);
-      const gap = !canInviteLevel(card.card.level, s.sum.level);
+      const gap = !canInviteLevel(card.card, s.sum);
       li.dataset.slot = s.slot;
       li.querySelector(".pick-name").textContent = `슬롯 ${s.slot} · ${sl[i].name || who(s.sum)} Lv${s.sum.level}`;
-      li.querySelector(".pick-sub").textContent = !backed ? "백업 전" : same ? "같은 플레이" : gap ? `Lv${card.card.level - INVITE_LEVEL_GAP} 부터 초대` : !writable ? "한 번 저장한 뒤 들어옴" : fill >= INVITE.OPEN ? `초대 칸 ${INVITE.OPEN}/${INVITE.OPEN} · 지금 동료와 바꿈` : `초대 칸 ${fill}/${INVITE.OPEN}`;
+      li.querySelector(".pick-sub").textContent = !backed ? "백업 전" : same ? "같은 플레이" : gap ? `${inviteFrom(card.card, s.sum)} 부터 초대` : !writable ? "한 번 저장한 뒤 들어옴" : fill >= INVITE.OPEN ? `초대 칸 ${INVITE.OPEN}/${INVITE.OPEN} · 지금 동료와 바꿈` : `초대 칸 ${fill}/${INVITE.OPEN}`;
       li.querySelector(".tag").hidden = true;
       drawSprite(li.querySelector("img.px"), sl[i]);
       if (backed && !same && !gap && (!testId || writable)) {
@@ -815,7 +815,7 @@ async function openInvite(publicId, nickname) {
         if (testId) {
           // 서버에는 아무것도 만들지 않는다. 이 브라우저의 테스트 칸에만 적고, 게임을 켤 때 세이브 사본에 써 넣는다.
           const host = saves.find((x) => x.slot === slot);
-          if (!addTestInvite(localStorage, testId, slot, { card: card.card, owner_nickname: nickname }, host?.sum.level)) {
+          if (!addTestInvite(localStorage, testId, slot, { card: card.card, owner_nickname: nickname }, host.sum)) {
             msg.className = "sheet-msg err";
             msg.textContent = INVITE_ERRORS.level_gap;
             ok.disabled = false;

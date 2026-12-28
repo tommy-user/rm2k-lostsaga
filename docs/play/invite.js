@@ -23,7 +23,7 @@ const MONSTER_SELF_SKILLS = new Set([268, 272, 273, 274, 275, 277, 279, 281, 290
 export function prepareInvite(inv, entry, look) {
   const card = inv.card;
   if (!entry?.[7]) return null;
-  // 레벨: 초대할 때 서버가 정한 값 (카드 레벨 그대로. 내 주인공 + 5 보다 높은 캐릭터는 서버가 초대를 거절한다). 그 레벨의 곡선 값을 쓴다.
+  // 레벨: 초대할 때 서버가 정한 값 (카드 레벨 그대로. 환산 레벨이 내 주인공 + 5 보다 높은 캐릭터는 서버가 초대를 거절한다). 그 레벨의 곡선 값을 쓴다.
   const level = Math.max(1, Number(inv.level) || Number(card.level) || 1);
   const base = curveAt(entry[7], level);
   return {
