@@ -7720,6 +7720,435 @@
       ]
     },
     {
+      "key": "sun-isle",
+      "name": "서쪽 모래섬",
+      "desc": "오아시스 서쪽 끝의 뱃사공 아딜이 공짜로 태워 준다. 옛날에 해가 떨어진 섬이라 아직도 뜨겁다.",
+      "dungeons": [
+        {
+          "name": "바깥 모래밭",
+          "floors": null,
+          "desc": "배가 닿는 모래밭. 녹아서 유리가 된 모래가 서쪽으로 이어진다.",
+          "maps": [
+            1191,
+            1194
+          ]
+        },
+        {
+          "name": "타 버린 숲",
+          "floors": null,
+          "desc": "숯이 된 물푸레나무 숲.",
+          "maps": [
+            1192,
+            1195
+          ]
+        },
+        {
+          "name": "떨어진 해의 제단",
+          "floors": null,
+          "desc": "섬 서쪽 끝 구덩이에 있는 제단.",
+          "boss": "???",
+          "maps": [
+            1193,
+            1196
+          ]
+        }
+      ],
+      "monsters": [
+        {
+          "enemyId": 4842,
+          "name": "케라스테스",
+          "img": "Monster/SI1_케라스테스.png",
+          "hp": 2600,
+          "atk": 320,
+          "def": 90,
+          "spi": 120,
+          "agi": 420,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 1107,
+              "name": "필살기법서",
+              "prob": 5,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4843,
+          "name": "케라스테스 리더",
+          "img": "Monster/SI1_케라스테스.png",
+          "hp": 3250,
+          "atk": 352,
+          "def": 90,
+          "spi": 120,
+          "agi": 420,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 1107,
+              "name": "필살기법서",
+              "prob": 10,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4844,
+          "name": "미르메콜레온",
+          "img": "Monster/SI1_미르메콜레온.png",
+          "hp": 3400,
+          "atk": 400,
+          "def": 160,
+          "spi": 80,
+          "agi": 220,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 1108,
+              "name": "필살기법서",
+              "prob": 5,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4845,
+          "name": "미르메콜레온 리더",
+          "img": "Monster/SI1_미르메콜레온.png",
+          "hp": 4250,
+          "atk": 440,
+          "def": 160,
+          "spi": 80,
+          "agi": 220,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 1108,
+              "name": "필살기법서",
+              "prob": 10,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4846,
+          "name": "히알로스",
+          "img": "Monster/SI1_히알로스.png",
+          "hp": 4200,
+          "atk": 300,
+          "def": 400,
+          "spi": 60,
+          "agi": 120,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 1074,
+              "name": "저주받은주문서",
+              "prob": 3,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4847,
+          "name": "히알로스 리더",
+          "img": "Monster/SI1_히알로스.png",
+          "hp": 5250,
+          "atk": 330,
+          "def": 400,
+          "spi": 60,
+          "agi": 120,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 1074,
+              "name": "저주받은주문서",
+              "prob": 6,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4848,
+          "name": "기가스",
+          "img": "Monster/SI1_기가스.png",
+          "hp": 3600,
+          "atk": 380,
+          "def": 150,
+          "spi": 100,
+          "agi": 240,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 1077,
+              "name": "축복받은 주문서",
+              "prob": 6,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4849,
+          "name": "기가스 리더",
+          "img": "Monster/SI1_기가스.png",
+          "hp": 4500,
+          "atk": 418,
+          "def": 150,
+          "spi": 100,
+          "agi": 240,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 1077,
+              "name": "축복받은 주문서",
+              "prob": 12,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4850,
+          "name": "멜리아",
+          "img": "Monster/SI1_멜리아.png",
+          "hp": 2800,
+          "atk": 220,
+          "def": 120,
+          "spi": 450,
+          "agi": 380,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 1109,
+              "name": "필살기법서",
+              "prob": 5,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4851,
+          "name": "멜리아 리더",
+          "img": "Monster/SI1_멜리아.png",
+          "hp": 3500,
+          "atk": 242,
+          "def": 120,
+          "spi": 450,
+          "agi": 380,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 1109,
+              "name": "필살기법서",
+              "prob": 10,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4852,
+          "name": "포이닉스",
+          "img": "Monster/SI1_포이닉스.png",
+          "hp": 2600,
+          "atk": 300,
+          "def": 90,
+          "spi": 420,
+          "agi": 460,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 1065,
+              "name": "저주받은가죽갑옷",
+              "prob": 10,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4853,
+          "name": "포이닉스 리더",
+          "img": "Monster/SI1_포이닉스.png",
+          "hp": 3250,
+          "atk": 330,
+          "def": 90,
+          "spi": 420,
+          "agi": 460,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 1065,
+              "name": "저주받은가죽갑옷",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4854,
+          "name": "에리니스",
+          "img": "Monster/SI1_에리니스.png",
+          "hp": 3000,
+          "atk": 330,
+          "def": 100,
+          "spi": 500,
+          "agi": 480,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 1110,
+              "name": "필살기법서",
+              "prob": 5,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4855,
+          "name": "에리니스 리더",
+          "img": "Monster/SI1_에리니스.png",
+          "hp": 3750,
+          "atk": 363,
+          "def": 100,
+          "spi": 500,
+          "agi": 480,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 1110,
+              "name": "필살기법서",
+              "prob": 10,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4856,
+          "name": "재가 된 마법사",
+          "img": "Monster/SI1_재가된마법사.png",
+          "hp": 2400,
+          "atk": 180,
+          "def": 80,
+          "spi": 560,
+          "agi": 300,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 1066,
+              "name": "저주받은로브",
+              "prob": 10,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4857,
+          "name": "재가 된 마법사 리더",
+          "img": "Monster/SI1_재가된마법사.png",
+          "hp": 3000,
+          "atk": 198,
+          "def": 80,
+          "spi": 560,
+          "agi": 300,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 1066,
+              "name": "저주받은로브",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "sun-isle"
+          ],
+          "secret": false
+        }
+      ]
+    },
+    {
       "key": "uranos",
       "name": "우라노스섬",
       "desc": "카오스의 친우이자 또 다른 초즌 우라노스가 봉인된 섬. 칠리마을 비행소에서 마스터만 표를 살 수 있다.",
@@ -10714,6 +11143,1222 @@
       ]
     },
     {
+      "key": "svart",
+      "name": "스바르트알프헤임",
+      "desc": "Lv15 이 넘으면 로저스 중앙광장에서 편지를 받는다. 고대숲에서 다크엘프 에다를 만나 갈라진 고목 너머로 간다. 되크 마을의 샘을 정화하면 상점·여관·장인이 열린다.",
+      "dungeons": [
+        {
+          "name": "검은 버섯숲",
+          "floors": "검은 버섯숲·버섯굴",
+          "desc": "갈라진 고목을 지나면 나오는 숲. 되크 마을로 이어진다.",
+          "boss": "???",
+          "maps": [
+            1028,
+            1030,
+            1083,
+            1084
+          ]
+        },
+        {
+          "name": "뿌리 계곡",
+          "floors": "뿌리 계곡·갉힌 뿌리굴",
+          "desc": "마을 수비전을 마친 뒤 되크 마을에서 나간다. 보스를 이기면 캠프가 생긴다.",
+          "boss": "???",
+          "maps": [
+            1043,
+            1047,
+            1049,
+            1050
+          ]
+        },
+        {
+          "name": "빛 없는 늪",
+          "floors": null,
+          "desc": "갉힌 뿌리굴 너머의 늪.",
+          "boss": "???",
+          "maps": [
+            1044,
+            1051
+          ]
+        },
+        {
+          "name": "검은 가지길",
+          "floors": "검은 가지길·뿌리 무녀의 제단",
+          "desc": "늪에서 성채로 올라가는 길.",
+          "boss": "???",
+          "maps": [
+            1045,
+            1048,
+            1052,
+            1063
+          ]
+        },
+        {
+          "name": "알베리히의 성채",
+          "floors": null,
+          "desc": "제단 위쪽의 성채.",
+          "boss": "???",
+          "maps": [
+            1046,
+            1064
+          ]
+        },
+        {
+          "name": "우르드의 샘",
+          "floors": "네 번째 레이드",
+          "desc": "성채까지 마친 뒤 되크 마을에서 들어간다. 노멀·하드·베리하드가 있다.",
+          "boss": "???",
+          "maps": [
+            1053
+          ]
+        }
+      ],
+      "monsters": [
+        {
+          "enemyId": 3931,
+          "name": "포자 버섯",
+          "img": "Monster/CX1_포자버섯.png",
+          "hp": 160,
+          "atk": 50,
+          "def": 15,
+          "spi": 30,
+          "agi": 60,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7155,
+              "name": "포자 주머니",
+              "prob": 40,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 3937,
+          "name": "포자 버섯 리더",
+          "img": "Monster/CX1_포자버섯.png",
+          "hp": 240,
+          "atk": 50,
+          "def": 15,
+          "spi": 30,
+          "agi": 60,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7155,
+              "name": "포자 주머니",
+              "prob": 40,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 3932,
+          "name": "등불 나방",
+          "img": "Monster/CX1_등불나방.png",
+          "hp": 140,
+          "atk": 55,
+          "def": 10,
+          "spi": 40,
+          "agi": 140,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7156,
+              "name": "등불 날개가루",
+              "prob": 40,
+              "god": false
+            },
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 3938,
+          "name": "등불 나방 리더",
+          "img": "Monster/CX1_등불나방.png",
+          "hp": 210,
+          "atk": 55,
+          "def": 10,
+          "spi": 40,
+          "agi": 140,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7156,
+              "name": "등불 날개가루",
+              "prob": 40,
+              "god": false
+            },
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 3933,
+          "name": "진액 덩어리",
+          "img": "Monster/CX1_진액덩어리.png",
+          "hp": 260,
+          "atk": 60,
+          "def": 25,
+          "spi": 20,
+          "agi": 30,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7157,
+              "name": "검은 진액",
+              "prob": 40,
+              "god": false
+            },
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 3939,
+          "name": "진액 덩어리 리더",
+          "img": "Monster/CX1_진액덩어리.png",
+          "hp": 390,
+          "atk": 60,
+          "def": 25,
+          "spi": 20,
+          "agi": 30,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7157,
+              "name": "검은 진액",
+              "prob": 40,
+              "god": false
+            },
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 3934,
+          "name": "작은 진액",
+          "img": "Monster/CX1_진액덩어리.png",
+          "hp": 80,
+          "atk": 35,
+          "def": 10,
+          "spi": 10,
+          "agi": 30,
+          "boss": false,
+          "hue": 330,
+          "st": [],
+          "drops": [],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 3935,
+          "name": "뿌리 묶인 척후",
+          "img": "Monster/CX1_뿌리척후.png",
+          "hp": 220,
+          "atk": 75,
+          "def": 20,
+          "spi": 30,
+          "agi": 160,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7158,
+              "name": "붉은 뿌리 가닥",
+              "prob": 40,
+              "god": false
+            },
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 3940,
+          "name": "뿌리 묶인 척후 리더",
+          "img": "Monster/CX1_뿌리척후.png",
+          "hp": 330,
+          "atk": 75,
+          "def": 20,
+          "spi": 30,
+          "agi": 160,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7158,
+              "name": "붉은 뿌리 가닥",
+              "prob": 40,
+              "god": false
+            },
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4021,
+          "name": "머쉬룸 나이트",
+          "img": "Monster/CX1_머쉬룸킹.png",
+          "hp": 1100,
+          "atk": 220,
+          "def": 300,
+          "spi": 80,
+          "agi": 140,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4042,
+          "name": "머쉬룸 나이트 리더",
+          "img": "Monster/CX1_머쉬룸킹.png",
+          "hp": 1375,
+          "atk": 275,
+          "def": 300,
+          "spi": 80,
+          "agi": 140,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4022,
+          "name": "머쉬룸 매지션",
+          "img": "Monster/CX1_포자버섯.png",
+          "hp": 700,
+          "atk": 110,
+          "def": 110,
+          "spi": 300,
+          "agi": 150,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4121,
+          "name": "머쉬룸 매지션 리더",
+          "img": "Monster/CX1_포자버섯.png",
+          "hp": 875,
+          "atk": 137,
+          "def": 110,
+          "spi": 300,
+          "agi": 150,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4023,
+          "name": "그림자 사슴",
+          "img": "Monster/DA1_그림자사슴.png",
+          "hp": 900,
+          "atk": 270,
+          "def": 140,
+          "spi": 100,
+          "agi": 380,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4043,
+          "name": "그림자 사슴 리더",
+          "img": "Monster/DA1_그림자사슴.png",
+          "hp": 1125,
+          "atk": 337,
+          "def": 140,
+          "spi": 100,
+          "agi": 380,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4024,
+          "name": "뿌리 묶인 궁수",
+          "img": "Monster/DA1_뿌리묶인궁수.png",
+          "hp": 800,
+          "atk": 280,
+          "def": 130,
+          "spi": 130,
+          "agi": 280,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4122,
+          "name": "뿌리 묶인 궁수 리더",
+          "img": "Monster/DA1_뿌리묶인궁수.png",
+          "hp": 1000,
+          "atk": 350,
+          "def": 130,
+          "spi": 130,
+          "agi": 280,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4025,
+          "name": "껍질 갑충",
+          "img": "Monster/DA1_껍질갑충.png",
+          "hp": 1000,
+          "atk": 230,
+          "def": 500,
+          "spi": 60,
+          "agi": 110,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4044,
+          "name": "껍질 갑충 리더",
+          "img": "Monster/DA1_껍질갑충.png",
+          "hp": 1250,
+          "atk": 287,
+          "def": 500,
+          "spi": 60,
+          "agi": 110,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4027,
+          "name": "포자 버섯 무리",
+          "img": "Monster/CX1_포자버섯.png",
+          "hp": 650,
+          "atk": 210,
+          "def": 110,
+          "spi": 190,
+          "agi": 110,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4123,
+          "name": "포자 버섯 무리 리더",
+          "img": "Monster/CX1_포자버섯.png",
+          "hp": 812,
+          "atk": 262,
+          "def": 110,
+          "spi": 190,
+          "agi": 110,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4030,
+          "name": "늪 진액",
+          "img": "Monster/DA1_늪진액.png",
+          "hp": 1600,
+          "atk": 270,
+          "def": 400,
+          "spi": 100,
+          "agi": 80,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4047,
+          "name": "늪 진액 리더",
+          "img": "Monster/DA1_늪진액.png",
+          "hp": 2000,
+          "atk": 337,
+          "def": 400,
+          "spi": 100,
+          "agi": 80,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4031,
+          "name": "뿌리 묶인 주술사",
+          "img": "Monster/DA1_뿌리묶인주술사.png",
+          "hp": 900,
+          "atk": 140,
+          "def": 140,
+          "spi": 380,
+          "agi": 200,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4125,
+          "name": "뿌리 묶인 주술사 리더",
+          "img": "Monster/DA1_뿌리묶인주술사.png",
+          "hp": 1125,
+          "atk": 175,
+          "def": 140,
+          "spi": 380,
+          "agi": 200,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4032,
+          "name": "가시 까마귀",
+          "img": "Monster/DA1_가시까마귀.png",
+          "hp": 1000,
+          "atk": 340,
+          "def": 130,
+          "spi": 130,
+          "agi": 430,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4048,
+          "name": "가시 까마귀 리더",
+          "img": "Monster/DA1_가시까마귀.png",
+          "hp": 1250,
+          "atk": 425,
+          "def": 130,
+          "spi": 130,
+          "agi": 430,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4033,
+          "name": "가지 갑충",
+          "img": "Monster/DA1_가지갑충.png",
+          "hp": 1200,
+          "atk": 260,
+          "def": 580,
+          "spi": 80,
+          "agi": 120,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4049,
+          "name": "가지 갑충 리더",
+          "img": "Monster/DA1_가지갑충.png",
+          "hp": 1500,
+          "atk": 325,
+          "def": 580,
+          "spi": 80,
+          "agi": 120,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4034,
+          "name": "뿌리 묶인 명궁",
+          "img": "Monster/DA1_뿌리묶인궁수.png",
+          "hp": 1000,
+          "atk": 350,
+          "def": 160,
+          "spi": 160,
+          "agi": 340,
+          "boss": false,
+          "hue": 25,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4126,
+          "name": "뿌리 묶인 명궁 리더",
+          "img": "Monster/DA1_뿌리묶인궁수.png",
+          "hp": 1250,
+          "atk": 437,
+          "def": 160,
+          "spi": 160,
+          "agi": 340,
+          "boss": false,
+          "leader": true,
+          "hue": 25,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4035,
+          "name": "뿌리 거인",
+          "img": "Monster/DA1_뿌리거인.png",
+          "hp": 2600,
+          "atk": 320,
+          "def": 220,
+          "spi": 50,
+          "agi": 150,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4050,
+          "name": "뿌리 거인 리더",
+          "img": "Monster/DA1_뿌리거인.png",
+          "hp": 3250,
+          "atk": 400,
+          "def": 220,
+          "spi": 50,
+          "agi": 150,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4036,
+          "name": "뿌리 묶인 대주술사",
+          "img": "Monster/DA1_뿌리묶인주술사.png",
+          "hp": 1100,
+          "atk": 160,
+          "def": 160,
+          "spi": 430,
+          "agi": 220,
+          "boss": false,
+          "hue": 340,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4111,
+          "name": "뿌리 묶인 대주술사 리더",
+          "img": "Monster/DA1_뿌리묶인주술사.png",
+          "hp": 1375,
+          "atk": 200,
+          "def": 160,
+          "spi": 430,
+          "agi": 220,
+          "boss": false,
+          "leader": true,
+          "hue": 340,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4037,
+          "name": "밤그림자 사슴",
+          "img": "Monster/DA1_그림자사슴.png",
+          "hp": 1300,
+          "atk": 350,
+          "def": 180,
+          "spi": 120,
+          "agi": 460,
+          "boss": false,
+          "hue": 330,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4127,
+          "name": "밤그림자 사슴 리더",
+          "img": "Monster/DA1_그림자사슴.png",
+          "hp": 1625,
+          "atk": 437,
+          "def": 180,
+          "spi": 120,
+          "agi": 460,
+          "boss": false,
+          "leader": true,
+          "hue": 330,
+          "st": [],
+          "drops": [
+            {
+              "id": 7151,
+              "name": "이계신의 파편",
+              "prob": 20,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4038,
+          "name": "성채 근위",
+          "img": "Monster/DA1_성채근위.png",
+          "hp": 3600,
+          "atk": 380,
+          "def": 260,
+          "spi": 160,
+          "agi": 260,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4112,
+          "name": "성채 근위 리더",
+          "img": "Monster/DA1_성채근위.png",
+          "hp": 4500,
+          "atk": 475,
+          "def": 260,
+          "spi": 160,
+          "agi": 260,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4039,
+          "name": "정예 척후",
+          "img": "Monster/CX1_뿌리척후.png",
+          "hp": 3000,
+          "atk": 370,
+          "def": 200,
+          "spi": 150,
+          "agi": 440,
+          "boss": false,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4128,
+          "name": "정예 척후 리더",
+          "img": "Monster/CX1_뿌리척후.png",
+          "hp": 3750,
+          "atk": 462,
+          "def": 200,
+          "spi": 150,
+          "agi": 440,
+          "boss": false,
+          "leader": true,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4040,
+          "name": "정예 궁수",
+          "img": "Monster/DA1_뿌리묶인궁수.png",
+          "hp": 3100,
+          "atk": 360,
+          "def": 200,
+          "spi": 180,
+          "agi": 380,
+          "boss": false,
+          "hue": 300,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4113,
+          "name": "정예 궁수 리더",
+          "img": "Monster/DA1_뿌리묶인궁수.png",
+          "hp": 3875,
+          "atk": 450,
+          "def": 200,
+          "spi": 180,
+          "agi": 380,
+          "boss": false,
+          "leader": true,
+          "hue": 300,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4041,
+          "name": "정예 주술사",
+          "img": "Monster/DA1_뿌리묶인주술사.png",
+          "hp": 3000,
+          "atk": 200,
+          "def": 200,
+          "spi": 400,
+          "agi": 260,
+          "boss": false,
+          "hue": 320,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        },
+        {
+          "enemyId": 4129,
+          "name": "정예 주술사 리더",
+          "img": "Monster/DA1_뿌리묶인주술사.png",
+          "hp": 3750,
+          "atk": 250,
+          "def": 200,
+          "spi": 400,
+          "agi": 260,
+          "boss": false,
+          "leader": true,
+          "hue": 320,
+          "st": [],
+          "drops": [
+            {
+              "id": 4612,
+              "name": "세계수의 이슬",
+              "prob": 15,
+              "god": false
+            }
+          ],
+          "places": [
+            "svart"
+          ],
+          "secret": false
+        }
+      ]
+    },
+    {
       "key": "chaos-land",
       "name": "봉인의 빙묘·혼돈의 땅",
       "desc": "얼음성 비문 아래 죽음을 잠재운 무덤과, 요정족숲 옛 신전 문 너머 이공간 위에 떠 있는 옛 신의 땅. (에피소드3)",
@@ -11396,6 +13041,16 @@
             165,
             462
           ]
+        },
+        {
+          "name": "???",
+          "floors": "다섯 번째 레이드",
+          "boss": "???",
+          "maps": [
+            1177,
+            1178
+          ],
+          "desc": "???"
         }
       ],
       "monsters": []
@@ -13040,880 +14695,6 @@
       ]
     },
     {
-      "enemyId": 1918,
-      "name": "떨어진 수호 석상",
-      "img": "Monster/AH1_statue.png",
-      "hp": 6000,
-      "atk": 120,
-      "def": 280,
-      "spi": 260,
-      "agi": 150,
-      "boss": true,
-      "title": "떨어진 하늘섬의 수호자",
-      "where": "떨어진 하늘섬 신전 터",
-      "region": "sea",
-      "secret": true,
-      "desc": "",
-      "drops": [
-        {
-          "id": 3786,
-          "name": "떨어진 별의 핵",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [
-        "sea"
-      ],
-      "st": [
-        [
-          0,
-          [
-            "화상",
-            "석화"
-          ]
-        ],
-        [
-          1,
-          [
-            "피로",
-            "허약",
-            "망각",
-            "둔화"
-          ]
-        ],
-        [
-          5,
-          [
-            "중독"
-          ]
-        ],
-        [
-          10,
-          [
-            "출혈",
-            "침식"
-          ]
-        ],
-        [
-          20,
-          [
-            "맹목",
-            "폭주",
-            "마비"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 2045,
-      "name": "붉은수염 두목",
-      "img": "Monster/AH1_redbeard.png",
-      "hp": 9000,
-      "atk": 350,
-      "def": 260,
-      "spi": 200,
-      "agi": 260,
-      "boss": true,
-      "title": "해적 소굴의 두목",
-      "where": "해적 소굴 붉은수염의 방",
-      "region": "sea",
-      "secret": true,
-      "desc": "",
-      "drops": [
-        {
-          "id": 3787,
-          "name": "붉은수염의 커틀러스",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [
-        "sea"
-      ],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 1904,
-      "name": "심해 아귀",
-      "img": "Monster/AH1_angler.png",
-      "hp": 4500,
-      "atk": 220,
-      "def": 200,
-      "spi": 180,
-      "agi": 120,
-      "boss": true,
-      "title": "난파선 암초의 주인",
-      "where": "난파선 암초 은빛 갈매기호",
-      "region": "sea",
-      "secret": true,
-      "desc": "",
-      "drops": [
-        {
-          "id": 3784,
-          "name": "아귀의 미끼등",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [
-        "sea"
-      ],
-      "st": []
-    },
-    {
-      "enemyId": 1911,
-      "name": "폭풍 하피 여왕",
-      "img": "Monster/AH1_queen.png",
-      "hp": 6000,
-      "atk": 260,
-      "def": 200,
-      "spi": 240,
-      "agi": 260,
-      "boss": true,
-      "title": "꺼진 등대의 주인",
-      "where": "꺼진 등대 꼭대기",
-      "region": "sea",
-      "secret": true,
-      "desc": "",
-      "drops": [
-        {
-          "id": 3785,
-          "name": "깨진 렌즈의 관",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [
-        "sea"
-      ],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 1925,
-      "name": "유령 선장",
-      "img": "Monster/AI1_유령선장.png",
-      "hp": 13000,
-      "atk": 380,
-      "def": 270,
-      "spi": 300,
-      "agi": 270,
-      "boss": true,
-      "title": "유령선의 선장",
-      "where": "유령선 선장실",
-      "region": "sea",
-      "secret": true,
-      "desc": "",
-      "drops": [
-        {
-          "id": 3803,
-          "name": "유령 선장의 삼각모",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 1957,
-      "name": "해일의 히드라",
-      "img": "Monster/페드라.PNG",
-      "hp": 10000,
-      "atk": 400,
-      "def": 290,
-      "spi": 280,
-      "agi": 300,
-      "boss": true,
-      "hue": 340,
-      "title": "물시계탑의 주인",
-      "where": "물시계탑 꼭대기",
-      "region": "sea",
-      "secret": true,
-      "desc": "",
-      "drops": [
-        {
-          "id": 3852,
-          "name": "해일 비늘 방패",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [
-        "sea"
-      ],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 1981,
-      "name": "크라켄",
-      "img": "Monster/AK1_크라켄.png",
-      "hp": 24000,
-      "atk": 860,
-      "def": 460,
-      "spi": 650,
-      "agi": 600,
-      "boss": true,
-      "title": "가장 먼 바다의 주인",
-      "where": "크라켄 해역",
-      "region": "sea",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [],
-      "st": [
-        [
-          0,
-          [
-            "화상",
-            "석화"
-          ]
-        ],
-        [
-          1,
-          [
-            "피로",
-            "허약",
-            "망각",
-            "둔화"
-          ]
-        ],
-        [
-          5,
-          [
-            "중독",
-            "봉쇄"
-          ]
-        ],
-        [
-          10,
-          [
-            "출혈",
-            "침식"
-          ]
-        ],
-        [
-          20,
-          [
-            "맹목",
-            "봉인",
-            "침묵",
-            "폭주",
-            "혼란",
-            "수면",
-            "마비",
-            "공포"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 2731,
-      "name": "광기의 전도자",
-      "img": "Monster/apostle-of-madness.png",
-      "hp": 12000,
-      "atk": 420,
-      "def": 360,
-      "spi": 420,
-      "agi": 380,
-      "boss": true,
-      "title": "연구원의 꿈",
-      "where": "꿈의 심연 · 발표장의 꿈",
-      "region": "new-continent",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [],
-      "st": [
-        [
-          1,
-          [
-            "피로",
-            "허약",
-            "망각",
-            "둔화"
-          ]
-        ],
-        [
-          5,
-          [
-            "봉쇄"
-          ]
-        ],
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          20,
-          [
-            "맹목",
-            "봉인",
-            "폭주",
-            "공포"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 2734,
-      "name": "그날의 늑대 우두머리",
-      "img": "Monster/madness_wolf.png",
-      "hp": 6000,
-      "atk": 430,
-      "def": 280,
-      "spi": 240,
-      "agi": 440,
-      "boss": true,
-      "hue": 330,
-      "title": "그라나 주민의 꿈",
-      "where": "꿈의 심연 · 그라나 집의 꿈",
-      "region": "new-continent",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 2740,
-      "name": "대장을 벤 오크",
-      "img": "Monster/madness_orc.png",
-      "hp": 6500,
-      "atk": 440,
-      "def": 300,
-      "spi": 180,
-      "agi": 280,
-      "boss": true,
-      "hue": 300,
-      "title": "피의 꿈",
-      "where": "꿈의 심연 · 성문의 꿈",
-      "region": "new-continent",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 2741,
-      "name": "무너진 벽돌",
-      "img": "Monster/golem_warrier.png",
-      "hp": 4200,
-      "atk": 390,
-      "def": 420,
-      "spi": 200,
-      "agi": 180,
-      "boss": true,
-      "hue": 200,
-      "title": "돌의 꿈",
-      "where": "꿈의 심연 · 칠리 벽의 꿈",
-      "region": "new-continent",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 2742,
-      "name": "빈 책",
-      "img": "Monster/golem_mage.png",
-      "hp": 3000,
-      "atk": 300,
-      "def": 220,
-      "spi": 440,
-      "agi": 360,
-      "boss": true,
-      "hue": 260,
-      "title": "속삭임의 꿈",
-      "where": "꿈의 심연 · 끝없는 서고의 꿈",
-      "region": "new-continent",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 2743,
-      "name": "얼굴 없는 신하",
-      "img": "Monster/madness_warrior.png",
-      "hp": 3600,
-      "atk": 400,
-      "def": 280,
-      "spi": 300,
-      "agi": 340,
-      "boss": true,
-      "hue": 200,
-      "title": "눈의 꿈",
-      "where": "꿈의 심연 · 왕좌실의 꿈",
-      "region": "new-continent",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [],
-      "st": [
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 2744,
-      "name": "카이져의 그림자",
-      "img": "Monster/BJ1_그림자_warrior_m.png",
-      "hp": 40000,
-      "atk": 440,
-      "def": 330,
-      "spi": 330,
-      "agi": 380,
-      "boss": true,
-      "title": "주인공의 꿈",
-      "where": "꿈의 심연 · 아이의 꿈",
-      "region": "new-continent",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [],
-      "st": [
-        [
-          1,
-          [
-            "피로",
-            "허약",
-            "망각",
-            "둔화"
-          ]
-        ],
-        [
-          5,
-          [
-            "봉쇄"
-          ]
-        ],
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          20,
-          [
-            "맹목",
-            "봉인",
-            "폭주",
-            "공포"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 3607,
-      "name": "폭풍의 엘리우드",
-      "img": "Monster/CM1_폭풍의엘리우드.png",
-      "hp": 17000,
-      "atk": 620,
-      "def": 300,
-      "spi": 360,
-      "agi": 420,
-      "boss": true,
-      "title": "폭풍층의 우두머리",
-      "where": "하늘고래 테바 · 폭풍층 위",
-      "region": "teba",
-      "secret": true,
-      "desc": "",
-      "drops": [
-        {
-          "id": 1937,
-          "name": "하늘의 결정",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [
-        "teba"
-      ],
-      "st": [
-        [
-          0,
-          [
-            "석화"
-          ]
-        ],
-        [
-          5,
-          [
-            "봉쇄"
-          ]
-        ],
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          20,
-          [
-            "폭주",
-            "혼란",
-            "수면",
-            "마비"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 3661,
-      "name": "검은 막 날개",
-      "img": "Monster/CO1_검은막날개.png",
-      "hp": 21000,
-      "atk": 660,
-      "def": 330,
-      "spi": 400,
-      "agi": 380,
-      "boss": true,
-      "title": "고래 날개를 붙잡은 것",
-      "where": "하늘고래 테바 · 오른 날개 뿌리",
-      "region": "teba",
-      "secret": true,
-      "desc": "",
-      "drops": [
-        {
-          "id": 1937,
-          "name": "하늘의 결정",
-          "prob": 100,
-          "god": false
-        }
-      ],
-      "places": [
-        "teba"
-      ],
-      "st": [
-        [
-          0,
-          [
-            "석화"
-          ]
-        ],
-        [
-          5,
-          [
-            "봉쇄"
-          ]
-        ],
-        [
-          15,
-          [
-            "화상"
-          ]
-        ],
-        [
-          20,
-          [
-            "폭주",
-            "혼란",
-            "수면",
-            "마비"
-          ]
-        ],
-        [
-          25,
-          [
-            "중독"
-          ]
-        ],
-        [
-          30,
-          [
-            "출혈",
-            "침식"
-          ]
-        ]
-      ]
-    },
-    {
-      "enemyId": 3751,
-      "name": "천마룡 네필",
-      "img": "Monster/CR1_천마룡.png",
-      "hp": 50000,
-      "atk": 820,
-      "def": 460,
-      "spi": 650,
-      "agi": 520,
-      "boss": true,
-      "title": "두다엘의 주인",
-      "where": "두다엘",
-      "region": "teba",
-      "secret": true,
-      "desc": "",
-      "drops": [],
-      "places": [
-        "teba"
-      ],
-      "st": [
-        [
-          0,
-          [
-            "화상",
-            "석화"
-          ]
-        ],
-        [
-          1,
-          [
-            "피로",
-            "허약",
-            "망각",
-            "둔화"
-          ]
-        ],
-        [
-          5,
-          [
-            "중독",
-            "봉쇄"
-          ]
-        ],
-        [
-          10,
-          [
-            "출혈",
-            "침식"
-          ]
-        ],
-        [
-          20,
-          [
-            "폭주",
-            "혼란",
-            "수면",
-            "마비",
-            "공포"
-          ]
-        ]
-      ]
-    },
-    {
       "enemyId": 1217,
       "name": "아누비스",
       "img": "Monster/K1_아누비스.png",
@@ -13966,6 +14747,1467 @@
         "desert"
       ],
       "secret": false
+    },
+    {
+      "enemyId": 1918,
+      "name": "떨어진 수호 석상",
+      "img": "Monster/AH1_statue.png",
+      "hp": 6000,
+      "atk": 120,
+      "def": 280,
+      "spi": 260,
+      "agi": 150,
+      "boss": true,
+      "title": "떨어진 하늘섬의 수호자",
+      "where": "떨어진 하늘섬 신전 터",
+      "region": "sea",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "화상",
+            "석화"
+          ]
+        ],
+        [
+          1,
+          [
+            "피로",
+            "허약",
+            "망각",
+            "둔화"
+          ]
+        ],
+        [
+          5,
+          [
+            "중독"
+          ]
+        ],
+        [
+          10,
+          [
+            "출혈",
+            "침식"
+          ]
+        ],
+        [
+          20,
+          [
+            "맹목",
+            "폭주",
+            "마비"
+          ]
+        ]
+      ],
+      "drops": [
+        {
+          "id": 3786,
+          "name": "떨어진 별의 핵",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "sea"
+      ]
+    },
+    {
+      "enemyId": 2045,
+      "name": "붉은수염 두목",
+      "img": "Monster/AH1_redbeard.png",
+      "hp": 9000,
+      "atk": 350,
+      "def": 260,
+      "spi": 200,
+      "agi": 260,
+      "boss": true,
+      "title": "해적 소굴의 두목",
+      "where": "해적 소굴 붉은수염의 방",
+      "region": "sea",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [
+        {
+          "id": 3787,
+          "name": "붉은수염의 커틀러스",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "sea"
+      ]
+    },
+    {
+      "enemyId": 1904,
+      "name": "심해 아귀",
+      "img": "Monster/AH1_angler.png",
+      "hp": 4500,
+      "atk": 220,
+      "def": 200,
+      "spi": 180,
+      "agi": 120,
+      "boss": true,
+      "title": "난파선 암초의 주인",
+      "where": "난파선 암초 은빛 갈매기호",
+      "region": "sea",
+      "secret": true,
+      "desc": "",
+      "st": [],
+      "drops": [
+        {
+          "id": 3784,
+          "name": "아귀의 미끼등",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "sea"
+      ]
+    },
+    {
+      "enemyId": 1911,
+      "name": "폭풍 하피 여왕",
+      "img": "Monster/AH1_queen.png",
+      "hp": 6000,
+      "atk": 260,
+      "def": 200,
+      "spi": 240,
+      "agi": 260,
+      "boss": true,
+      "title": "꺼진 등대의 주인",
+      "where": "꺼진 등대 꼭대기",
+      "region": "sea",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [
+        {
+          "id": 3785,
+          "name": "깨진 렌즈의 관",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "sea"
+      ]
+    },
+    {
+      "enemyId": 1925,
+      "name": "유령 선장",
+      "img": "Monster/AI1_유령선장.png",
+      "hp": 13000,
+      "atk": 380,
+      "def": 270,
+      "spi": 300,
+      "agi": 270,
+      "boss": true,
+      "title": "유령선의 선장",
+      "where": "유령선 선장실",
+      "region": "sea",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [
+        {
+          "id": 3803,
+          "name": "유령 선장의 삼각모",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": []
+    },
+    {
+      "enemyId": 1957,
+      "name": "해일의 히드라",
+      "img": "Monster/페드라.PNG",
+      "hp": 10000,
+      "atk": 400,
+      "def": 290,
+      "spi": 280,
+      "agi": 300,
+      "boss": true,
+      "hue": 340,
+      "title": "물시계탑의 주인",
+      "where": "물시계탑 꼭대기",
+      "region": "sea",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [
+        {
+          "id": 3852,
+          "name": "해일 비늘 방패",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "sea"
+      ]
+    },
+    {
+      "enemyId": 1981,
+      "name": "크라켄",
+      "img": "Monster/AK1_크라켄.png",
+      "hp": 24000,
+      "atk": 860,
+      "def": 460,
+      "spi": 650,
+      "agi": 600,
+      "boss": true,
+      "title": "가장 먼 바다의 주인",
+      "where": "크라켄 해역",
+      "region": "sea",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "화상",
+            "석화"
+          ]
+        ],
+        [
+          1,
+          [
+            "피로",
+            "허약",
+            "망각",
+            "둔화"
+          ]
+        ],
+        [
+          5,
+          [
+            "중독",
+            "봉쇄"
+          ]
+        ],
+        [
+          10,
+          [
+            "출혈",
+            "침식"
+          ]
+        ],
+        [
+          20,
+          [
+            "맹목",
+            "봉인",
+            "침묵",
+            "폭주",
+            "혼란",
+            "수면",
+            "마비",
+            "공포"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
+    },
+    {
+      "enemyId": 3607,
+      "name": "폭풍의 엘리우드",
+      "img": "Monster/CM1_폭풍의엘리우드.png",
+      "hp": 17000,
+      "atk": 620,
+      "def": 300,
+      "spi": 360,
+      "agi": 420,
+      "boss": true,
+      "title": "폭풍층의 우두머리",
+      "where": "하늘고래 테바 · 폭풍층 위",
+      "region": "teba",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "석화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [
+        {
+          "id": 1937,
+          "name": "하늘의 결정",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "teba"
+      ]
+    },
+    {
+      "enemyId": 3661,
+      "name": "검은 막 날개",
+      "img": "Monster/CO1_검은막날개.png",
+      "hp": 21000,
+      "atk": 660,
+      "def": 330,
+      "spi": 400,
+      "agi": 380,
+      "boss": true,
+      "title": "고래 날개를 붙잡은 것",
+      "where": "하늘고래 테바 · 오른 날개 뿌리",
+      "region": "teba",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "석화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [
+        {
+          "id": 1937,
+          "name": "하늘의 결정",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "teba"
+      ]
+    },
+    {
+      "enemyId": 3751,
+      "name": "천마룡 네필",
+      "img": "Monster/CR1_천마룡.png",
+      "hp": 50000,
+      "atk": 820,
+      "def": 460,
+      "spi": 650,
+      "agi": 520,
+      "boss": true,
+      "title": "두다엘의 주인",
+      "where": "두다엘",
+      "region": "teba",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "화상",
+            "석화"
+          ]
+        ],
+        [
+          1,
+          [
+            "피로",
+            "허약",
+            "망각",
+            "둔화"
+          ]
+        ],
+        [
+          5,
+          [
+            "중독",
+            "봉쇄"
+          ]
+        ],
+        [
+          10,
+          [
+            "출혈",
+            "침식"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비",
+            "공포"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "teba"
+      ]
+    },
+    {
+      "enemyId": 2731,
+      "name": "광기의 전도자",
+      "img": "Monster/apostle-of-madness.png",
+      "hp": 12000,
+      "atk": 420,
+      "def": 360,
+      "spi": 420,
+      "agi": 380,
+      "boss": true,
+      "title": "연구원의 꿈",
+      "where": "꿈의 심연 · 발표장의 꿈",
+      "region": "new-continent",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          1,
+          [
+            "피로",
+            "허약",
+            "망각",
+            "둔화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "맹목",
+            "봉인",
+            "폭주",
+            "공포"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
+    },
+    {
+      "enemyId": 2734,
+      "name": "그날의 늑대 우두머리",
+      "img": "Monster/madness_wolf.png",
+      "hp": 6000,
+      "atk": 430,
+      "def": 280,
+      "spi": 240,
+      "agi": 440,
+      "boss": true,
+      "hue": 330,
+      "title": "그라나 주민의 꿈",
+      "where": "꿈의 심연 · 그라나 집의 꿈",
+      "region": "new-continent",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
+    },
+    {
+      "enemyId": 2740,
+      "name": "대장을 벤 오크",
+      "img": "Monster/madness_orc.png",
+      "hp": 6500,
+      "atk": 440,
+      "def": 300,
+      "spi": 180,
+      "agi": 280,
+      "boss": true,
+      "hue": 300,
+      "title": "피의 꿈",
+      "where": "꿈의 심연 · 성문의 꿈",
+      "region": "new-continent",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
+    },
+    {
+      "enemyId": 2741,
+      "name": "무너진 벽돌",
+      "img": "Monster/golem_warrier.png",
+      "hp": 4200,
+      "atk": 390,
+      "def": 420,
+      "spi": 200,
+      "agi": 180,
+      "boss": true,
+      "hue": 200,
+      "title": "돌의 꿈",
+      "where": "꿈의 심연 · 칠리 벽의 꿈",
+      "region": "new-continent",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
+    },
+    {
+      "enemyId": 2742,
+      "name": "빈 책",
+      "img": "Monster/golem_mage.png",
+      "hp": 3000,
+      "atk": 300,
+      "def": 220,
+      "spi": 440,
+      "agi": 360,
+      "boss": true,
+      "hue": 260,
+      "title": "속삭임의 꿈",
+      "where": "꿈의 심연 · 끝없는 서고의 꿈",
+      "region": "new-continent",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
+    },
+    {
+      "enemyId": 2743,
+      "name": "얼굴 없는 신하",
+      "img": "Monster/madness_warrior.png",
+      "hp": 3600,
+      "atk": 400,
+      "def": 280,
+      "spi": 300,
+      "agi": 340,
+      "boss": true,
+      "hue": 200,
+      "title": "눈의 꿈",
+      "where": "꿈의 심연 · 왕좌실의 꿈",
+      "region": "new-continent",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
+    },
+    {
+      "enemyId": 2744,
+      "name": "카이져의 그림자",
+      "img": "Monster/BJ1_그림자_warrior_m.png",
+      "hp": 40000,
+      "atk": 440,
+      "def": 330,
+      "spi": 330,
+      "agi": 380,
+      "boss": true,
+      "title": "주인공의 꿈",
+      "where": "꿈의 심연 · 아이의 꿈",
+      "region": "new-continent",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          1,
+          [
+            "피로",
+            "허약",
+            "망각",
+            "둔화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "맹목",
+            "봉인",
+            "폭주",
+            "공포"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
+    },
+    {
+      "enemyId": 3936,
+      "name": "머쉬룸 킹",
+      "img": "Monster/CX1_머쉬룸킹.png",
+      "hp": 4000,
+      "atk": 120,
+      "def": 40,
+      "spi": 60,
+      "agi": 50,
+      "boss": true,
+      "title": "버섯굴의 주인",
+      "where": "스바르트알프헤임 · 버섯굴",
+      "region": "svart",
+      "secret": true,
+      "desc": "",
+      "st": [],
+      "drops": [
+        {
+          "id": 7159,
+          "name": "버섯왕의 갓",
+          "prob": 100,
+          "god": false
+        }
+      ],
+      "places": [
+        "svart"
+      ]
+    },
+    {
+      "enemyId": 4114,
+      "name": "뿌리 거인 우두머리",
+      "img": "Monster/DA1_뿌리거인우두머리.png",
+      "hp": 8000,
+      "atk": 320,
+      "def": 250,
+      "spi": 80,
+      "agi": 150,
+      "boss": true,
+      "title": "첫 거점의 우두머리",
+      "where": "스바르트알프헤임 · 뿌리 계곡",
+      "region": "svart",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "석화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "svart"
+      ]
+    },
+    {
+      "enemyId": 4115,
+      "name": "니드호그",
+      "img": "Monster/DA1_니드호그.png",
+      "hp": 11000,
+      "atk": 350,
+      "def": 460,
+      "spi": 120,
+      "agi": 160,
+      "boss": true,
+      "title": "뿌리를 갉는 것",
+      "where": "스바르트알프헤임 · 갉힌 뿌리굴",
+      "region": "svart",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "석화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "svart"
+      ]
+    },
+    {
+      "enemyId": 4116,
+      "name": "등불 나방 여왕",
+      "img": "Monster/DA1_등불나방여왕.png",
+      "hp": 14000,
+      "atk": 300,
+      "def": 200,
+      "spi": 300,
+      "agi": 300,
+      "boss": true,
+      "title": "늪의 우두머리",
+      "where": "스바르트알프헤임 · 빛 없는 늪",
+      "region": "svart",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "석화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "svart"
+      ]
+    },
+    {
+      "enemyId": 4117,
+      "name": "베드르폴니르",
+      "img": "Monster/DA1_베드르폴니르.png",
+      "hp": 17000,
+      "atk": 400,
+      "def": 240,
+      "spi": 200,
+      "agi": 420,
+      "boss": true,
+      "title": "가지 위의 우두머리",
+      "where": "스바르트알프헤임 · 검은 가지길",
+      "region": "svart",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "석화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "svart"
+      ]
+    },
+    {
+      "enemyId": 4118,
+      "name": "뿌리 무녀",
+      "img": "Monster/DA1_뿌리무녀.png",
+      "hp": 19000,
+      "atk": 200,
+      "def": 260,
+      "spi": 420,
+      "agi": 260,
+      "boss": true,
+      "title": "제단의 주인",
+      "where": "스바르트알프헤임 · 뿌리 무녀의 제단",
+      "region": "svart",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "석화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "svart"
+      ]
+    },
+    {
+      "enemyId": 4119,
+      "name": "알베리히",
+      "img": "Monster/DA1_알베리히.png",
+      "hp": 42000,
+      "atk": 460,
+      "def": 320,
+      "spi": 300,
+      "agi": 320,
+      "boss": true,
+      "title": "성채의 주인",
+      "where": "스바르트알프헤임 · 알베리히의 성채",
+      "region": "svart",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "석화"
+          ]
+        ],
+        [
+          5,
+          [
+            "봉쇄"
+          ]
+        ],
+        [
+          15,
+          [
+            "화상"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비"
+          ]
+        ],
+        [
+          25,
+          [
+            "중독"
+          ]
+        ],
+        [
+          30,
+          [
+            "출혈",
+            "침식"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "svart"
+      ]
+    },
+    {
+      "enemyId": 4051,
+      "name": "세계수의 화신",
+      "img": "Monster/DB1_화신씨앗.png",
+      "hp": 50000,
+      "atk": 850,
+      "def": 480,
+      "spi": 650,
+      "agi": 500,
+      "boss": true,
+      "title": "네 번째 레이드",
+      "where": "우르드의 샘",
+      "region": "svart",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "화상",
+            "석화"
+          ]
+        ],
+        [
+          1,
+          [
+            "피로",
+            "허약",
+            "망각",
+            "둔화"
+          ]
+        ],
+        [
+          5,
+          [
+            "중독",
+            "봉쇄"
+          ]
+        ],
+        [
+          10,
+          [
+            "출혈",
+            "침식"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비",
+            "공포"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "svart"
+      ]
+    },
+    {
+      "enemyId": 4862,
+      "name": "히페리온",
+      "img": "Monster/SI1_히페리온0.png",
+      "hp": 999999,
+      "atk": 999,
+      "def": 9999,
+      "spi": 9999,
+      "agi": 9999,
+      "boss": true,
+      "title": "제단의 주인",
+      "where": "서쪽 모래섬 · 떨어진 해의 제단",
+      "region": "sun-isle",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "화상",
+            "석화"
+          ]
+        ],
+        [
+          1,
+          [
+            "피로",
+            "허약",
+            "망각",
+            "둔화"
+          ]
+        ],
+        [
+          5,
+          [
+            "중독",
+            "봉쇄"
+          ]
+        ],
+        [
+          10,
+          [
+            "출혈",
+            "침식"
+          ]
+        ],
+        [
+          20,
+          [
+            "맹목",
+            "봉인",
+            "침묵",
+            "폭주",
+            "혼란",
+            "수면",
+            "마비",
+            "공포"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": [
+        "sun-isle"
+      ]
+    },
+    {
+      "enemyId": 4817,
+      "name": "탈로스",
+      "img": "Monster/TL1_몸.png",
+      "hp": 260000,
+      "atk": 950,
+      "def": 560,
+      "spi": 700,
+      "agi": 540,
+      "boss": true,
+      "title": "다섯 번째 레이드",
+      "where": "탈로스의 배양실",
+      "region": "rift",
+      "secret": true,
+      "desc": "",
+      "st": [
+        [
+          0,
+          [
+            "화상",
+            "석화"
+          ]
+        ],
+        [
+          1,
+          [
+            "피로",
+            "허약",
+            "망각",
+            "둔화"
+          ]
+        ],
+        [
+          5,
+          [
+            "중독",
+            "봉쇄"
+          ]
+        ],
+        [
+          10,
+          [
+            "출혈",
+            "침식"
+          ]
+        ],
+        [
+          20,
+          [
+            "폭주",
+            "혼란",
+            "수면",
+            "마비",
+            "공포"
+          ]
+        ]
+      ],
+      "drops": [],
+      "places": []
     }
   ],
   "places": {
@@ -14065,6 +16307,16 @@
       "name": "하늘고래 테바",
       "via": "chili",
       "note": "칠리마을 비행선출항소의 기관사를 따라 구름 위 마을 에녹으로 간다"
+    },
+    "svart": {
+      "name": "스바르트알프헤임",
+      "via": "fairy",
+      "note": "고대숲의 갈라진 고목 너머. Lv15 부터 로저스국에서 편지를 받고 간다"
+    },
+    "sun-isle": {
+      "name": "서쪽 모래섬",
+      "via": "desert",
+      "note": "오아시스 서쪽 끝의 뱃사공이 태워 준다"
     },
     "sea": {
       "name": "외항 바다",
