@@ -40,11 +40,7 @@
   function canWear(it, job) { return !it.jobs || it.jobs.indexOf(job.equip) >= 0; }
   function slotAllows(idx, it, job) {
     if (!ctx.isEquip(it) || !canWear(it, job)) return false;
-    if (idx === 1) {                       // 둘째 칸: 방패. 두 무기 직업은 한손 무기도
-      if (it.type === 2) return true;
-      return job.twoWeapon && it.type === 1 && !it.twoHanded;
-    }
-    return it.type === SLOTS[idx].type;
+    return typeFits(idx, it, job);
   }
   function blocked(idx) {                   // 양손 무기를 들면 둘째 칸이 막힌다
     if (idx !== 1) return false;
@@ -66,7 +62,7 @@
   }
   function typeFits(idx, it, job) {         // 직업과 상관없이 이 칸에 놓이는 종류인가
     if (!ctx.isEquip(it)) return false;
-    if (idx === 1) return it.type === 2 || (job.twoWeapon && it.type === 1 && !it.twoHanded);
+    if (idx === 1 && job.twoWeapon) return it.type === 1 && !it.twoHanded;   // 두 무기 직업의 둘째 칸은 한손 무기만 (방패는 못 낀다)
     return it.type === SLOTS[idx].type;
   }
   function candidates(idx) {
@@ -203,7 +199,7 @@
   function eqHtml() {
     var job = byKey(state.job);
     return SLOTS.map(function (sd, i) {
-      var name = i === 1 && job.twoWeapon ? "무기2·방패" : i === 0 && job.twoWeapon ? "무기" : sd.name;
+      var name = i === 1 && job.twoWeapon ? "무기2" : i === 0 && job.twoWeapon ? "무기" : sd.name;
       if (blocked(i)) return '<div class="sim-row is-off" data-i="' + i + '"><span class="sim-row__slot pixel">' + name + '</span><span class="sim-row__item dim">양손 무기로 막힘</span></div>';
       var sl = state.slots[i], cur = sl && ctx.byId[sl.id], plus = "";
       if (cur && cur.maxPlus) {
@@ -291,7 +287,7 @@
   }
   function openDlg(i) {
     dlgSlot = i; state.q[i] = ""; state.fx[i] = "";
-    var job = byKey(state.job), name = i === 1 && job.twoWeapon ? "무기2·방패" : SLOTS[i].name;
+    var job = byKey(state.job), name = i === 1 && job.twoWeapon ? "무기2" : SLOTS[i].name;
     dlg.innerHTML = '<div class="map-dlg__head"><h2 class="pixel">' + name + ' 고르기</h2><button type="button" class="map-dlg__close" data-x aria-label="닫기">×</button></div>' +
       '<div class="sim-dlg__bar"><input type="search" class="sim-q" placeholder="이름" aria-label="이름 찾기"><select class="sim-fxsel" aria-label="효과로 거르기">' + fxOptions("") + "</select>" +
       '<button type="button" class="sim-reset" data-off' + (state.slots[i] ? "" : " disabled") + ">벗기</button></div>" +
