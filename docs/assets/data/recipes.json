@@ -123,646 +123,6 @@
   "event_id": null,
   "common_event_id": 185
  },
- "791": {
-  "name": "만드라고라 추출액",
-  "count": 1,
-  "by": "약초조합술 (데르죠에게 받는 조제법, 아지트 작업대)",
-  "materials": [
-   {
-    "id": 1,
-    "name": "힐링포션",
-    "count": 10
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/2048_약초조합술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 2048
- },
- "792": {
-  "name": "만병통치약",
-  "count": 1,
-  "by": "약초조합술 (데르죠에게 받는 조제법, 아지트 작업대)",
-  "materials": [
-   {
-    "id": 209,
-    "name": "유니콘의 뿔조각",
-    "count": 1
-   },
-   {
-    "id": 20,
-    "name": "해독초",
-    "count": 1
-   },
-   {
-    "id": 21,
-    "name": "활랭이 나물",
-    "count": 1
-   },
-   {
-    "id": 23,
-    "name": "정신갈피제",
-    "count": 1
-   },
-   {
-    "id": 24,
-    "name": "매운 고추",
-    "count": 1
-   },
-   {
-    "id": 25,
-    "name": "알코올 물약",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/2048_약초조합술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 2048
- },
- "793": {
-  "name": "인삼엑기스",
-  "count": 1,
-  "by": "약초조합술 (데르죠에게 받는 조제법, 아지트 작업대)",
-  "materials": [
-   {
-    "id": 432,
-    "name": "인삼",
-    "count": 5
-   },
-   {
-    "id": 433,
-    "name": "버섯",
-    "count": 5
-   },
-   {
-    "id": 791,
-    "name": "만드라고라 추출액",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/2048_약초조합술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 2048
- },
- "819": {
-  "name": "광어초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 803,
-    "name": "광어",
-    "count": 1
-   },
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "820": {
-  "name": "도미초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   },
-   {
-    "id": 804,
-    "name": "도미",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "821": {
-  "name": "오징어초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   },
-   {
-    "id": 805,
-    "name": "철오징어",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "822": {
-  "name": "새우초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   },
-   {
-    "id": 806,
-    "name": "철새우",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "823": {
-  "name": "참치초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   },
-   {
-    "id": 807,
-    "name": "참치",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "824": {
-  "name": "장어초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   },
-   {
-    "id": 809,
-    "name": "장어",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "825": {
-  "name": "연어알초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   },
-   {
-    "id": 810,
-    "name": "연어",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "826": {
-  "name": "성게알초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   },
-   {
-    "id": 811,
-    "name": "성게",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "827": {
-  "name": "은어초밥",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 816,
-    "name": "와사비",
-    "count": 1
-   },
-   {
-    "id": 831,
-    "name": "초밥",
-    "count": 1
-   },
-   {
-    "id": 829,
-    "name": "은어",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1905": {
-  "name": "몬스터고기볶음",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 436,
-    "name": "몬스터 고기",
-    "count": 1
-   },
-   {
-    "id": 24,
-    "name": "매운 고추",
-    "count": 1
-   },
-   {
-    "id": 543,
-    "name": "파",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1906": {
-  "name": "제육볶음",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 24,
-    "name": "매운 고추",
-    "count": 1
-   },
-   {
-    "id": 437,
-    "name": "돼지고기",
-    "count": 1
-   },
-   {
-    "id": 544,
-    "name": "대파",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1907": {
-  "name": "오리주물럭",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 438,
-    "name": "오리고기",
-    "count": 1
-   },
-   {
-    "id": 545,
-    "name": "마늘",
-    "count": 1
-   },
-   {
-    "id": 546,
-    "name": "상추",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1908": {
-  "name": "불고기",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 545,
-    "name": "마늘",
-    "count": 1
-   },
-   {
-    "id": 439,
-    "name": "소고기",
-    "count": 1
-   },
-   {
-    "id": 433,
-    "name": "버섯",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1909": {
-  "name": "말고기육회",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 545,
-    "name": "마늘",
-    "count": 1
-   },
-   {
-    "id": 440,
-    "name": "말고기",
-    "count": 1
-   },
-   {
-    "id": 547,
-    "name": "무",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1911": {
-  "name": "나물무침",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 543,
-    "name": "파",
-    "count": 1
-   },
-   {
-    "id": 545,
-    "name": "마늘",
-    "count": 1
-   },
-   {
-    "id": 21,
-    "name": "활랭이 나물",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1912": {
-  "name": "채소샐러드",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 543,
-    "name": "파",
-    "count": 1
-   },
-   {
-    "id": 546,
-    "name": "상추",
-    "count": 1
-   },
-   {
-    "id": 547,
-    "name": "무",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1913": {
-  "name": "버섯전골",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 544,
-    "name": "대파",
-    "count": 1
-   },
-   {
-    "id": 433,
-    "name": "버섯",
-    "count": 1
-   },
-   {
-    "id": 547,
-    "name": "무",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "1914": {
-  "name": "인삼버섯탕",
-  "count": 1,
-  "by": "요리술 (이두용에게 받는 요리책, 아지트 화덕)",
-  "materials": [
-   {
-    "id": 544,
-    "name": "대파",
-    "count": 1
-   },
-   {
-    "id": 433,
-    "name": "버섯",
-    "count": 1
-   },
-   {
-    "id": 432,
-    "name": "인삼",
-    "count": 1
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/1985_요리술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 1985
- },
- "658": {
-  "name": "강철판금",
-  "count": 1,
-  "by": "제련술 (나노무토에게 받는 제련법, 아지트 고급 작업대)",
-  "materials": [
-   {
-    "id": 165,
-    "name": "강철",
-    "count": 4
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/2049_제련술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 2049
- },
- "166": {
-  "name": "오리하르콘",
-  "count": 1,
-  "by": "제련술 (나노무토에게 받는 제련법, 아지트 고급 작업대)",
-  "materials": [
-   {
-    "id": 167,
-    "name": "미스릴",
-    "count": 2
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/2049_제련술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 2049
- },
- "177": {
-  "name": "장검신",
-  "count": 1,
-  "by": "제련술 (나노무토에게 받는 제련법, 아지트 고급 작업대)",
-  "materials": [
-   {
-    "id": 161,
-    "name": "철괴",
-    "count": 8
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/2049_제련술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 2049
- },
- "176": {
-  "name": "단검신",
-  "count": 1,
-  "by": "제련술 (나노무토에게 받는 제련법, 아지트 고급 작업대)",
-  "materials": [
-   {
-    "id": 161,
-    "name": "철괴",
-    "count": 4
-   }
-  ],
-  "gold": 0,
-  "src": "db/commonevents/2049_제련술.yaml",
-  "map_id": null,
-  "event_id": null,
-  "common_event_id": 2049
- },
  "4251": {
   "name": "은십자 검",
   "count": 1,
@@ -4495,6 +3855,303 @@
   "event_id": null,
   "common_event_id": 1599
  },
+ "7160": {
+  "name": "흑철 도끼",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7158,
+    "name": "붉은 뿌리 가닥",
+    "count": 8
+   },
+   {
+    "id": 7157,
+    "name": "검은 진액",
+    "count": 4
+   },
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7161": {
+  "name": "흑철 검",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7158,
+    "name": "붉은 뿌리 가닥",
+    "count": 8
+   },
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   },
+   {
+    "id": 7156,
+    "name": "등불 날개가루",
+    "count": 4
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7162": {
+  "name": "흑철 단검",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7158,
+    "name": "붉은 뿌리 가닥",
+    "count": 6
+   },
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   },
+   {
+    "id": 7155,
+    "name": "포자 주머니",
+    "count": 3
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7163": {
+  "name": "흑철 넉클",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7158,
+    "name": "붉은 뿌리 가닥",
+    "count": 3
+   },
+   {
+    "id": 7157,
+    "name": "검은 진액",
+    "count": 6
+   },
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7164": {
+  "name": "흑철 지팡이",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   },
+   {
+    "id": 7156,
+    "name": "등불 날개가루",
+    "count": 6
+   },
+   {
+    "id": 7155,
+    "name": "포자 주머니",
+    "count": 3
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7165": {
+  "name": "흑철 활",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7158,
+    "name": "붉은 뿌리 가닥",
+    "count": 3
+   },
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   },
+   {
+    "id": 7156,
+    "name": "등불 날개가루",
+    "count": 6
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7166": {
+  "name": "흑철 갑옷",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7157,
+    "name": "검은 진액",
+    "count": 6
+   },
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   },
+   {
+    "id": 7155,
+    "name": "포자 주머니",
+    "count": 3
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7167": {
+  "name": "흑철 로브",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7157,
+    "name": "검은 진액",
+    "count": 3
+   },
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   },
+   {
+    "id": 7156,
+    "name": "등불 날개가루",
+    "count": 6
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7168": {
+  "name": "흑철 투구",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   },
+   {
+    "id": 7156,
+    "name": "등불 날개가루",
+    "count": 3
+   },
+   {
+    "id": 7155,
+    "name": "포자 주머니",
+    "count": 6
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7169": {
+  "name": "흑철 방패",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7158,
+    "name": "붉은 뿌리 가닥",
+    "count": 3
+   },
+   {
+    "id": 7157,
+    "name": "검은 진액",
+    "count": 6
+   },
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 2
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
+ "7170": {
+  "name": "흑철 목걸이",
+  "count": 1,
+  "by": "브로크 (되크 마을)",
+  "materials": [
+   {
+    "id": 7151,
+    "name": "이계신의 파편",
+    "count": 3
+   },
+   {
+    "id": 7156,
+    "name": "등불 날개가루",
+    "count": 3
+   },
+   {
+    "id": 7155,
+    "name": "포자 주머니",
+    "count": 6
+   }
+  ],
+  "gold": 2000,
+  "src": "db/commonevents/1599_조합표2-고른장비.yaml",
+  "map_id": null,
+  "event_id": null,
+  "common_event_id": 1599
+ },
  "1075": {
   "name": "고대의 주문서",
   "count": 1,
@@ -4604,6 +4261,74 @@
   "map_id": null,
   "event_id": null,
   "common_event_id": 210
+ },
+ "166": {
+  "name": "오리하르콘",
+  "count": 1,
+  "by": "헤도 (크리엔드)",
+  "materials": [
+   {
+    "id": 167,
+    "name": "미스릴",
+    "count": 3
+   }
+  ],
+  "gold": 0,
+  "src": "maps/0012_본토내부/events/0031_EV0031.yaml",
+  "map_id": 12,
+  "event_id": 31,
+  "common_event_id": null
+ },
+ "177": {
+  "name": "장검신",
+  "count": 1,
+  "by": "헤도 (크리엔드)",
+  "materials": [
+   {
+    "id": 161,
+    "name": "철괴",
+    "count": 10
+   }
+  ],
+  "gold": 0,
+  "src": "maps/0012_본토내부/events/0031_EV0031.yaml",
+  "map_id": 12,
+  "event_id": 31,
+  "common_event_id": null
+ },
+ "176": {
+  "name": "단검신",
+  "count": 1,
+  "by": "헤도 (크리엔드)",
+  "materials": [
+   {
+    "id": 161,
+    "name": "철괴",
+    "count": 5
+   }
+  ],
+  "gold": 0,
+  "src": "maps/0012_본토내부/events/0031_EV0031.yaml",
+  "map_id": 12,
+  "event_id": 31,
+  "common_event_id": null
+ },
+ "658": {
+  "name": "강철판금",
+  "count": 1,
+  "by": "헤도 (크리엔드)",
+  "materials": [
+   {
+    "id": 165,
+    "name": "강철",
+    "count": 5
+   }
+  ],
+  "gold": 0,
+  "src": "maps/0012_본토내부/events/0031_EV0031.yaml",
+  "map_id": 12,
+  "event_id": 31,
+  "common_event_id": null
  },
  "629": {
   "name": "스켈레톤스태프",
