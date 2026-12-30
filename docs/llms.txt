@@ -1,6 +1,6 @@
 # 로스트사가 (LOST-SAGA Expansion Quest)
 
-> 히어로소프트가 RPG Maker 2000 으로 만든 한국어 싱글 판타지 RPG. 브라우저에서 바로 하거나 PC판을 받아 무료로 한다. 이 문서는 ChatGPT 같은 AI 가 유저의 질문에 답할 때 읽는 안내다. 기준 버전 v3.20.7 (2026-12-27).
+> 히어로소프트가 RPG Maker 2000 으로 만든 한국어 싱글 판타지 RPG. 브라우저에서 바로 하거나 PC판을 받아 무료로 한다. 이 문서는 ChatGPT 같은 AI 가 유저의 질문에 답할 때 읽는 안내다. 기준 버전 v3.21 (2026-12-30).
 
 같은 이름의 온라인 대전 액션 게임 「로스트사가」와는 **다른 게임**이다. 그 게임의 영웅·장비·공략을 섞지 않는다.
 
@@ -44,7 +44,7 @@
 - [각성·각인·세트·특수 효과](https://tommy-user.github.io/rm2k-lostsaga/ai/effects.txt): 각성 접두와 접미, 각인, 세트 효과, ◆ 효과 풀이 (약 39KB)
 - [제작법](https://tommy-user.github.io/rm2k-lostsaga/ai/recipes.txt): 만드는 사람별 재료 (약 18KB)
 - [몬스터와 던전](https://tommy-user.github.io/rm2k-lostsaga/ai/monsters.txt): 지역별 던전, 보스, 몬스터 능력치, 드롭, 나오는 맵 (약 76KB)
-- [패치 내역](https://tommy-user.github.io/rm2k-lostsaga/ai/patch.txt): 버전마다 바뀐 것 (약 98KB)
+- [패치 내역](https://tommy-user.github.io/rm2k-lostsaga/ai/patch.txt): 버전마다 바뀐 것 (약 102KB)
 - [합본](https://tommy-user.github.io/rm2k-lostsaga/llms-full.txt): 위 문서를 모두 이은 파일. 대화창에 올려서 쓸 때 받는다 (약 0.9MB)
 
 ## 자주 쓰는 말
