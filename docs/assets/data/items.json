@@ -367,13 +367,9 @@
             "monster"
           ],
           "guardians": [
-            "93",
-            "112",
-            "113",
             "114",
             "115",
-            "116",
-            "261"
+            "116"
           ],
           "twoHanded": null,
           "job": null,
@@ -575,13 +571,9 @@
             "monster"
           ],
           "guardians": [
-            "93",
-            "112",
-            "113",
             "114",
             "115",
-            "116",
-            "261"
+            "116"
           ],
           "twoHanded": null,
           "job": null,
@@ -928,7 +920,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -1144,7 +1135,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -1410,7 +1400,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -2448,7 +2437,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -2867,7 +2855,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -3216,7 +3203,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -3568,7 +3554,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -4734,17 +4719,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -6209,17 +6189,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -6817,9 +6792,7 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [
-            "261"
-          ],
+          "guardians": [],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -7893,17 +7866,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -40711,19 +40679,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -40763,19 +40724,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -40815,19 +40769,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -40867,19 +40814,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -40919,19 +40859,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -40970,19 +40903,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -41021,19 +40947,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -41072,19 +40991,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -41123,19 +41035,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -41173,19 +41078,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
-            "112",
-            "113",
             "114",
             "115",
             "116"
@@ -41227,7 +41125,6 @@
           "maxPlus": null,
           "jobs": [
             "cleric",
-            "wizard",
             "elf",
             "lord"
           ],
@@ -41271,17 +41168,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -41322,17 +41214,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -41373,17 +41260,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -41424,17 +41306,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -41469,16 +41346,11 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -41505,13 +41377,9 @@
             "monster"
           ],
           "guardians": [
-            "93",
-            "112",
-            "113",
             "114",
             "115",
-            "116",
-            "261"
+            "116"
           ],
           "twoHanded": null,
           "job": null,
@@ -41543,13 +41411,9 @@
             "monster"
           ],
           "guardians": [
-            "93",
-            "112",
-            "113",
             "114",
             "115",
-            "116",
-            "261"
+            "116"
           ],
           "twoHanded": null,
           "job": null,
@@ -41576,8 +41440,21 @@
           },
           "price": 2,
           "maxPlus": null,
-          "jobs": null,
-          "guardians": null,
+          "jobs": [
+            "warrior",
+            "cleric",
+            "tamer",
+            "elf",
+            "lord",
+            "monster"
+          ],
+          "guardians": [
+            "68",
+            "114",
+            "115",
+            "116",
+            "117"
+          ],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -41632,7 +41509,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -41847,7 +41723,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -41959,7 +41834,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42092,7 +41966,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42130,7 +42003,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42183,7 +42055,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42235,7 +42106,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42285,7 +42155,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42323,7 +42192,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42385,7 +42253,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42432,17 +42299,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42486,17 +42348,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42546,7 +42403,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42584,7 +42440,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42630,7 +42485,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42670,7 +42524,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42724,7 +42577,6 @@
           ],
           "guardians": [
             "68",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42772,17 +42624,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42835,17 +42682,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42893,17 +42735,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -42956,17 +42793,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -43019,17 +42851,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -43086,17 +42913,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -43149,17 +42971,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -43207,9 +43024,7 @@
           "jobs": [
             "elf"
           ],
-          "guardians": [
-            "261"
-          ],
+          "guardians": [],
           "twoHanded": null,
           "job": null,
           "note": null,
@@ -43256,17 +43071,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -43309,17 +43119,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -43362,17 +43167,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -43418,17 +43218,12 @@
             "warrior",
             "cleric",
             "tamer",
-            "thief",
-            "wizard",
             "elf",
             "lord",
             "monster"
           ],
           "guardians": [
-            "66",
             "68",
-            "69",
-            "93",
             "114"
           ],
           "twoHanded": null,
@@ -69631,18 +69426,17 @@
           "jobs": [
             "warrior",
             "cleric",
-            "priest",
             "tamer",
-            "fighter",
-            "thief",
-            "ninja",
-            "wizard",
             "elf",
-            "lord",
-            "necro",
-            "anti"
+            "lord"
           ],
-          "guardians": null,
+          "guardians": [
+            "68",
+            "114",
+            "115",
+            "116",
+            "117"
+          ],
           "twoHanded": null,
           "job": null,
           "note": "숨은 보스가 20% 확률로 떨어뜨린다",
