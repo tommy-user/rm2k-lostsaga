@@ -392,11 +392,14 @@ export class SaveSync {
     await kvSet("synced", this.synced);
     // 올리기 전에 창을 닫아 대기열에 못 들어간 세이브도 다시 넣는다.
     const queued = new Set((await this.pending()).map((p) => p.hash));
-    for (const [slot, { bytes }] of local) {
+    // 거부됐던 세이브도 접속할 때마다 한 번 다시 올려 본다 (서버 쪽 까닭이면 그새 고쳐졌을 수 있다, #1095).
+    // 다만 클라우드의 그 슬롯이 더 나중에 저장된 것이면 옛 세이브로 덮지 않게 둔다.
+    const cloudTime = new Map(rows.filter((r) => r.kind === "current").map((r) => [r.slot, +new Date(r.saved_at)]));
+    for (const [slot, { bytes, time }] of local) {
       const h = await sha256(bytes);
-      if (h !== this.synced[slot] && !this.rejected.has(h) && !queued.has(h)) {
-        await this.enqueue(slot, bytes, false);
-      }
+      if (h === this.synced[slot] || queued.has(h)) continue;
+      if (this.rejected.has(h) && !(+new Date(time) > (cloudTime.get(slot) ?? 0))) continue;
+      await this.enqueue(slot, bytes, false);
     }
   }
 
@@ -468,9 +471,10 @@ export class SaveSync {
       await tx(db2, "pending", "readwrite", (s) => s.delete(item.key));
       db2.close();
       if (result === "ok" || result === "unchanged") {
+        if (this.rejected.delete(item.hash)) await kvSet("rejected", [...this.rejected]);
         this.status("ok", `슬롯 ${item.slot} 백업 ${new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })}`);
       } else {
-        // 다시 시도해도 같은 결과라 기억해 두고 다음부터 올리지 않는다.
+        // 지금 다시 보내도 같은 결과라 넘어간다. 다음 접속 때 pull() 이 한 번 더 올려 본다.
         this.rejected.add(await sha256(new Uint8Array(item.bytes)));
         await kvSet("rejected", [...this.rejected]);
         this.status("error", `슬롯 ${item.slot} 백업 안 됨`);
@@ -478,30 +482,24 @@ export class SaveSync {
     }
   }
 
-  // 직전 세이브 찾기. 저장 횟수가 하나 적고 플레이 시간이 같거나 짧은 세이브 중에서
-  // 같은 캐릭터(주인공 액터·직업) > 같은 슬롯 > 플레이 시간이 가장 긴 것 순으로 고른다.
+  // 직전 세이브 찾기. 저장 횟수가 적고 플레이 시간이 같거나 짧은 세이브 중에서 고른다.
   // 저장 횟수는 플레이마다 1부터 세므로 다른 캐릭터의 세이브와 겹친다. 플레이 시간만 보면
   // 다른 캐릭터 세이브를 직전으로 골라 두 플레이가 한 기록으로 섞였다 (운영 지시 #425).
+  //  1. 횟수가 하나 적은 같은 캐릭터(주인공 액터·직업): 같은 슬롯 > 플레이 시간이 긴 것
+  //  2. 없으면 중간 저장이 못 올라간 것이다 (#1095). 같은 캐릭터 중 플레이 시간이 가장 가까운 것
+  //  3. 없으면 횟수가 하나 적은 다른 캐릭터 (주인공이 바뀐 경우): 같은 슬롯 > 플레이 시간이 긴 것
   parentOf(sum, slot = null) {
-    const score = (v) => {
-      const sameHero = (!v.actor || !sum.leader_actor || v.actor === sum.leader_actor)
-        && (!v.job || !sum.job || v.job === sum.job);
-      return [sameHero ? 1 : 0, slot != null && v.slot === slot ? 1 : 0, v.frame_count];
-    };
-    const better = (a, b) => {
-      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i];
-      return false;
-    };
-    let best = null, bestScore = null;
-    for (const [hash, v] of this.known) {
-      if (v.save_count !== sum.save_count - 1 || v.frame_count > sum.frame_count) continue;
-      const sc = score(v);
-      if (!best || better(sc, bestScore)) {
-        best = { hash, ...v };
-        bestScore = sc;
-      }
-    }
-    return best;
+    const list = [...this.known].map(([hash, v]) => ({ hash, ...v }))
+      .filter((v) => v.save_count < sum.save_count && v.frame_count <= sum.frame_count);
+    const sameHero = (v) => (!v.actor || !sum.leader_actor || v.actor === sum.leader_actor)
+      && (!v.job || !sum.job || v.job === sum.job);
+    const next = (v) => v.save_count === sum.save_count - 1;
+    const inSlot = (v) => (slot != null && v.slot === slot ? 1 : 0);
+    const bySlot = (a, b) => inSlot(b) - inSlot(a) || b.frame_count - a.frame_count;
+    return list.filter((v) => next(v) && sameHero(v)).sort(bySlot)[0]
+      ?? list.filter(sameHero).sort((a, b) => b.frame_count - a.frame_count || b.save_count - a.save_count)[0]
+      ?? list.filter(next).sort(bySlot)[0]
+      ?? null;
   }
 
   async startRun() {
