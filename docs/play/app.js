@@ -1038,10 +1038,10 @@ const rankTitle = (kind) => PLAIN_RANKS.find((p) => p[0] === kind)?.[1] ?? RAID_
 
 // 1위 직업의 일러스트에서 얼굴이 있는 자리(그림 너비·높이의 %). 액터 번호로 고르고, 모르는 액터는 그림 없이 둔다
 const ILLUST_FACE = {
-  anti_f: [62, 15], anti_m: [58, 16], cleric_f: [57, 18], cleric_m: [43, 15], elf_f: [43, 18], elf_m: [45, 10],
-  fighter_f: [73, 15], fighter_m: [49, 12], lord_f: [45, 10], lord_m: [50, 10], monster: [50, 15], necro_f: [62, 14],
-  necro_m: [52, 15], ninja_f: [29, 10], ninja_m: [39, 36], priest_f: [43, 16], priest_m: [50, 15], tamer_f: [57, 15],
-  tamer_m: [67, 23], thief_f: [74, 17], thief_m: [53, 10], warrior_f: [54, 15], warrior_m: [50, 14], wizard_f: [46, 17],
+  anti_f: [63, 16], anti_m: [56, 17], cleric_f: [54, 32], cleric_m: [43, 15], elf_f: [43, 26], elf_m: [45, 13],
+  fighter_f: [73, 15], fighter_m: [49, 12], lord_f: [44, 12], lord_m: [46, 26], monster: [51, 25], necro_f: [60, 13],
+  necro_m: [52, 15], ninja_f: [29, 12], ninja_m: [39, 36], priest_f: [43, 16], priest_m: [50, 15], tamer_f: [57, 15],
+  tamer_m: [67, 23], thief_f: [76, 27], thief_m: [46, 19], warrior_f: [45, 28], warrior_m: [47, 16], wizard_f: [45, 18],
   wizard_m: [36, 18],
 };
 const ILLUST_F = new Set([2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 30, 31, 32, 33, 34, 36, 37, 75]);
