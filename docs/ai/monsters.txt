@@ -1,6 +1,6 @@
 # 로스트사가 — 몬스터와 던전
 > RPG Maker 2000 판타지 RPG 「로스트사가」(히어로소프트)의 자료. 같은 이름의 온라인 대전 액션 게임 「로스트사가」와는 다른 게임이다.
-> 기준 버전 v3.21.4 (2026-12-31). 목차: https://tommy-user.github.io/rm2k-lostsaga/llms.txt · 화면으로 보기: https://tommy-user.github.io/rm2k-lostsaga/monsters.html
+> 기준 버전 v3.21.5 (2026-12-31). 목차: https://tommy-user.github.io/rm2k-lostsaga/llms.txt · 화면으로 보기: https://tommy-user.github.io/rm2k-lostsaga/monsters.html
 
 상태 옆 %는 걸릴 확률이다. 같은 이름이 여러 줄이면 능력치나 드롭이 다른 것이다.
 
