@@ -1,6 +1,6 @@
 # 로스트사가 — 직업: 프리스트
 > RPG Maker 2000 판타지 RPG 「로스트사가」(히어로소프트)의 자료. 같은 이름의 온라인 대전 액션 게임 「로스트사가」와는 다른 게임이다.
-> 기준 버전 v3.21.7 (2027-01-01). 목차: https://tommy-user.github.io/rm2k-lostsaga/llms.txt · 화면으로 보기: https://tommy-user.github.io/rm2k-lostsaga/characters.html
+> 기준 버전 v3.21.8 (2027-01-01). 목차: https://tommy-user.github.io/rm2k-lostsaga/llms.txt · 화면으로 보기: https://tommy-user.github.io/rm2k-lostsaga/characters.html
 
 마법형 성직자. 회복 마법이 강하다.
 
